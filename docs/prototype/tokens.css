@@ -1,0 +1,19 @@
+/* Sampled without modification from application/resources/css/app.css; keep aligned with application tokens. */
+:root { --rf-canvas:#f5f7fb; --rf-surface:#ffffff; --rf-soft:#f0f3f8; --rf-ink:#172235; --rf-muted:#526176; --rf-line:#dce3ed; --rf-focus:#2563eb;
+--rf-blue-soft:#eff6ff; --rf-blue-strong:#1d4ed8;
+--rf-indigo-soft:#eef2ff; --rf-indigo-strong:#4338ca;
+--rf-green-soft:#ecfdf5; --rf-green-strong:#047857;
+--rf-emerald-soft:#ecfdf5; --rf-emerald-strong:#047857;
+--rf-red-soft:#fff1f2; --rf-red-strong:#be123c;
+--rf-yellow-soft:#fffbeb; --rf-yellow-strong:#92400e;
+--rf-amber-soft:#fffbeb; --rf-amber-strong:#92400e;
+}
+:root[data-theme=dark] { --rf-canvas:#0b1220; --rf-surface:#131e30; --rf-soft:#1b283d; --rf-ink:#edf2fa; --rf-muted:#b0bfd2; --rf-line:#34455e; --rf-focus:#93c5fd;
+--rf-blue-soft:#172b4d; --rf-blue-strong:#a8c7ff;
+--rf-indigo-soft:#29264e; --rf-indigo-strong:#c4b5fd;
+--rf-green-soft:#14382e; --rf-green-strong:#88e0bd;
+--rf-emerald-soft:#14382e; --rf-emerald-strong:#88e0bd;
+--rf-red-soft:#42232d; --rf-red-strong:#fda4af;
+--rf-yellow-soft:#3c301b; --rf-yellow-strong:#fcd98a;
+--rf-amber-soft:#3c301b; --rf-amber-strong:#fcd98a;
+}

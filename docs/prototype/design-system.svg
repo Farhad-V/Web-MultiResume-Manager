@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="660" viewBox="0 0 1180 660" font-family="Arial, sans-serif">
+<title>MultiResume Manager source-derived design system</title>
+<desc>Light and dark color palettes, typography and semantic status treatments sampled from application styles.</desc>
+<rect x="0" y="0" width="1180" height="660" rx="0" fill="#ffffff" stroke="none"/>
+<text x="36" y="37" fill="#526176" font-size="13" font-weight="700">DESIGN SYSTEM   /   SOURCE TOKENS</text>
+<text x="36" y="77" fill="#172235" font-size="34" font-weight="700">MultiResume Manager</text>
+<text x="36" y="106" fill="#526176" font-size="15" font-weight="400">Segoe UI · system sans    |    Rounded panels · restrained hierarchy · clear visibility states</text>
+<rect x="30" y="128" width="1120" height="215" rx="16" fill="#f5f7fb" stroke="#9babb0"/>
+<text x="50" y="158" fill="#172235" font-size="16" font-weight="700">LIGHT THEME</text>
+<rect x="50" y="175" width="207" height="75" rx="10" fill="#f5f7fb" stroke="#9babb0"/>
+<text x="62" y="219" fill="#172235" font-size="16" font-weight="700">#F5F7FB</text>
+<text x="50" y="272" fill="#172235" font-size="13" font-weight="700">Canvas</text>
+<text x="50" y="291" fill="#172235" font-size="12" font-weight="400">--rf-canvas</text>
+<rect x="269" y="175" width="207" height="75" rx="10" fill="#ffffff" stroke="#9babb0"/>
+<text x="281" y="219" fill="#172235" font-size="16" font-weight="700">#FFFFFF</text>
+<text x="269" y="272" fill="#172235" font-size="13" font-weight="700">Surface</text>
+<text x="269" y="291" fill="#172235" font-size="12" font-weight="400">--rf-surface</text>
+<rect x="488" y="175" width="207" height="75" rx="10" fill="#172235" stroke="#9babb0"/>
+<text x="500" y="219" fill="#ffffff" font-size="16" font-weight="700">#172235</text>
+<text x="488" y="272" fill="#172235" font-size="13" font-weight="700">Text</text>
+<text x="488" y="291" fill="#172235" font-size="12" font-weight="400">--rf-ink</text>
+<rect x="707" y="175" width="207" height="75" rx="10" fill="#1d4ed8" stroke="#9babb0"/>
+<text x="719" y="219" fill="#ffffff" font-size="16" font-weight="700">#1D4ED8</text>
+<text x="707" y="272" fill="#172235" font-size="13" font-weight="700">Primary blue</text>
+<text x="707" y="291" fill="#172235" font-size="12" font-weight="400">--rf-blue-strong</text>
+<rect x="926" y="175" width="207" height="75" rx="10" fill="#2563eb" stroke="#9babb0"/>
+<text x="938" y="219" fill="#ffffff" font-size="16" font-weight="700">#2563EB</text>
+<text x="926" y="272" fill="#172235" font-size="13" font-weight="700">Focus ring</text>
+<text x="926" y="291" fill="#172235" font-size="12" font-weight="400">--rf-focus</text>
+<rect x="50" y="304" width="164" height="29" rx="8" fill="#ecfdf5" stroke="none"/>
+<text x="60" y="324" fill="#047857" font-size="13" font-weight="700">Success · state</text>
+<rect x="230" y="304" width="164" height="29" rx="8" fill="#fffbeb" stroke="none"/>
+<text x="240" y="324" fill="#92400e" font-size="13" font-weight="700">Warning · state</text>
+<rect x="410" y="304" width="164" height="29" rx="8" fill="#fff1f2" stroke="none"/>
+<text x="420" y="324" fill="#be123c" font-size="13" font-weight="700">Error · state</text>
+<text x="610" y="325" fill="#172235" font-size="13" font-weight="400">States use labels as well as color.</text>
+<rect x="30" y="356" width="1120" height="215" rx="16" fill="#0b1220" stroke="#9babb0"/>
+<text x="50" y="386" fill="#edf2fa" font-size="16" font-weight="700">DARK THEME</text>
+<rect x="50" y="403" width="207" height="75" rx="10" fill="#0b1220" stroke="#9babb0"/>
+<text x="62" y="447" fill="#ffffff" font-size="16" font-weight="700">#0B1220</text>
+<text x="50" y="500" fill="#edf2fa" font-size="13" font-weight="700">Canvas</text>
+<text x="50" y="519" fill="#edf2fa" font-size="12" font-weight="400">--rf-canvas</text>
+<rect x="269" y="403" width="207" height="75" rx="10" fill="#131e30" stroke="#9babb0"/>
+<text x="281" y="447" fill="#ffffff" font-size="16" font-weight="700">#131E30</text>
+<text x="269" y="500" fill="#edf2fa" font-size="13" font-weight="700">Surface</text>
+<text x="269" y="519" fill="#edf2fa" font-size="12" font-weight="400">--rf-surface</text>
+<rect x="488" y="403" width="207" height="75" rx="10" fill="#edf2fa" stroke="#9babb0"/>
+<text x="500" y="447" fill="#172235" font-size="16" font-weight="700">#EDF2FA</text>
+<text x="488" y="500" fill="#edf2fa" font-size="13" font-weight="700">Text</text>
+<text x="488" y="519" fill="#edf2fa" font-size="12" font-weight="400">--rf-ink</text>
+<rect x="707" y="403" width="207" height="75" rx="10" fill="#a8c7ff" stroke="#9babb0"/>
+<text x="719" y="447" fill="#172235" font-size="16" font-weight="700">#A8C7FF</text>
+<text x="707" y="500" fill="#edf2fa" font-size="13" font-weight="700">Primary blue</text>
+<text x="707" y="519" fill="#edf2fa" font-size="12" font-weight="400">--rf-blue-strong</text>
+<rect x="926" y="403" width="207" height="75" rx="10" fill="#93c5fd" stroke="#9babb0"/>
+<text x="938" y="447" fill="#172235" font-size="16" font-weight="700">#93C5FD</text>
+<text x="926" y="500" fill="#edf2fa" font-size="13" font-weight="700">Focus ring</text>
+<text x="926" y="519" fill="#edf2fa" font-size="12" font-weight="400">--rf-focus</text>
+<rect x="50" y="532" width="164" height="29" rx="8" fill="#14382e" stroke="none"/>
+<text x="60" y="552" fill="#88e0bd" font-size="13" font-weight="700">Success · state</text>
+<rect x="230" y="532" width="164" height="29" rx="8" fill="#3c301b" stroke="none"/>
+<text x="240" y="552" fill="#fcd98a" font-size="13" font-weight="700">Warning · state</text>
+<rect x="410" y="532" width="164" height="29" rx="8" fill="#42232d" stroke="none"/>
+<text x="420" y="552" fill="#fda4af" font-size="13" font-weight="700">Error · state</text>
+<text x="610" y="553" fill="#edf2fa" font-size="13" font-weight="400">States use labels as well as color.</text>
+<text x="36" y="621" fill="#526176" font-size="13" font-weight="700">TYPOGRAPHY</text>
+<text x="185" y="622" fill="#172235" font-size="26" font-weight="700">Page title</text>
+<text x="370" y="622" fill="#172235" font-size="20" font-weight="700">Section heading</text>
+<text x="570" y="622" fill="#526176" font-size="16" font-weight="400">Body and labels</text>
+<text x="825" y="622" fill="#526176" font-size="13" font-weight="400">Source: app.css</text>
+</svg>
