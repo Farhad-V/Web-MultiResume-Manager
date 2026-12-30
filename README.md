@@ -14,15 +14,6 @@ authorization, secure authentication, and a responsive interface.
 
 **Live application:** [https://resumefolio.de](https://resumefolio.de)
 
-## Visual overview
-
-The browser uses Laravel's server-rendered pages. Laravel reads resume data, controls file access, and renders public HTML or generated PDFs; Vite builds the browser assets. The database shown is the documented MySQL development environment, while automated tests use SQLite.
-
-![MultiResume Manager architecture](docs/SDLC/04-design/diagrams/system-architecture-diagram.svg)
-
-[Architecture explanation](docs/SDLC/04-design/system-architecture-diagram.md) · [Full-size diagram](docs/SDLC/04-design/diagrams/system-architecture-diagram.svg) · [PlantUML source](docs/SDLC/04-design/diagrams/system-architecture-diagram.puml)
-
-Explore the [page sitemap](docs/SDLC/04-design/site-map.md) for navigation, the [roadmap](docs/Project-Management/roadmap.md) for proposed outcomes, or the [diagram guide](docs/diagram-guide.md) for all visual documentation. The preview above reuses the authoritative architecture diagram.
 ## Interactive prototype
 
 A **local, offline interactive concept** illustrates the primary user workflow: resume library, editing, and access-controlled visitor preview. It uses fictional resume records and source-derived styling, not real user information. Changes reset on reload. Password and PDF controls are demonstrations only; real security and document delivery belong to the Laravel application.
@@ -41,6 +32,15 @@ A **local, offline interactive concept** illustrates the primary user workflow: 
 
 The source design uses Segoe UI/system sans, rounded neutral surfaces, blue action/focus colors and labeled visibility states. The [UI and accessibility design](docs/SDLC/04-design/ui-and-accessibility-design.md) and [application stylesheet](application/resources/css/app.css) are authoritative; the visual above samples the implemented palette.
 
+## Visual overview
+
+The browser uses Laravel's server-rendered pages. Laravel reads resume data, controls file access, and renders public HTML or generated PDFs; Vite builds the browser assets. The database shown is the documented MySQL development environment, while automated tests use SQLite.
+
+![MultiResume Manager architecture](docs/SDLC/04-design/diagrams/system-architecture-diagram.svg)
+
+[Architecture explanation](docs/SDLC/04-design/system-architecture-diagram.md) · [Full-size diagram](docs/SDLC/04-design/diagrams/system-architecture-diagram.svg) · [PlantUML source](docs/SDLC/04-design/diagrams/system-architecture-diagram.puml)
+
+Explore the [page sitemap](docs/SDLC/04-design/site-map.md) for navigation, the [roadmap](docs/Project-Management/roadmap.md) for proposed outcomes, or the [diagram guide](docs/diagram-guide.md) for all visual documentation. The preview above reuses the authoritative architecture diagram.
 ## SDLC and STLC traceability
 
 | Lifecycle stage | Project evidence |
