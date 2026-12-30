@@ -1,14 +1,14 @@
 # MultiResume Manager
 
+| Resume library | Resume editor |
+| --- | --- |
+| [![Fictional resume library with active and inactive records](docs/prototype/resume-library.webp)](docs/prototype/resume-library.webp) | [![Illustrative resume editor with basic settings and section navigation](docs/prototype/resume-editor.webp)](docs/prototype/resume-editor.webp) |
+
 ## Interactive prototype
 
 A **local, offline interactive concept** illustrates the primary user workflow: resume library, editing, and access-controlled visitor preview. It uses fictional resume records and source-derived styling, not real user information. Changes reset on reload. Password and PDF controls are demonstrations only; real security and document delivery belong to the Laravel application.
 
 **[Prototype entry point](docs/prototype/index.html) · [Run instructions and verification](docs/prototype/README.md)**
-
-| Resume library | Resume editor |
-| --- | --- |
-| [![Fictional resume library with active and inactive records](docs/prototype/resume-library.webp)](docs/prototype/resume-library.webp) | [![Illustrative resume editor with basic settings and section navigation](docs/prototype/resume-editor.webp)](docs/prototype/resume-editor.webp) |
 
 [Public resume concept](docs/prototype/public-resume.webp) · [Responsive dark mode](docs/prototype/mobile-dark.webp). From a local checkout, open the prototype entry point. GitHub displays source, not a hosted prototype. The separate live application link above is not this prototype.
 
