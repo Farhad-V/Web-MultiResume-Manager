@@ -1,19 +1,5 @@
 # MultiResume Manager
 
-[Engineering documentation](docs/README.md): scope, requirements, design, testing, operations, planning and releases.
-
-[![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
-
-MultiResume Manager is a full-stack resume management platform built with Laravel. It
-allows users to create and manage multiple professional resumes, share them
-through unique public links, protect them with employer passwords, generate PDF
-versions, and track viewing activity.
-
-The application includes separate admin and user areas, role-based
-authorization, secure authentication, and a responsive interface.
-
-**Live application:** [https://resumefolio.de](https://resumefolio.de)
-
 ## Interactive prototype
 
 A **local, offline interactive concept** illustrates the primary user workflow: resume library, editing, and access-controlled visitor preview. It uses fictional resume records and source-derived styling, not real user information. Changes reset on reload. Password and PDF controls are demonstrations only; real security and document delivery belong to the Laravel application.
@@ -31,6 +17,20 @@ A **local, offline interactive concept** illustrates the primary user workflow: 
 ![MultiResume Manager source-derived light and dark palette, typography and semantic status states](docs/prototype/design-system.svg)
 
 The source design uses Segoe UI/system sans, rounded neutral surfaces, blue action/focus colors and labeled visibility states. The [UI and accessibility design](docs/SDLC/04-design/ui-and-accessibility-design.md) and [application stylesheet](application/resources/css/app.css) are authoritative; the visual above samples the implemented palette.
+
+[Engineering documentation](docs/README.md): scope, requirements, design, testing, operations, planning and releases.
+
+[![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
+
+MultiResume Manager is a full-stack resume management platform built with Laravel. It
+allows users to create and manage multiple professional resumes, share them
+through unique public links, protect them with employer passwords, generate PDF
+versions, and track viewing activity.
+
+The application includes separate admin and user areas, role-based
+authorization, secure authentication, and a responsive interface.
+
+**Live application:** [https://resumefolio.de](https://resumefolio.de)
 
 ## Visual overview
 
