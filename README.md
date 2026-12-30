@@ -23,6 +23,36 @@ The browser uses Laravel's server-rendered pages. Laravel reads resume data, con
 [Architecture explanation](docs/SDLC/04-design/system-architecture-diagram.md) · [Full-size diagram](docs/SDLC/04-design/diagrams/system-architecture-diagram.svg) · [PlantUML source](docs/SDLC/04-design/diagrams/system-architecture-diagram.puml)
 
 Explore the [page sitemap](docs/SDLC/04-design/site-map.md) for navigation, the [roadmap](docs/Project-Management/roadmap.md) for proposed outcomes, or the [diagram guide](docs/diagram-guide.md) for all visual documentation. The preview above reuses the authoritative architecture diagram.
+## Interactive prototype
+
+A **local, offline interactive concept** illustrates the primary user workflow: resume library, editing, and access-controlled visitor preview. It uses fictional resume records and source-derived styling, not real user information. Changes reset on reload. Password and PDF controls are demonstrations only; real security and document delivery belong to the Laravel application.
+
+**[Prototype entry point](docs/prototype/index.html) · [Run instructions and verification](docs/prototype/README.md)**
+
+| Resume library | Resume editor |
+| --- | --- |
+| [![Fictional resume library with active and inactive records](docs/prototype/resume-library.webp)](docs/prototype/resume-library.webp) | [![Illustrative resume editor with basic settings and section navigation](docs/prototype/resume-editor.webp)](docs/prototype/resume-editor.webp) |
+
+[Public resume concept](docs/prototype/public-resume.webp) · [Responsive dark mode](docs/prototype/mobile-dark.webp). From a local checkout, open the prototype entry point. GitHub displays source, not a hosted prototype. The separate live application link above is not this prototype.
+
+## Design system
+
+![MultiResume Manager source-derived light and dark palette, typography and semantic status states](docs/prototype/design-system.svg)
+
+The source design uses Segoe UI/system sans, rounded neutral surfaces, blue action/focus colors and labeled visibility states. The [UI and accessibility design](docs/SDLC/04-design/ui-and-accessibility-design.md) and [application stylesheet](application/resources/css/app.css) are authoritative; the visual above samples the implemented palette.
+
+## SDLC and STLC traceability
+
+| Lifecycle stage | Project evidence |
+| --- | --- |
+| Planning and requirements | [Planning](docs/SDLC/01-planning/planning.md), [functional requirements](docs/SDLC/02-requirements/functional-requirements.md), [validation/acceptance matrix](docs/SDLC/02-requirements/validation-and-acceptance-matrix.md) |
+| Analysis and design | [Business rules](docs/SDLC/03-analysis/business-rules-catalog.md), [resume state diagram](docs/SDLC/03-analysis/resume-state-diagram.md), [public access sequence](docs/SDLC/04-design/public-access-sequence-diagram.md) |
+| Implementation | [Implementation status](docs/SDLC/05-implementation/implementation-status.md), [Laravel application](application) |
+| Testing and quality | [Test strategy](docs/SDLC/06-testing/test-strategy.md), [automated test inventory](docs/SDLC/06-testing/automated-test-inventory.md), [security regression matrix](docs/SDLC/06-testing/security-regression-matrix.md) |
+| Delivery and maintenance | [Release/upgrade runbook](docs/SDLC/07-deployment/release-and-upgrade-runbook.md), [maintenance](docs/SDLC/08-maintenance/maintenance.md) |
+
+**STLC:** requirements and risk analysis guide test design (ownership and visibility, inputs, repeatable sections, download authorization); execute feature/regression tests, record defects and retest. See [resume management](application/tests/Feature/User/ResumeManagementTest.php), [public access](application/tests/Feature/PublicResumeAccessTest.php) and [regressions](application/tests/Feature/ResumeRegressionTest.php). This documentation change verifies the offline scenario smoke suite, not a new Laravel product test run or deployment certification.
+
 ## Repository Layout
 
 ```text
