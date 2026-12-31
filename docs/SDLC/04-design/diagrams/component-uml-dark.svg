@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="695px" preserveAspectRatio="none" style="width:1189px;height:695px;background:#0B1220;" version="1.1" viewBox="0 0 1189 695" width="1189px" zoomAndPan="magnify"><title>MultiResume Manager — UML Component</title><desc>UML components and dependencies within one Laravel application and its relational and filesystem persistence.</desc><rect width="100%" height="100%" fill="#0B1220"/><defs/><g><text fill="#F8FAFC" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="282" x="457" y="12.9951">MultiResume Manager | UML Component</text><!--MD5=[fb44f80b044b4bac4593ce3c98c035f4]
+cluster Laravel monolith--><polygon fill="#121C2D" points="22,129.2969,158,129.2969,165,151.5938,1040,151.5938,1040,598.2969,22,598.2969,22,129.2969" style="stroke: #64748B; stroke-width: 1.5;"/><line style="stroke: #64748B; stroke-width: 1.5;" x1="22" x2="165" y1="151.5938" y2="151.5938"/><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="130" x="26" y="144.292">Laravel monolith</text><!--MD5=[7828191eae922abefa7819c69c0787f1]
+entity Route--><rect fill="#203653" height="46.2969" style="stroke: #60A5FA; stroke-width: 1.5;" width="193" x="558.5" y="164.2969"/><rect fill="#203653" height="10" style="stroke: #60A5FA; stroke-width: 1.5;" width="15" x="731.5" y="169.2969"/><rect fill="#203653" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="729.5" y="171.2969"/><rect fill="#203653" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="729.5" y="175.2969"/><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="153" x="573.5" y="197.292">Routing + middleware</text><!--MD5=[443a25782ed9d9100e54cbf2ea68ee04]
+entity Owner--><rect fill="#342D53" height="62.5938" style="stroke: #60A5FA; stroke-width: 1.5;" width="128" x="389" y="271.2969"/><rect fill="#342D53" height="10" style="stroke: #60A5FA; stroke-width: 1.5;" width="15" x="497" y="276.2969"/><rect fill="#342D53" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="495" y="278.2969"/><rect fill="#342D53" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="495" y="282.2969"/><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="88" x="404" y="304.292">User / Admin</text><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="73" x="404" y="320.5889">controllers</text><!--MD5=[dfc67d2811e0e5a7552fb581a15d28e4]
+entity Public--><rect fill="#342D53" height="46.2969" style="stroke: #60A5FA; stroke-width: 1.5;" width="206" x="552" y="279.7969"/><rect fill="#342D53" height="10" style="stroke: #60A5FA; stroke-width: 1.5;" width="15" x="738" y="284.7969"/><rect fill="#342D53" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="736" y="286.7969"/><rect fill="#342D53" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="736" y="290.7969"/><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="166" x="567" y="312.792">PublicResumeController</text><!--MD5=[d916329757364bfd539ac583f6edc283]
+entity File--><rect fill="#342D53" height="46.2969" style="stroke: #60A5FA; stroke-width: 1.5;" width="188" x="793" y="279.7969"/><rect fill="#342D53" height="10" style="stroke: #60A5FA; stroke-width: 1.5;" width="15" x="961" y="284.7969"/><rect fill="#342D53" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="959" y="286.7969"/><rect fill="#342D53" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="959" y="290.7969"/><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="148" x="808" y="312.792">ResumeFileController</text><!--MD5=[fcbb921f173b1d58926693d3e10c6deb]
+entity Rules--><rect fill="#253653" height="62.5938" style="stroke: #60A5FA; stroke-width: 1.5;" width="173" x="202.5" y="412.2969"/><rect fill="#253653" height="10" style="stroke: #60A5FA; stroke-width: 1.5;" width="15" x="355.5" y="417.2969"/><rect fill="#253653" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="353.5" y="419.2969"/><rect fill="#253653" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="353.5" y="423.2969"/><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="97" x="217.5" y="445.292">ResumeRules</text><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="133" x="217.5" y="461.5889">user-side validation</text><!--MD5=[ca73e4f6ec3b50150f4a88dd5bb62e34]
+entity Models--><rect fill="#123631" height="62.5938" style="stroke: #60A5FA; stroke-width: 1.5;" width="177" x="673.5" y="412.2969"/><rect fill="#123631" height="10" style="stroke: #60A5FA; stroke-width: 1.5;" width="15" x="830.5" y="417.2969"/><rect fill="#123631" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="828.5" y="419.2969"/><rect fill="#123631" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="828.5" y="423.2969"/><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="117" x="688.5" y="445.292">Eloquent models</text><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="137" x="688.5" y="461.5889">Resume + sections</text><!--MD5=[17737e49c286898813382e12d6080e03]
+entity Service--><rect fill="#253653" height="62.5938" style="stroke: #60A5FA; stroke-width: 1.5;" width="129" x="38.5" y="412.2969"/><rect fill="#253653" height="10" style="stroke: #60A5FA; stroke-width: 1.5;" width="15" x="147.5" y="417.2969"/><rect fill="#253653" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="145.5" y="419.2969"/><rect fill="#253653" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="145.5" y="423.2969"/><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="89" x="53.5" y="445.292">ResumeFiles</text><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="77" x="53.5" y="461.5889">file lifecycle</text><!--MD5=[f04d1115a9404fce8f0faf89e2d614ba]
+entity Views--><rect fill="#193B4B" height="62.5938" style="stroke: #60A5FA; stroke-width: 1.5;" width="191" x="410.5" y="412.2969"/><rect fill="#193B4B" height="10" style="stroke: #60A5FA; stroke-width: 1.5;" width="15" x="581.5" y="417.2969"/><rect fill="#193B4B" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="579.5" y="419.2969"/><rect fill="#193B4B" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="579.5" y="423.2969"/><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="81" x="425.5" y="445.292">Blade views</text><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="151" x="425.5" y="461.5889">HTML + PDF template</text><!--MD5=[b33bd656212286946e0f6485ee27f6f9]
+entity PDF--><rect fill="#342D53" height="46.2969" style="stroke: #60A5FA; stroke-width: 1.5;" width="102" x="885" y="420.7969"/><rect fill="#342D53" height="10" style="stroke: #60A5FA; stroke-width: 1.5;" width="15" x="967" y="425.7969"/><rect fill="#342D53" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="965" y="427.7969"/><rect fill="#342D53" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="965" y="431.7969"/><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="62" x="900" y="453.792">DOMPDF</text><!--MD5=[02b0da7e54b74cbea8f6462e138178e8]
+entity FS--><rect fill="#193B4B" height="46.2969" style="stroke: #60A5FA; stroke-width: 1.5;" width="160" x="558" y="536.2969"/><rect fill="#193B4B" height="10" style="stroke: #60A5FA; stroke-width: 1.5;" width="15" x="698" y="541.2969"/><rect fill="#193B4B" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="696" y="543.2969"/><rect fill="#193B4B" height="2" style="stroke: #60A5FA; stroke-width: 1.5;" width="4" x="696" y="547.2969"/><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="120" x="573" y="569.292">Laravel filesystem</text><!--MD5=[96f7e1299d4a43069e6ed32352fcac20]
+entity HTTP--><ellipse cx="655" cy="53.2969" fill="#203653" rx="8" ry="8" style="stroke: #38BDF8; stroke-width: 2.0;"/><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="86" x="612" y="83.292">HTTP routes</text><!--MD5=[f9ba5bf973e7832d2ce5ed59077b93f7]
+entity DB--><path d="M1056.5,546.7969 C1056.5,536.7969 1117,536.7969 1117,536.7969 C1117,536.7969 1177.5,536.7969 1177.5,546.7969 L1177.5,572.0938 C1177.5,582.0938 1117,582.0938 1117,582.0938 C1117,582.0938 1056.5,582.0938 1056.5,572.0938 L1056.5,546.7969 " fill="#123631" style="stroke: #34D399; stroke-width: 1.5;"/><path d="M1056.5,546.7969 C1056.5,556.7969 1117,556.7969 1117,556.7969 C1117,556.7969 1177.5,556.7969 1177.5,546.7969 " fill="none" style="stroke: #34D399; stroke-width: 1.5;"/><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="101" x="1066.5" y="573.792">Relational data</text><!--MD5=[cf25d34b6f9695ab689953484c0b6ae1]
+entity Storage--><rect fill="#193B4B" height="39.2969" style="stroke: #000000; stroke-width: 1.5;" width="135" x="570.5" y="645.2969"/><polygon fill="#193B4B" points="688.5,650.2969,688.5,664.2969,700.5,664.2969,700.5,656.2969,694.5,650.2969,688.5,650.2969" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="694.5" x2="694.5" y1="650.2969" y2="656.2969"/><line style="stroke: #000000; stroke-width: 1.5;" x1="700.5" x2="694.5" y1="656.2969" y2="656.2969"/><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="105" x="580.5" y="671.292">Private uploads</text><!--MD5=[7ee3070378f2547a07045f974b3f1a6d]
+link HTTP to Route--><path d="M655,62.5569 C655,82.5869 655,134.3269 655,164.1769 " fill="none" id="HTTP-Route" style="stroke: #94A3B8; stroke-width: 1.0;"/><!--MD5=[d83fc647b9cf73a1555396aceb81d001]
+link Route to Owner--><path d="M615.57,210.4469 C586.12,226.9969 545.38,249.8869 512.05,268.6169 " fill="none" id="Route-&gt;Owner" style="stroke: #94A3B8; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#94A3B8" points="507.61,271.1169,517.4142,270.1801,511.9652,268.6608,513.4845,263.2118,507.61,271.1169" style="stroke: #94A3B8; stroke-width: 1.0;"/><!--MD5=[371f069031bbada707b8a438f4f7c0dd]
+link Route to Public--><path d="M655,210.4469 C655,228.8069 655,254.9769 655,274.6069 " fill="none" id="Route-&gt;Public" style="stroke: #94A3B8; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#94A3B8" points="655,279.6969,659,270.6969,655,274.6969,651,270.6969,655,279.6969" style="stroke: #94A3B8; stroke-width: 1.0;"/><!--MD5=[f003d6607ee02f8ccf670c278e04fc87]
+link Route to File--><path d="M700.01,210.3169 C739.26,229.5169 796.14,257.3469 836.84,277.2569 " fill="none" id="Route-&gt;File" style="stroke: #94A3B8; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#94A3B8" points="841.72,279.6469,835.4009,272.0925,837.2308,277.4452,831.8782,279.2752,841.72,279.6469" style="stroke: #94A3B8; stroke-width: 1.0;"/><!--MD5=[606cbd5589e9c8b6de874a5f8769bd6f]
+link Owner to Rules--><path d="M405.3,334.5769 C392.19,343.6769 378.23,353.9669 366,364.2969 C350.14,377.6969 333.85,393.8769 320.37,408.0669 " fill="none" id="Owner-&gt;Rules" style="stroke: #94A3B8; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#94A3B8" points="316.64,412.0069,325.729,408.2134,320.0744,408.373,319.9148,402.7184,316.64,412.0069" style="stroke: #94A3B8; stroke-width: 1.0;"/><text fill="#E2E8F0" font-family="DejaVu Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="100" x="367" y="378.292">user controller</text><!--MD5=[856193dce859b26d1cd2b1f2b39381fe]
+link Owner to Models--><path d="M517.02,332.5969 C567.22,355.1769 637.08,386.5969 689.36,410.1169 " fill="none" id="Owner-&gt;Models" style="stroke: #94A3B8; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#94A3B8" points="694.04,412.2269,687.4828,404.8782,689.4828,410.1697,684.1913,412.1697,694.04,412.2269" style="stroke: #94A3B8; stroke-width: 1.0;"/><!--MD5=[33aa8fd98eff756235fd5e9a0dcac464]
+link Owner to Service--><path d="M388.8,329.2869 C327.55,353.6169 235.51,390.1669 172.54,415.1769 " fill="none" id="Owner-&gt;Service" style="stroke: #94A3B8; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#94A3B8" points="167.68,417.1069,177.5208,417.5044,172.3273,415.2623,174.5694,410.0687,167.68,417.1069" style="stroke: #94A3B8; stroke-width: 1.0;"/><!--MD5=[05850bae628edd7f6b1e69b7b92c5465]
+link Owner to Views--><path d="M464.63,334.2969 C472.82,355.7869 483.82,384.6269 492.42,407.1769 " fill="none" id="Owner-&gt;Views" style="stroke: #94A3B8; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#94A3B8" points="494.21,411.8869,494.7327,402.0519,492.4247,407.2165,487.2601,404.9084,494.21,411.8869" style="stroke: #94A3B8; stroke-width: 1.0;"/><!--MD5=[2483b47a0440b4879e833a845fd0af93]
+link Public to Models--><path d="M671.95,325.8169 C688.96,347.9069 715.4,382.2569 735.24,408.0269 " fill="none" id="Public-&gt;Models" style="stroke: #94A3B8; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#94A3B8" points="738.36,412.0869,736.0398,402.5152,735.3101,408.1248,729.7005,407.3951,738.36,412.0869" style="stroke: #94A3B8; stroke-width: 1.0;"/><!--MD5=[3a5c9a976b6eaae9f394fd18d3e1b147]
+link Public to Views--><path d="M631.39,325.8169 C607.52,348.0969 570.29,382.8269 542.59,408.6669 " fill="none" id="Public-&gt;Views" style="stroke: #94A3B8; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#94A3B8" points="538.92,412.0869,548.2283,408.8689,542.5748,408.6748,542.769,403.0213,538.92,412.0869" style="stroke: #94A3B8; stroke-width: 1.0;"/><!--MD5=[4779b8f46a2531da210a7eb6a3ca52a0]
+link Public to PDF--><path d="M699.53,325.8169 C750.45,351.0169 833.6,392.1469 886.51,418.3169 " fill="none" id="Public-&gt;PDF" style="stroke: #94A3B8; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#94A3B8" points="891.22,420.6469,884.9203,413.0763,886.7365,418.4337,881.3791,420.2499,891.22,420.6469" style="stroke: #94A3B8; stroke-width: 1.0;"/><!--MD5=[48fde115a6b4c088f392b9495454e3e5]
+link Public to FS--><path d="M653.52,325.9369 C650.41,372.4669 643.21,480.2969 639.82,531.0069 " fill="none" id="Public-&gt;FS" style="stroke: #94A3B8; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#94A3B8" points="639.49,536.0269,644.0963,527.3216,639.8321,531.0386,636.1151,526.7743,639.49,536.0269" style="stroke: #94A3B8; stroke-width: 1.0;"/><!--MD5=[50140a52e2d83c0e4bcbcc5d0def0ee0]
+link File to Models--><path d="M867.19,325.8169 C847.25,348.0069 816.19,382.5369 792.98,408.3469 " fill="none" id="File-&gt;Models" style="stroke: #94A3B8; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#94A3B8" points="789.62,412.0869,798.6139,408.0731,792.9648,408.3704,792.6675,402.7214,789.62,412.0869" style="stroke: #94A3B8; stroke-width: 1.0;"/><!--MD5=[659114c892c7e0d86d18bc8f8e4442a3]
+link File to FS--><path d="M921.57,325.8969 C969.52,359.2669 1045.95,424.0569 1005,475.2969 C970.4,518.5969 820.38,540.9669 723.18,551.1269 " fill="none" id="File-&gt;FS" style="stroke: #94A3B8; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#94A3B8" points="718.02,551.6569,727.3838,554.7095,722.9935,551.1424,726.5606,546.752,718.02,551.6569" style="stroke: #94A3B8; stroke-width: 1.0;"/><!--MD5=[f4915a559b34f1951b589f0d836207b9]
+link Service to FS--><path d="M167.56,469.9969 C173.41,471.9269 179.29,473.7269 185,475.2969 C310.97,509.9769 460.7,534.1969 552.53,547.1869 " fill="none" id="Service-&gt;FS" style="stroke: #94A3B8; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#94A3B8" points="557.67,547.9169,549.305,542.7181,552.7174,547.2298,548.2057,550.6422,557.67,547.9169" style="stroke: #94A3B8; stroke-width: 1.0;"/><!--MD5=[7605b33711252c82ff65a9c9ca046591]
+link Models to DB--><path d="M850.67,473.1469 C912.96,493.0669 994.93,519.2669 1051.39,537.3169 " fill="none" id="Models-&gt;DB" style="stroke: #94A3B8; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#94A3B8" points="1056.43,538.9369,1049.0673,532.3954,1051.6656,537.4203,1046.6407,540.0185,1056.43,538.9369" style="stroke: #94A3B8; stroke-width: 1.0;"/><!--MD5=[c9f8849515fb41cf8a619ef2f95c8f81]
+link FS to Storage--><path d="M638,582.4969 C638,599.4069 638,622.6269 638,639.9269 " fill="none" id="FS-&gt;Storage" style="stroke: #94A3B8; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#94A3B8" points="638,645.0969,642,636.0969,638,640.0969,634,636.0969,638,645.0969" style="stroke: #94A3B8; stroke-width: 1.0;"/><!--MD5=[7d41e579061acc3cebbda792198c8356]
+@startuml
+title MultiResume Manager | UML Component
+skinparam backgroundColor #0B1220
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #E2E8F0
+skinparam titleFontColor #F8FAFC
+skinparam shadowing false
+skinparam ArrowColor #94A3B8
+skinparam componentStyle uml2
+skinparam component {
+ BackgroundColor #17263C
+ BorderColor #60A5FA
+ FontColor #E2E8F0
+}
+skinparam package {
+ BackgroundColor #121C2D
+ BorderColor #64748B
+ FontColor #E2E8F0
+}
+skinparam interface {
+ BackgroundColor #203653
+ BorderColor #38BDF8
+ FontColor #E2E8F0
+}
+skinparam database {
+ BackgroundColor #123631
+ BorderColor #34D399
+ FontColor #E2E8F0
+}
+top to bottom direction
+interface "HTTP routes" as HTTP
+package "Laravel monolith" {
+ component "Routing + middleware" as Route #203653
+ component "User / Admin\ncontrollers" as Owner #342D53
+ component "PublicResumeController" as Public #342D53
+ component "ResumeFileController" as File #342D53
+ component "ResumeRules\nuser-side validation" as Rules #253653
+ component "Eloquent models\nResume + sections" as Models #123631
+ component "ResumeFiles\nfile lifecycle" as Service #253653
+ component "Blade views\nHTML + PDF template" as Views #193B4B
+ component "DOMPDF" as PDF #342D53
+ component "Laravel filesystem" as FS #193B4B
+}
+database "Relational data" as DB
+artifact "Private uploads" as Storage #193B4B
+HTTP - - Route
+Route ..> Owner
+Route ..> Public
+Route ..> File
+Owner ..> Rules : user controller
+Owner ..> Models
+Owner ..> Service
+Owner ..> Views
+Public ..> Models
+Public ..> Views
+Public ..> PDF
+Public ..> FS
+File ..> Models
+File ..> FS
+Service ..> FS
+Models ..> DB
+FS ..> Storage
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-deb13u1-Debian
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>

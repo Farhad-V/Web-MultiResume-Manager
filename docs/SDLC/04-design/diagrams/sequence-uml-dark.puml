@@ -1,0 +1,68 @@
+@startuml
+title MultiResume Manager | UML Sequence — PDF download
+skinparam backgroundColor #0B1220
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #E2E8F0
+skinparam defaultFontSize 14
+skinparam titleFontColor #F8FAFC
+skinparam shadowing false
+skinparam ArrowColor #93C5FD
+skinparam sequence {
+ ActorBorderColor #38BDF8
+ ActorBackgroundColor #193B4B
+ ActorFontColor #E2E8F0
+ ParticipantBorderColor #60A5FA
+ ParticipantBackgroundColor #203653
+ ParticipantFontColor #E2E8F0
+ LifeLineBorderColor #64748B
+ LifeLineBackgroundColor #253653
+ ArrowColor #94A3B8
+ GroupBorderColor #64748B
+ GroupBackgroundColor #253653
+ GroupHeaderFontColor #E2E8F0
+ GroupFontColor #E2E8F0
+}
+hide footbox
+actor Visitor as V #193B4B
+participant "PublicResume\nController" as C #342D53
+participant "Resume\n(Eloquent)" as M #123631
+participant "Session" as S #203653
+participant "DOMPDF" as P #342D53
+participant "Private disk" as F #193B4B
+V -> C : GET PDF (public link)
+activate C
+C -> M : find active resume
+M --> C : resume or not found
+alt Missing / inactive
+  C --> V : 404 Not Found
+else Active
+  C -> M : allowsPublicAccess(request)
+  opt Password protected
+    M -> S : read current access grant
+    S --> M : grant / absent
+  end
+  M --> C : allowed?
+  alt Not allowed
+    C --> V : redirect to password form
+  else Allowed
+    alt Requested download mode disabled
+      C --> V : 403 Forbidden
+    else Generated mode enabled
+      C -> P : render Blade PDF (A4)
+      P --> C : PDF
+      C --> V : attachment
+    else Uploaded mode enabled
+      C -> F : exists(path)?
+      F --> C : exists?
+      alt File absent
+        C --> V : 404 Not Found
+      else File present
+        C -> F : download(path, filename)
+        F --> C : attachment response
+        C --> V : attachment
+      end
+    end
+  end
+end
+deactivate C
+@enduml
