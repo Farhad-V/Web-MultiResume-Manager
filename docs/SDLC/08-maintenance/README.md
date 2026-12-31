@@ -13,3 +13,10 @@ Maintenance, dependency controls and incident response.
 [Return to documentation map](../../README.md).
 
 - [Incident triage](incident-triage.md)
+
+## Core deliverables
+
+- [Maintenance plan](Deliverables/01-Operations/MAINTENANCE-PLAN.md)
+- [Known limitations and follow-up](Deliverables/02-Risks/KNOWN-LIMITATIONS.md)
+
+[All SDLC deliverables](../DELIVERABLES.md).

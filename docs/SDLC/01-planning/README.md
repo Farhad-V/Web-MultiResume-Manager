@@ -10,3 +10,10 @@ Planning method and completion gates.
 - [Project Planning Overview](project-planning-overview.md)
 
 [Return to documentation map](../../README.md).
+
+## Core deliverables
+
+- [Project plan and scope](Deliverables/01-Scope/PROJECT-PLAN.md)
+- [Planning risk register](Deliverables/02-Risks/RISK-REGISTER.md)
+
+[All SDLC deliverables](../DELIVERABLES.md).

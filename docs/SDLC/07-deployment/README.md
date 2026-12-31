@@ -18,3 +18,10 @@ Environment, architecture, upgrade and recovery procedures.
 - [Upgrade procedure](upgrade-activity.md)
 
 - [Coordinated backup and recovery](backup-recovery-activity.md)
+
+## Core deliverables
+
+- [Release readiness record](Deliverables/01-Release/RELEASE-READINESS.md)
+- [Deployment and upgrade runbook](Deliverables/02-Operations/DEPLOYMENT-RUNBOOK.md)
+
+[All SDLC deliverables](../DELIVERABLES.md).

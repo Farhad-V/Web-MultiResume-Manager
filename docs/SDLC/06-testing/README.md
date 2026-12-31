@@ -18,3 +18,10 @@ Strategy, inventories, manual/security matrices and evidence records.
 - [Documentation review — 2026-10-06](documentation-review-2026-10-06.md)
 
 - [Verification layers](verification-layers.md)
+
+## Core deliverables
+
+- [Software testing lifecycle (STLC) plan](Deliverables/01-Planning/STLC-TEST-PLAN.md)
+- [Test report](Deliverables/02-Results/TEST-REPORT.md)
+
+[All SDLC deliverables](../DELIVERABLES.md).

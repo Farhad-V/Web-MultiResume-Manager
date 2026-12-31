@@ -16,3 +16,5 @@ These eight areas organize engineering responsibilities. Work can revisit requir
 Security, privacy, accessibility, reliability, maintainability and documentation apply across the areas. Requirements identify acceptance, analysis identifies rules/risks, design describes the technical response, implementation produces the change, and verification records evidence at the appropriate boundary. Production deployment/recovery needs actual environment evidence.
 
 [Return to documentation map](../README.md).
+
+[Core SDLC deliverables](DELIVERABLES.md) — concise phase-specific engineering outputs with source and verification boundaries.

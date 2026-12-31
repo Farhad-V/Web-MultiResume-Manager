@@ -14,3 +14,10 @@ Source conventions, implementation status and locked dependencies.
 [Return to documentation map](../../README.md).
 
 - [Change delivery](change-delivery.md)
+
+## Core deliverables
+
+- [Implementation summary](Deliverables/01-Implementation/IMPLEMENTATION-SUMMARY.md)
+- [Build and verification procedure](Deliverables/02-Verification/BUILD-AND-VERIFICATION.md)
+
+[All SDLC deliverables](../DELIVERABLES.md).

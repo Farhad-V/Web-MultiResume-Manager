@@ -16,3 +16,11 @@ Functional/non-functional/security requirements, stories and validation.
 [Return to documentation map](../../README.md).
 
 - [Roles and use cases](roles-and-use-cases.md)
+
+## Core deliverables
+
+- [Software requirements specification (SRS)](Deliverables/01-Specification/SRS.md)
+- [Requirements traceability matrix (RTM)](Deliverables/02-Traceability/RTM.md)
+- [Acceptance criteria](Deliverables/03-Acceptance/ACCEPTANCE-CRITERIA.md)
+
+[All SDLC deliverables](../DELIVERABLES.md).

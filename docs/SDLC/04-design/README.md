@@ -38,3 +38,11 @@ Architecture, schema, routes, authorization, storage, presentation and decisions
 - [Editor sections, validation and unsaved changes](editor-interaction-flow.md)
 
 - [Page navigation sitemap](site-map.md)
+
+## Core deliverables
+
+- [Software design description (SDD)](Deliverables/01-Architecture/SDD.md)
+- [Route and relational data design](Deliverables/02-Data/API-DATA-DESIGN.md)
+- [User interface and accessibility design](Deliverables/03-UX/UI-DESIGN.md)
+
+[All SDLC deliverables](../DELIVERABLES.md).
