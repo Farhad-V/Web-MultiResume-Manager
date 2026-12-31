@@ -6,7 +6,7 @@ Source baseline: 0ca188f. This is documentation evidence, not production certifi
 
 ## Environment boundaries
 
-Development uses Windows/XAMPP and the folder Web-MultiResume-Manager. CI uses PHP 8.2/Node.js 22 on a hosted Ubuntu runner. Production topology is not inferred from development or README examples. Requirements and installed versions are recorded in [dependency baseline](../05-Implementation/dependency-baseline.md).
+Development uses Windows/XAMPP and the folder Web-MultiResume-Manager. CI uses PHP 8.2/Node.js 22 on a hosted Ubuntu runner. Production topology is not inferred from development or README examples. Requirements and installed versions are recorded in [dependency baseline](../05-Implementation/01-%28BFD%29-Backend-Foundation-and-Data.md#locked-dependency-baseline).
 
 ## Configuration inventory
 
