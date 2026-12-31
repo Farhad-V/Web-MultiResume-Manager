@@ -152,3 +152,11 @@ button:not([type=button][class*=absolute]), a.inline-flex[class*=bg-] { min-heig
     outline: 3px solid var(--rf-focus);
     outline-offset: 3px;
 }
+
+/* Interactive field boundaries need stronger contrast than decorative panel lines.
+   Keep the existing focused border, ring, and validation behavior. */
+:root { --rf-control-boundary: #758196; }
+.rf-login :is(#email, #password):not(:focus),
+form[data-resume-editor] :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea, select):not(:focus) {
+    border-color: var(--rf-control-boundary);
+}
