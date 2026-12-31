@@ -1,21 +1,14 @@
 # 07 — Deployment and release
 
-Separate local setup, release approval and operating procedures. The current evidence is candidate-level only, not a claim of production deployment.
+The roadmap has two connected tracks: technical deployment (production preparation → production release) and release for users (release planning → go-live and handover). Both converge on maintenance. Testing success and owner release approval are separate prerequisites; source CI does not authorize or certify production deployment.
 
-## Runbooks
+| Deliverable | Scope |
+| --- | --- |
+| [01 — Production preparation (PP)](01-%28PP%29-Production-Preparation.md) | Hosting, network/DNS, TLS, database, configuration, CI, backup planning, staging, local setup |
+| [02 — Release planning (RP)](02-%28RP%29-Release-Planning.md) | Schedule, responsibilities, rollout, downtime, notes, documentation, training, communication |
+| [03 — Production release (PR)](03-%28PR%29-Production-Release.md) | Backup, deployment, migration, smoke/health checks, monitoring, recovery and rollback |
+| [04 — Go-live and handover (GLH)](04-%28GLH%29-Go-Live-and-Handover.md) | Go/no-go, access, announcement, support, feedback, issues, handover and review |
 
-- [Local development](local-development.md)
-- [Environment and configuration](environment-and-configuration.md)
-- [Deployment and upgrades](deployment.md)
-- [Deployment and upgrade runbook](Deliverables/02-Operations/DEPLOYMENT-RUNBOOK.md)
-- [Backup and recovery](backup-and-recovery-runbook.md)
-- [Deployment boundaries](deployment-architecture.md)
+[Published release history and candidate evidence](Release-History/README.md) remain separate historical records. The existing diagrams are embedded in their relevant deliverables. The public GitHub Pages prototype is not a deployed Laravel system.
 
-## Release decision
-
-- [Release pipeline](release-pipeline.md)
-- [Versioning strategy](versioning-strategy.md)
-- [Release readiness](Deliverables/01-Release/RELEASE-READINESS.md)
-- [Release history and current evidence](Release-History/README.md)
-
-[Back to overview](../README.md).
+[Testing](../06-Testing/README.md) · [Maintenance](../08-Maintenance-Evolution/README.md) · [SDLC overview](../README.md).

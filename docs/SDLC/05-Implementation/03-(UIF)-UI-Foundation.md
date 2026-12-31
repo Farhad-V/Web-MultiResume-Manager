@@ -6,7 +6,7 @@
 
 `application/package.json` declares Alpine.js, Tailwind CSS, Vite and Laravel Vite plugin. With locked `npm ci`, run `npm run dev` for local assets or `npm run build` for compiled production assets. Blade and Laravel provide routes and server-rendered views; `resources/js/app.js` imports bootstrap, appearance and workspace modules, then starts Alpine.
 
-[Package manifest](../../../application/package.json) · [JS entry](../../../application/resources/js/app.js) · [CSS](../../../application/resources/css/app.css) · [Local setup](../07-Deployment-Release/local-development.md).
+[Package manifest](../../../application/package.json) · [JS entry](../../../application/resources/js/app.js) · [CSS](../../../application/resources/css/app.css) · [Local setup](../07-Deployment-Release/01-%28PP%29-Production-Preparation.md#local-development).
 
 ## Folder and component structure
 

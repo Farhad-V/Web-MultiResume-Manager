@@ -134,7 +134,7 @@ Source inspection of main `dcd8e80c11fc1933046466a29a6bf1afe3fd91b6` on 2026-12-
 
 ## Local preparation and CI entry
 
-From repository checkout use `application/` for PHP/npm commands. Install locked dependencies and run `php artisan test` with test configuration. [phpunit.xml](../../../application/phpunit.xml), [tests.yml](../../../.github/workflows/tests.yml), [browser workflow](../../../.github/workflows/browser-acceptance.yml), [PDF workflow](../../../.github/workflows/pdf-quality.yml), [recovery workflow](../../../.github/workflows/isolated-backup-recovery.yml) and [Orca workflow](../../../.github/workflows/orca-navigation.yml) document the actual steps. See [local setup](../07-Deployment-Release/local-development.md) if required.
+From repository checkout use `application/` for PHP/npm commands. Install locked dependencies and run `php artisan test` with test configuration. [phpunit.xml](../../../application/phpunit.xml), [tests.yml](../../../.github/workflows/tests.yml), [browser workflow](../../../.github/workflows/browser-acceptance.yml), [PDF workflow](../../../.github/workflows/pdf-quality.yml), [recovery workflow](../../../.github/workflows/isolated-backup-recovery.yml) and [Orca workflow](../../../.github/workflows/orca-navigation.yml) document the actual steps. See [local setup](../07-Deployment-Release/01-%28PP%29-Production-Preparation.md#local-development) if required.
 
 Use explicit XAMPP PHP executable and GD when testing local images, check required extensions and matching Node/npm versions. Never reset a development/production database, replace a real application key, expose private file paths/credentials, or upload actual resumes as test artifacts. Do not infer MySQL locking or production behavior from SQLite.
 

@@ -10,7 +10,7 @@ Verify usability, accessibility, browser compatibility, responsive layouts, visu
 | Browser and screen size | Locked Chromium desktop/mobile viewport and zoom samples; cross-browser and physical-device tests remain separate. |
 | Visual UI | Browser appearance checks and actual PDF raster inspections below. |
 | Localization | English primary and German secondary; Latin/German PDF samples verified; no universal localization claim. |
-| Installation and upgrade | Isolated test setup and CI builds are evidenced; deployment/upgrade acceptance is not. See [deployment and upgrades](../07-Deployment-Release/deployment.md). |
+| Installation and upgrade | Isolated test setup and CI builds are evidenced; deployment/upgrade acceptance is not. See [deployment and upgrades](../07-Deployment-Release/03-%28PR%29-Production-Release.md#deployment-upgrades-and-recovery). |
 | Feedback and retest | Actual observed failures and scoped fixes/retests below; no invented user feedback. |
 
 ## Manual acceptance checklist
