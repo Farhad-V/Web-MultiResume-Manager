@@ -4,7 +4,7 @@ Status: Documented baseline
 Reviewed: 2026-10-06
 Evidence baseline: local commit 0ca188f (merged project rename), with release history through v1.2.1.
 
-The [root installation guide](../../../README.md) owns initial setup instructions. Use PHP 8.2+, Composer, compatible Node/npm, a configured database and required PHP extensions. Production should serve only public/, use HTTPS and APP_DEBUG=false, and protect .env and storage.
+The [local development guide](local-development.md) owns initial setup instructions. Use PHP 8.2+, Composer, compatible Node/npm, a configured database and required PHP extensions. Production should serve only public/, use HTTPS and APP_DEBUG=false, and protect .env and storage.
 
 ## Upgrade sequence
 

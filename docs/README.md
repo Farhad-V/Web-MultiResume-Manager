@@ -25,7 +25,7 @@ This documentation describes the existing Laravel application. It borrows OmniDe
 
 Keep each topic in one authoritative document and link to it elsewhere. Change the relevant documents when behavior changes. Use **Proposed**, **Implemented**, and **Verified** accurately: source inspection supports implementation claims; verification needs a recorded check and environment. A passed automated suite does not demonstrate every user journey or production readiness. Never store credentials, private resumes or personal contact details here.
 
-The root [README](../README.md) remains the quick-start guide. This map is the entry point for engineering documentation.
+The root [README](../README.md) is the portfolio overview. This map is the entry point for engineering documentation; see [local development](SDLC/07-deployment/local-development.md) for setup.
 
 ## Detailed area indexes
 
