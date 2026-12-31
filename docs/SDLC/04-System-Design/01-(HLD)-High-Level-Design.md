@@ -46,7 +46,7 @@ Server-side role/ownership and active-account checks, current public access gran
 
 ## Backup and recovery
 
-Coordinate database, private uploads and original application key; validate restore before claiming recovery. Isolated recovery was exercised and evidence recorded; operational RPO/RTO, backup retention and production restores need separate decisions. [Recovery runbook](../07-Deployment-Release/backup-and-recovery-runbook.md).
+Coordinate database, private uploads and original application key; validate restore before claiming recovery. Isolated recovery was exercised and evidence recorded; operational RPO/RTO, backup retention and production restores need separate decisions. [Recovery runbook](../07-Deployment-Release/03-%28PR%29-Production-Release.md#backup-and-recovery-runbook).
 
 ## Performance, scalability and monitoring
 

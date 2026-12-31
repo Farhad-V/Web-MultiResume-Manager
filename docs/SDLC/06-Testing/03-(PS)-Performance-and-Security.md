@@ -32,7 +32,7 @@ Exact named methods above are traceability; execution evidence is in [closure](0
 
 ## Isolated recovery procedure
 
-Use the [recovery workflow](../../../.github/workflows/isolated-backup-recovery.yml) and [backup/recovery runbook](../07-Deployment-Release/backup-and-recovery-runbook.md). Create disposable fixture; back up database, private uploads, original test key/config; restore into distinct isolated environment; compare schema/table contents and file hashes; exercise restored authentication, scoped access, edit and PDF behavior; record elapsed time/limitations and discard test environment. Provisional rehearsal limits apply only to the fixture and are not production RPO/RTO.
+Use the [recovery workflow](../../../.github/workflows/isolated-backup-recovery.yml) and [backup/recovery runbook](../07-Deployment-Release/03-%28PR%29-Production-Release.md#backup-and-recovery-runbook). Create disposable fixture; back up database, private uploads, original test key/config; restore into distinct isolated environment; compare schema/table contents and file hashes; exercise restored authentication, scoped access, edit and PDF behavior; record elapsed time/limitations and discard test environment. Provisional rehearsal limits apply only to the fixture and are not production RPO/RTO.
 
 
 ## Isolated backup recovery evidence

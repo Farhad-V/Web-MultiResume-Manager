@@ -6,7 +6,7 @@
 
 Operate from `application/` using PHP 8.2+, Composer and a configured relational database; Laravel 12 is the application framework. Windows/XAMPP with a virtual host pointing only to `application/public/` is documented; Bash/Linux with Artisan's development server is another local option. The example uses SQLite; MySQL can be configured for development. CI runs PHP 8.2, Node.js 22 and disposable SQLite. Match PHP extensions and supported Node/npm versions.
 
-[Local development procedure](../07-Deployment-Release/local-development.md) · [Composer manifest](../../../application/composer.json) · [CI workflow](../../../.github/workflows/tests.yml).
+[Local development procedure](../07-Deployment-Release/01-%28PP%29-Production-Preparation.md#local-development) · [Composer manifest](../../../application/composer.json) · [CI workflow](../../../.github/workflows/tests.yml).
 
 ## Version control and branching
 
