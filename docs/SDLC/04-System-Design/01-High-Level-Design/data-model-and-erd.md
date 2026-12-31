@@ -10,6 +10,6 @@ The ERD focuses on product entities and key relationships. Profile optionality d
 
 The diagram summarizes the documented view. The explanation above provides its context and limitations.
 
-![Data Model And Erd](../diagrams/data-model-and-erd.svg)
+![Data Model And Erd](../../03-System-Analysis/Diagrams/data-model-and-erd.svg)
 
-[Editable PlantUML source](../diagrams/data-model-and-erd.puml) · [Full-size diagram](../diagrams/data-model-and-erd.svg)
+[Editable PlantUML source](../../03-System-Analysis/Diagrams/data-model-and-erd.puml) · [Full-size diagram](../../03-System-Analysis/Diagrams/data-model-and-erd.svg)

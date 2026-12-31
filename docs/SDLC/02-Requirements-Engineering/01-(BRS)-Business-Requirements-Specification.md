@@ -8,11 +8,11 @@ Maintaining separate CV versions for different applications leads to repeated ed
 
 | ID | Business requirement | Success criterion |
 | --- | --- | --- |
-| BR-001 | Maintain distinct, tailored resumes through one managed workspace. | An owner can keep multiple versions and update structured sections independently. |
-| BR-002 | Deliver a professional resume to an employer without forcing the visitor to create an account. | Selected public resumes are readable and permitted PDF downloads work. |
-| BR-003 | Protect owner privacy and control what is shared. | Unauthorized management/file access is rejected; inactive resumes and revoked access grants are handled. |
-| BR-004 | Make career evidence and content easy to understand. | Experience, education, skills, projects and certificates can be presented clearly with supported evidence links. |
-| BR-005 | Maintain a dependable, maintainable product. | Changes are reviewed, required CI passes, and backup/recovery procedures have recorded evidence and clear operational limits. |
+| BRS-001 | Maintain distinct, tailored resumes through one managed workspace. | An owner can keep multiple versions and update structured sections independently. |
+| BRS-002 | Deliver a professional resume to an employer without forcing the visitor to create an account. | Selected public resumes are readable and permitted PDF downloads work. |
+| BRS-003 | Protect owner privacy and control what is shared. | Unauthorized management/file access is rejected; inactive resumes and revoked access grants are handled. |
+| BRS-004 | Make career evidence and content easy to understand. | Experience, education, skills, projects and certificates can be presented clearly with supported evidence links. |
+| BRS-005 | Maintain a dependable, maintainable product. | Changes are reviewed, required CI passes, and backup/recovery procedures have recorded evidence and clear operational limits. |
 
 ## Business scope and constraints
 

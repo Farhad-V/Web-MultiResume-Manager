@@ -12,6 +12,6 @@
 
 These are proposed work items; no fake deadlines, performance targets, malware-scanning assurance, production recovery guarantee or compliance certification. The authoritative backlog determines future scope.
 
-**Sources:** [Backlog](../../../02-Requirements-Engineering/06-%28PB%29-Product-Backlog.md) · [Threat register](../../../03-System-Analysis/security-threat-model-and-risk-register.md) · [Evidence boundaries](../../../05-Implementation/implementation-status.md).
+**Sources:** [Backlog](../../../02-Requirements-Engineering/06-%28PB%29-Product-Backlog.md) · [Threat register](../../../03-System-Analysis/01-%28FS%29-Feasibility-Study.md#technical-risk-assessment) · [Evidence boundaries](../../../05-Implementation/implementation-status.md).
 
 [Return to deliverables index](../../../DELIVERABLES.md).

@@ -15,6 +15,6 @@
 
 The core journeys are owner sign-in and resume creation/editing, controlled sharing and public access/download, administrator account management, and maintenance/recovery. Privacy, authorization and data integrity are critical; feature and usability changes are prioritized by the product owner.
 
-Full user stories, use cases and diagrams belong in **System Analysis**: [user stories and use cases](../03-System-Analysis/user-stories-and-use-cases.md) · [roles and use-case diagram](../03-System-Analysis/roles-and-use-cases.md).
+Full user stories, use cases and diagrams belong in **System Analysis**: [user stories and use cases](../03-System-Analysis/03-%28PDM%29-Process-and-Data-Models.md#user-stories-and-use-case-scenarios) · [roles and use-case diagram](../03-System-Analysis/03-%28PDM%29-Process-and-Data-Models.md#use-case-model).
 
 [Business requirements](01-%28BRS%29-Business-Requirements-Specification.md) · [System requirements](03-%28SyRS%29-System-Requirements-Specification.md) · [Traceability](05-%28RTM%29-Requirements-Traceability-Matrix.md).

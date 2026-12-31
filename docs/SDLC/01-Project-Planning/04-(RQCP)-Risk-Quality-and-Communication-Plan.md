@@ -4,7 +4,7 @@
 
 ## Risk register
 
-Plan-level view of the existing RISK identifiers; domain-specific details remain in the [threat model and risk register](../03-System-Analysis/security-threat-model-and-risk-register.md). Probability/severity and residual-risk sign-off require contextual review.
+Plan-level view of the existing RISK identifiers; domain-specific details remain in the [threat model and risk register](../03-System-Analysis/01-%28FS%29-Feasibility-Study.md#technical-risk-assessment). Probability/severity and residual-risk sign-off require contextual review.
 
 | Risk | Existing control / response | Residual risk or action |
 | --- | --- | --- |
