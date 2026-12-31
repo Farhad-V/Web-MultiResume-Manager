@@ -1,0 +1,64 @@
+@startuml
+title MultiResume Manager | UML Component
+skinparam backgroundColor #0B1220
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam defaultFontColor #E2E8F0
+skinparam titleFontColor #F8FAFC
+skinparam shadowing false
+skinparam ArrowColor #94A3B8
+skinparam componentStyle uml2
+skinparam component {
+ BackgroundColor #17263C
+ BorderColor #60A5FA
+ FontColor #E2E8F0
+}
+skinparam package {
+ BackgroundColor #121C2D
+ BorderColor #64748B
+ FontColor #E2E8F0
+}
+skinparam interface {
+ BackgroundColor #203653
+ BorderColor #38BDF8
+ FontColor #E2E8F0
+}
+skinparam database {
+ BackgroundColor #123631
+ BorderColor #34D399
+ FontColor #E2E8F0
+}
+top to bottom direction
+interface "HTTP routes" as HTTP
+package "Laravel monolith" {
+ component "Routing + middleware" as Route #203653
+ component "User / Admin\ncontrollers" as Owner #342D53
+ component "PublicResumeController" as Public #342D53
+ component "ResumeFileController" as File #342D53
+ component "ResumeRules\nuser-side validation" as Rules #253653
+ component "Eloquent models\nResume + sections" as Models #123631
+ component "ResumeFiles\nfile lifecycle" as Service #253653
+ component "Blade views\nHTML + PDF template" as Views #193B4B
+ component "DOMPDF" as PDF #342D53
+ component "Laravel filesystem" as FS #193B4B
+}
+database "Relational data" as DB
+artifact "Private uploads" as Storage #193B4B
+HTTP -- Route
+Route ..> Owner
+Route ..> Public
+Route ..> File
+Owner ..> Rules : user controller
+Owner ..> Models
+Owner ..> Service
+Owner ..> Views
+Public ..> Models
+Public ..> Views
+Public ..> PDF
+Public ..> FS
+File ..> Models
+File ..> FS
+Service ..> FS
+Models ..> DB
+FS ..> Storage
+@enduml

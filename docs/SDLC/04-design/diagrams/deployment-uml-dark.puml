@@ -1,0 +1,49 @@
+@startuml
+title MultiResume Manager | UML Deployment
+skinparam backgroundColor #0B1220
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 15
+skinparam defaultFontColor #E2E8F0
+skinparam titleFontColor #F8FAFC
+skinparam shadowing false
+skinparam ArrowColor #94A3B8
+skinparam node {
+  BackgroundColor #17263C
+  BorderColor #60A5FA
+  FontColor #E2E8F0
+}
+skinparam artifact {
+  BackgroundColor #253653
+  BorderColor #38BDF8
+  FontColor #E2E8F0
+}
+skinparam database {
+  BackgroundColor #123631
+  BorderColor #34D399
+  FontColor #E2E8F0
+}
+skinparam note {
+  BackgroundColor #322E24
+  BorderColor #FBBF24
+  FontColor #FDE68A
+}
+top to bottom direction
+node "Client" <<device>> as Client #17263C {
+  node "Web browser" <<executionEnvironment>> as Browser #203653
+}
+node "Development workstation" <<device>> as Host #1C263C {
+  node "PHP 8.2+ / Artisan HTTP server" <<executionEnvironment>> as PHP #262B48 {
+    artifact "Laravel application" as App #342D53
+    artifact "public/build assets" as Assets #193B4B
+    artifact "DOMPDF library" as Pdf #342D53
+    App ..> Pdf : uses
+  }
+  node "Node.js / Vite" <<executionEnvironment>> as Build #203653
+  database "SQLite (default)\nresume + session data" as SQLite #123631
+  artifact "Private upload files\nstorage/app/private" as Files #193B4B
+  Build ..> Assets : builds
+  App -down- SQLite : PDO
+  App -down- Files : filesystem
+}
+Browser -down- PHP : local HTTP
+@enduml

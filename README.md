@@ -25,19 +25,19 @@ The images show the offline prototype with fictional data, not a connected accou
 
 MySQL is documented for development; CI uses isolated SQLite. [Technology rationale and trade-offs](docs/SDLC/04-design/design-decisions-and-trade-offs.md#technology-selection) · [Architecture diagram](docs/SDLC/04-design/system-architecture-diagram.md) · [Access sequence](docs/SDLC/04-design/public-access-sequence-diagram.md) · [Source](application)
 
-## Architecture diagrams
+## UML architecture
 
-![System architecture: browser, Laravel monolith, Blade/PDF rendering and persistence boundaries](docs/SDLC/04-design/diagrams/system-architecture-dark.svg)
+![UML deployment diagram — local development nodes, execution environments and artifacts](docs/SDLC/04-design/diagrams/deployment-uml-dark.svg)
 
-[System architecture and source diagram](docs/SDLC/04-design/system-architecture-diagram.md)
+**Deployment:** local development topology (SQLite default or optional MySQL), not a production deployment claim. [PlantUML](docs/SDLC/04-design/diagrams/deployment-uml-dark.puml) · [Local setup](docs/SDLC/07-deployment/local-development.md)
 
-![Software architecture: web routes, controllers, Eloquent, ResumeFiles, presentation and storage](docs/SDLC/04-design/diagrams/software-architecture-dark.svg)
+![UML component diagram — Laravel HTTP interface and component dependencies](docs/SDLC/04-design/diagrams/component-uml-dark.svg)
 
-[Component design and source diagram](docs/SDLC/04-design/component-diagram.md)
+**Component:** one Laravel application with explicit dependencies. [PlantUML](docs/SDLC/04-design/diagrams/component-uml-dark.puml) · [Component design](docs/SDLC/04-design/component-diagram.md)
 
-![Resume data and sharing workflow: relational ownership, access gate, HTML and PDF paths](docs/SDLC/04-design/diagrams/data-sharing-dark.svg)
+![UML sequence diagram — PDF authorization, mode and file validation](docs/SDLC/04-design/diagrams/sequence-uml-dark.svg)
 
-[ERD](docs/SDLC/04-design/data-model-and-erd.md) · [Public access sequence](docs/SDLC/04-design/public-access-sequence-diagram.md) · [PDF rendering design](docs/SDLC/04-design/pdf-rendering-design.md)
+**Sequence:** controlled public PDF download. [PlantUML](docs/SDLC/04-design/diagrams/sequence-uml-dark.puml) · [Public access](docs/SDLC/04-design/public-access-sequence-diagram.md) · [ERD](docs/SDLC/04-design/data-model-and-erd.md)
 
 ## Design system
 
