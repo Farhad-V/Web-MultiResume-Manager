@@ -1,0 +1,57 @@
+name: Isolated Backup Recovery
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recovery-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  recovery:
+    name: SQLite backup and restored application journeys
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: application
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: mbstring, dom, fileinfo, pdo_sqlite, sqlite3, gd
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: application/package-lock.json
+      - name: Install application dependencies
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci
+          npm run build
+      - name: Install PDF text verifier and validate harness
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          php -v
+          python3 --version
+          pdftotext -v
+          php -l tests/Recovery/rehearsal-fixtures.php
+          python3 -m py_compile tests/Recovery/rehearse.py
+          git rev-parse HEAD
+      - name: Execute isolated backup, restore and recovery checks
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python3 tests/Recovery/rehearse.py
