@@ -1,0 +1,158 @@
+name: Focused Orca navigation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/orca-navigation.yml'
+      - 'browser-qa/orca-navigation.cjs'
+  pull_request:
+    paths:
+      - '.github/workflows/orca-navigation.yml'
+      - 'browser-qa/orca-navigation.cjs'
+permissions:
+  contents: read
+
+jobs:
+  orca:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Record actual checkout
+        run: |
+          echo "QA_CHECKOUT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          git log -1 --oneline
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
+        with:
+          php-version: '8.2'
+          extensions: mbstring, dom, fileinfo, pdo_sqlite, gd
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+      - name: Install exact app and create disposable synthetic accounts
+        working-directory: application
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci
+          npm run build
+          cat > .env <<EOF
+          APP_NAME="MultiResume Manager"
+          APP_ENV=local
+          APP_KEY=
+          APP_DEBUG=false
+          APP_URL=http://127.0.0.1:8123
+          DB_CONNECTION=sqlite
+          DB_DATABASE=$RUNNER_TEMP/orca-smoke.sqlite
+          SESSION_DRIVER=database
+          CACHE_STORE=file
+          QUEUE_CONNECTION=sync
+          MAIL_MAILER=array
+          TURNSTILE_ENABLED=false
+          BCRYPT_ROUNDS=4
+          EOF
+          touch "$RUNNER_TEMP/orca-smoke.sqlite"
+          php artisan key:generate
+          php artisan migrate --force
+          php artisan tinker --execute='$u=\App\Models\User::factory()->create(["name"=>"Synthetic Orca Owner","email"=>"orca-owner@example.test"]); $r=$u->resumes()->create(["title"=>"Synthetic Screen Reader Resume","full_name"=>"Synthetic Screen Reader Applicant","public_link"=>"orca-synthetic-public","status"=>"active","download_resume_type"=>"generated","skill_display_style"=>"compact","theme"=>"professional_blue","resume_password_hash"=>\Illuminate\Support\Facades\Hash::make("synthetic-public-password")]); $r->skills()->create(["skill_name"=>"Synthetic Accessible Skill","skill_category"=>"Engineering"]);'
+          php artisan serve --host=127.0.0.1 --port=8123 > "$RUNNER_TEMP/orca-smoke-server.log" 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8123/login >/dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Provision official OS screen-reader and audio stack
+        run: |
+          timeout 240s sudo apt-get update
+          timeout 300s sudo apt-get install -y --no-install-recommends orca at-spi2-core dbus-x11 gsettings-desktop-schemas xvfb xauth xdotool openbox speech-dispatcher speech-dispatcher-espeak-ng pulseaudio pulseaudio-utils
+          orca --version
+          orca --help
+          dpkg-query -W orca at-spi2-core speech-dispatcher speech-dispatcher-espeak-ng pulseaudio
+      - name: Provision locked Playwright headed Chromium
+        working-directory: browser-qa
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/orca-playwright-browsers
+        run: |
+          npm ci
+          timeout 240s npx playwright install --with-deps chromium
+      - name: Run actual Orca, speech-dispatcher and Chromium with X11 keyboard
+        working-directory: browser-qa
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/orca-playwright-browsers
+          ORCA_OUTPUT: ${{ runner.temp }}/orca-smoke-evidence
+          MULTIRESUME_QA_DISPOSABLE: '1'
+        run: |
+          mkdir -p "$ORCA_OUTPUT"
+          xvfb-run -a -s '-screen 0 1280x900x24' dbus-run-session -- bash -euo pipefail <<'SESSION'
+          export GDK_BACKEND=x11 NO_AT_BRIDGE=0 ACCESSIBILITY_ENABLED=1
+          export XDG_RUNTIME_DIR="$(mktemp -d "$RUNNER_TEMP/orca-runtime.XXXXXX")"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/orca-config"
+          export XDG_DATA_HOME="$RUNNER_TEMP/orca-data"
+          export XDG_CACHE_HOME="$RUNNER_TEMP/orca-cache"
+          mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_CACHE_HOME"
+          export LANG=C.UTF-8 TZ=UTC
+          gsettings set org.gnome.desktop.interface toolkit-accessibility true
+          openbox --sm-disable > "$ORCA_OUTPUT/openbox.log" 2>&1 &
+          sleep 2
+          gdbus call --session --dest org.a11y.Bus --object-path /org/a11y/bus --method org.a11y.Bus.GetAddress > "$ORCA_OUTPUT/atspi-bus.txt"
+          pulseaudio --start --exit-idle-time=-1 > "$ORCA_OUTPUT/pulse.log" 2>&1 || true
+          pactl load-module module-null-sink sink_name=orca_sink sink_properties=device.description=OrcaSyntheticSink >> "$ORCA_OUTPUT/pulse.log" 2>&1 || true
+          pactl set-default-sink orca_sink >> "$ORCA_OUTPUT/pulse.log" 2>&1 || true
+          pactl list short sinks >> "$ORCA_OUTPUT/pulse.log" 2>&1 || true
+          timeout 15s spd-say -w "Synthetic speech backend test" > "$ORCA_OUTPUT/speech-backend.log" 2>&1 || true
+          orca --replace --debug-file="$ORCA_OUTPUT/orca.debug" > "$ORCA_OUTPUT/orca-console.log" 2>&1 &
+          orca_pid=$!
+          sleep 4
+          kill -0 "$orca_pid"
+          parec --device=orca_sink.monitor --file-format=wav > "$ORCA_OUTPUT/orca-speech.wav" 2>"$ORCA_OUTPUT/audio-capture.log" &
+          audio_pid=$!
+          cleanup() {
+            kill -INT "$audio_pid" 2>/dev/null || true
+            sleep 1
+            kill "$orca_pid" 2>/dev/null || true
+            grep -Ei 'SPEECH OUTPUT:|SPEECH DISPATCHER: (Speaking|speak)' "$ORCA_OUTPUT/orca.debug" > "$ORCA_OUTPUT/orca-spoken-lines.txt" || true
+            printf '\nActual Orca speech records (max 250 lines):\n'
+            head -250 "$ORCA_OUTPUT/orca-spoken-lines.txt" || true
+            python3 - "$ORCA_OUTPUT/orca-speech.wav" <<'PY'
+          import sys,wave,struct,math
+          try:
+              with wave.open(sys.argv[1],'rb') as w:
+                  data=w.readframes(w.getnframes())
+                  if w.getsampwidth()==2:
+                      v=struct.unpack('<'+'h'*(len(data)//2),data)
+                      rms=math.sqrt(sum(x*x for x in v)/len(v)) if v else 0
+                      print('Captured speech waveform seconds',w.getnframes()/w.getframerate(),'RMS',rms)
+                  else: print('Audio captured, sample width',w.getsampwidth())
+          except Exception as e: print('Audio capture could not be decoded:',e)
+          PY
+          }
+          trap cleanup EXIT
+          timeout 150s node orca-navigation.cjs
+          SESSION
+      - name: Verify genuine nonzero audio capture
+        env:
+          ORCA_OUTPUT: ${{ runner.temp }}/orca-smoke-evidence
+        run: |
+          python3 - "$ORCA_OUTPUT/orca-speech.wav" <<'PY'
+          import sys,wave,struct,math
+          with wave.open(sys.argv[1],'rb') as w:
+              data=w.readframes(w.getnframes())
+              assert w.getsampwidth()==2 and w.getnframes()/w.getframerate()>5
+              v=struct.unpack('<'+'h'*(len(data)//2),data)
+              rms=math.sqrt(sum(x*x for x in v)/len(v))
+              assert rms>100, 'no nonzero synthesized speech'
+              print('Verified actual waveform seconds',w.getnframes()/w.getframerate(),'RMS',rms)
+          PY
+      - name: Retain isolated synthetic speech and browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orca-synthetic-screen-reader-evidence
+          path: |
+            ${{ runner.temp }}/orca-smoke-evidence/
+            ${{ runner.temp }}/orca-smoke-server.log
+          if-no-files-found: warn
+          retention-days: 7
