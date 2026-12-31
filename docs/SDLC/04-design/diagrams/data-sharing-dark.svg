@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="588" viewBox="0 0 1160 588" role="img" aria-labelledby="title description">
+<title id="title">Resume data &amp; sharing workflow</title>
+<desc id="description">A user owns zero or more independent resume records. Each resume contains seven one-to-many detail collections. A visitor resolves an active public link; a password grant is required where configured. HTML views update aggregate counters; available PDF modes are rechecked on download.</desc>
+<defs><linearGradient id="canvas" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#081322"/><stop offset="1" stop-color="#122038"/></linearGradient>
+<marker id="cyan-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#56d8e8"/></marker>
+<marker id="blue-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#6ea8fe"/></marker>
+<marker id="violet-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#ba9cff"/></marker>
+<marker id="amber-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#ffd080"/></marker>
+<marker id="green-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#77e4b7"/></marker>
+<marker id="rose-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#ff9da7"/></marker>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#92b9e8" stroke-opacity=".055"/></pattern></defs>
+<rect width="1160" height="588" rx="16" fill="url(#canvas)"/><rect width="1160" height="588" rx="16" fill="url(#grid)"/>
+<text x="32" y="28" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#56d8e8">MULTIRESUME MANAGER  /  ENGINEERING VIEW</text>
+<text x="32" y="63" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="31" font-weight="700" fill="#eaf3ff">Resume data &amp; sharing workflow</text>
+<text x="32" y="88" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#a9bdcf">Relational ownership · tailored resume records · gated visitor outcomes</text>
+<path d="M32 104 L1128 104" fill="none" stroke="#37506b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="126" width="1096" height="230" rx="15" fill="#101d30" stroke="#77e4b7" stroke-width="1.2"/>
+<text x="48" y="150" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#77e4b7">01  RELATIONAL DATA MODEL</text>
+<rect x="50" y="162" width="200" height="134" rx="10" fill="#182941" stroke="#56d8e8" stroke-width="1.2"/>
+<rect x="51" y="172" width="4" height="114" rx="2" fill="#56d8e8"/>
+<text x="64" y="188" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf3ff">users</text>
+<text x="64" y="210" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">id (PK)</text>
+<text x="64" y="228" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">account role / active state</text>
+<text x="64" y="246" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Separate account profile</text>
+<path d="M250 229 L290 229" fill="none" stroke="#77e4b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="270" y="218" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#77e4b7">1:N</text>
+<rect x="294" y="162" width="394" height="168" rx="10" fill="#182941" stroke="#77e4b7" stroke-width="1.2"/>
+<rect x="295" y="172" width="4" height="148" rx="2" fill="#77e4b7"/>
+<text x="308" y="188" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf3ff">resumes</text>
+<text x="308" y="210" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">id (PK) · user_id (FK)</text>
+<text x="308" y="228" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">public_link · active/inactive status</text>
+<text x="308" y="246" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">password hash · download mode</text>
+<text x="308" y="264" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">aggregate views / last viewed</text>
+<path d="M688 229 L728 229" fill="none" stroke="#77e4b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green-arrow)"/>
+<text x="708" y="218" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#77e4b7">1:N</text>
+<rect x="732" y="162" width="378" height="168" rx="10" fill="#182941" stroke="#77e4b7" stroke-width="1.2"/>
+<rect x="733" y="172" width="4" height="148" rx="2" fill="#77e4b7"/>
+<text x="746" y="188" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf3ff">resume detail collections</text>
+<text x="746" y="210" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">skills · languages · interests</text>
+<text x="746" y="228" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">education · experience · projects</text>
+<text x="746" y="246" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">certificates</text>
+<text x="746" y="264" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Each collection linked by resume_id</text>
+<text x="50" y="343" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#a9bdcf">Independent tailored records; no immutable version-history mechanism is claimed.</text>
+<rect x="32" y="371" width="1096" height="178" rx="15" fill="#101d30" stroke="#ba9cff" stroke-width="1.2"/>
+<text x="48" y="395" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ba9cff">02  PUBLIC ACCESS AND OUTPUT</text>
+<rect x="50" y="408" width="170" height="101" rx="10" fill="#182941" stroke="#56d8e8" stroke-width="1.2"/>
+<rect x="51" y="418" width="4" height="81" rx="2" fill="#56d8e8"/>
+<text x="64" y="434" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf3ff">Visitor</text>
+<text x="64" y="456" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Unique public link</text>
+<text x="64" y="474" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Request selected output</text>
+<path d="M220 459 L255 459" fill="none" stroke="#56d8e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#cyan-arrow)"/>
+<rect x="258" y="408" width="260" height="101" rx="10" fill="#182941" stroke="#ba9cff" stroke-width="1.2"/>
+<rect x="259" y="418" width="4" height="81" rx="2" fill="#ba9cff"/>
+<text x="272" y="434" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf3ff">Access gate</text>
+<text x="272" y="456" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Active resume required</text>
+<text x="272" y="474" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Current session grant if protected</text>
+<text x="272" y="492" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Otherwise deny / password form</text>
+<path d="M518 459 L539 459" fill="none" stroke="#ba9cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M539 459 L539 416 L558 416" fill="none" stroke="#56d8e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#cyan-arrow)"/>
+<path d="M539 459 L558 459" fill="none" stroke="#ba9cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#violet-arrow)"/>
+<path d="M539 459 L539 502 L558 502" fill="none" stroke="#ffd080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber-arrow)"/>
+<rect x="561" y="390" width="549" height="38" rx="8" fill="#182941" stroke="#56d8e8" stroke-width="1.2"/>
+<text x="574" y="414" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#eaf3ff">HTML view</text>
+<text x="721" y="414" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Render public Blade + increment aggregate views</text>
+<rect x="561" y="433" width="549" height="38" rx="8" fill="#182941" stroke="#ba9cff" stroke-width="1.2"/>
+<text x="574" y="457" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#eaf3ff">Generated PDF</text>
+<text x="721" y="457" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Recheck grant / mode → Blade + DOMPDF</text>
+<rect x="561" y="476" width="549" height="38" rx="8" fill="#182941" stroke="#ffd080" stroke-width="1.2"/>
+<text x="574" y="500" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#eaf3ff">Uploaded PDF</text>
+<text x="721" y="500" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Recheck grant / mode → authorized private file</text>
+<text x="32" y="570" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#a9bdcf">Public view and each file/PDF operation enforce their own gate; counts are not unique visitors.</text>
+</svg>
