@@ -19,3 +19,17 @@ These decisions describe the observed implementation retrospectively; they are n
 | DD-009 | Browser-local appearance | No schema change, responsive to system setting | Per-browser preference, not cross-device account setting |
 
 New decisions should record context, alternatives, selected choice, consequences, source/test references and approval date. Keep future options explicitly proposed.
+
+## Technology selection
+
+Retrospective rationale, reviewed 2026-12-31 against main commit `d6bafe9` and its [passing CI](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52900677458). The choices are observed in code; the explanations summarize their fit, not separately recorded historical approvals.
+
+| Implemented technology | Why it fits this application / trade-off | Evidence |
+| --- | --- | --- |
+| PHP 8.2+, Laravel 12, Blade | One server-rendered deployment and built-in web conventions for forms, validation and access boundaries (DD-001); a separate SPA/API would add coordination. | [Composer manifest](../../../application/composer.json), [web routes](../../../application/routes/web.php) |
+| JavaScript, Alpine.js, Tailwind CSS, Vite | Responsive layouts and local browser interactions without a separately deployed frontend application; CSS and JavaScript still require an asset build and UI verification. | [npm manifest](../../../application/package.json), [JS entry](../../../application/resources/js/app.js), [CSS entry](../../../application/resources/css/app.css) |
+| Eloquent, relational SQL, MySQL (documented development) | One-to-many resume sections map to relational models; migrations support schema evolution and structured persistence. Database/filesystem cleanup remains a separate concern (DD-003). | [Resume model](../../../application/app/Models/Resume.php), [ERD](data-model-and-erd.md), [architecture](system-architecture-diagram.md) |
+| DOMPDF and separate Blade template | PDF-specific layouts can differ from public HTML (DD-005); both output paths need validation. | [Public resume controller](../../../application/app/Http/Controllers/PublicResumeController.php), [Composer manifest](../../../application/composer.json) |
+| PHPUnit 11, SQLite in memory, GitHub Actions | Isolated test data makes server-contract regression checks repeatable; CI enforces dependency audits and build/test gates. It does not substitute for MySQL-specific, browser or production testing. | [Test configuration](../../../application/phpunit.xml), [CI workflow](../../../.github/workflows/tests.yml), [test strategy](../06-testing/test-strategy.md) |
+
+Security rationale and ownership boundaries remain in DD-003/DD-004 and the [authorization design](authentication-and-authorization-design.md); lifecycle verification belongs to the [SDLC map](../../README.md).
