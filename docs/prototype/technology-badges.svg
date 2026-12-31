@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="106" viewBox="0 0 800 106" role="img" aria-labelledby="title description">
+  <title id="title">MultiResume Manager technology and engineering skills</title>
+  <desc id="description">PHP 8.2+, Laravel 12, Blade, JavaScript, Tailwind CSS, Alpine.js, Eloquent / SQL, MySQL, SQLite (tests), Vite, DOMPDF, PHPUnit, GitHub Actions, Access control, SDLC / STLC</desc>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">
+    <rect x="2" y="2" width="156" height="30" rx="6" fill="#34455e"/><text x="80" y="22">PHP 8.2+</text>
+    <rect x="162" y="2" width="156" height="30" rx="6" fill="#9f1239"/><text x="240" y="22">Laravel 12</text>
+    <rect x="322" y="2" width="156" height="30" rx="6" fill="#9f1239"/><text x="400" y="22">Blade</text>
+    <rect x="482" y="2" width="156" height="30" rx="6" fill="#854d0e"/><text x="560" y="22">JavaScript</text>
+    <rect x="642" y="2" width="156" height="30" rx="6" fill="#0f766e"/><text x="720" y="22">Tailwind CSS</text>
+    <rect x="2" y="38" width="156" height="30" rx="6" fill="#0f766e"/><text x="80" y="58">Alpine.js</text>
+    <rect x="162" y="38" width="156" height="30" rx="6" fill="#1d4ed8"/><text x="240" y="58">Eloquent / SQL</text>
+    <rect x="322" y="38" width="156" height="30" rx="6" fill="#1d4ed8"/><text x="400" y="58">MySQL</text>
+    <rect x="482" y="38" width="156" height="30" rx="6" fill="#1d4ed8"/><text x="560" y="58">SQLite (tests)</text>
+    <rect x="642" y="38" width="156" height="30" rx="6" fill="#4338ca"/><text x="720" y="58">Vite</text>
+    <rect x="2" y="74" width="156" height="30" rx="6" fill="#7c2d12"/><text x="80" y="94">DOMPDF</text>
+    <rect x="162" y="74" width="156" height="30" rx="6" fill="#047857"/><text x="240" y="94">PHPUnit</text>
+    <rect x="322" y="74" width="156" height="30" rx="6" fill="#047857"/><text x="400" y="94">GitHub Actions</text>
+    <rect x="482" y="74" width="156" height="30" rx="6" fill="#4338ca"/><text x="560" y="94">Access control</text>
+    <rect x="642" y="74" width="156" height="30" rx="6" fill="#475569"/><text x="720" y="94">SDLC / STLC</text>
+  </g>
+</svg>
