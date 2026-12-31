@@ -340,7 +340,10 @@ def validate_recovered(base, restored, password, share_password, protected, publ
     visitor.request(f'/resume-files/{rid}/uploaded', 403)
     visitor.request(f'/resume-files/{rid}/photo', 403)
     visitor.request(f'/resume-files/{rid}/certificate/{cert_id}', 403)
-    visitor.request('/storage/' + protected['uploaded_resume_file'], 404)
+    # Laravel's signed local-disk route returns 403 for an unsigned private path;
+    # ensure it cannot expose the bytes through the public-storage URL.
+    denied, _ = visitor.request('/storage/' + protected['uploaded_resume_file'], 403)
+    check(not denied.startswith(b'%PDF-') and digest(denied) != digest(UPLOADED_PDF), 'Unsigned storage path disclosed private PDF')
     check(digest(visitor.request('/storage/' + photo_path)[0]) == digest(ACCOUNT_PHOTO), 'Public profile bytes differ')
     visitor.submit(protected_path, {'resume_password': 'incorrect-synthetic-password'}, location=protected_path)
     visitor.request(protected_path + '/view', 302, location=protected_path)
