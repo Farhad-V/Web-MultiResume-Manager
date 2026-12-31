@@ -1,20 +1,13 @@
-# SDLC Documentation
+# Software development lifecycle
 
-Reviewed: 2026-10-06. Source baseline: 0ca188f.
+This is an engineering navigation map, not a waterfall schedule. The phases organize the evidence needed to understand, implement, verify and maintain an application. Requirements, design and verification may be revisited with each change.
 
-These eight areas organize engineering responsibilities. Work can revisit requirements, analysis and design inside an iteration; folder numbering does not impose a waterfall execution sequence. Project Definition supplies product boundaries, Project Management owns backlog/status, Sprints record actual increments and Releases identify delivered source.
+1. [Project planning](01-Project-Planning/README.md)
+2. [Requirements engineering](02-Requirements-Engineering/README.md)
+3. [System analysis](03-System-Analysis/README.md)
+4. [System design](04-System-Design/README.md)
+5. [Implementation](05-Implementation/README.md), including [STLC](05-Implementation/STLC/README.md)
+6. [Deployment and release](06-Deployment-Release/README.md)
+7. [Maintenance and evolution](07-Maintenance-Evolution/README.md)
 
-- [Planning](01-planning/README.md)
-- [Requirements](02-requirements/README.md)
-- [Analysis](03-analysis/README.md)
-- [Design](04-design/README.md)
-- [Implementation](05-implementation/README.md)
-- [Testing](06-testing/README.md)
-- [Deployment](07-deployment/README.md)
-- [Maintenance](08-maintenance/README.md)
-
-Security, privacy, accessibility, reliability, maintainability and documentation apply across the areas. Requirements identify acceptance, analysis identifies rules/risks, design describes the technical response, implementation produces the change, and verification records evidence at the appropriate boundary. Production deployment/recovery needs actual environment evidence.
-
-[Return to documentation map](../README.md).
-
-[Core SDLC deliverables](DELIVERABLES.md) — concise phase-specific engineering outputs with source and verification boundaries.
+[Core deliverables](DELIVERABLES.md) · [Documentation home](../README.md).
