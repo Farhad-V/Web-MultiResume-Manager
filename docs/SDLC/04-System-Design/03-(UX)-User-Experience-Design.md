@@ -67,7 +67,7 @@ Native disclosures preserve mounted form fields and keyboard semantics, appearan
 
 ## Accessibility and usability testing
 
-Use visible associated labels, reachable controls by keyboard, meaningful focus order, error announcement, clear disclosure states, responsive reflow and contrast. Native semantics alone do not prove complete accessibility compliance. Recorded isolated tests covered actual representative Chromium journeys, desktop/mobile sizes, sampled contrast and Orca screen-reader interactions. See [browser acceptance](../05-Implementation/STLC/browser-acceptance.md) and [candidate evidence](../06-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md). Human usability research, comprehensive AT coverage and production checks remain separate.
+Use visible associated labels, reachable controls by keyboard, meaningful focus order, error announcement, clear disclosure states, responsive reflow and contrast. Native semantics alone do not prove complete accessibility compliance. Recorded isolated tests covered actual representative Chromium journeys, desktop/mobile sizes, sampled contrast and Orca screen-reader interactions. See [browser acceptance](../05-Implementation/STLC/06-%28TC%29-Test-Closure-and-Report.md#browser-and-accessibility-evidence) and [candidate evidence](../06-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md). Human usability research, comprehensive AT coverage and production checks remain separate.
 
 ## Feedback and iteration
 

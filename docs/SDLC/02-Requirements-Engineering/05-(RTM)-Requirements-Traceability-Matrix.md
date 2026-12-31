@@ -16,7 +16,7 @@ Sources: [BRS](01-%28BRS%29-Business-Requirements-Specification.md) · [StRS](02
 
 ## Software requirement coverage
 
-Original code/test mappings from the 2026-10-06 source baseline are retained, with 2026-12-31 evidence qualifications. Paths are relative to the application directory. See the [testing guide](../05-Implementation/STLC/testing.md).
+Original code/test mappings from the 2026-10-06 source baseline are retained, with 2026-12-31 evidence qualifications. Paths are relative to the application directory. See the [testing guide](../05-Implementation/STLC/05-%28TE%29-Test-Execution.md).
 
 | Requirement | Implementation | Evidence / limits |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ Test names without a path prefix above are under tests/Feature; section tests ar
 | NFR-007 | Performance requirement | No declared measurement; owner targets pending |
 | NFR-008 | Data lifecycle/operations | Privacy/log/retention review pending |
 
-The [threat register](../03-System-Analysis/01-%28FS%29-Feasibility-Study.md#technical-risk-assessment) maps security requirements to scenarios and observed controls. The [security matrix](../05-Implementation/STLC/security-regression-matrix.md) and [test inventory](../05-Implementation/STLC/automated-test-inventory.md) map actual named cases. Future work should reference these IDs instead of creating a competing requirement list.
+The [threat register](../03-System-Analysis/01-%28FS%29-Feasibility-Study.md#technical-risk-assessment) maps security requirements to scenarios and observed controls. The [security matrix](../05-Implementation/STLC/03-%28TCD%29-Test-Case-Development.md#security-regression-matrix) and [test inventory](../05-Implementation/STLC/03-%28TCD%29-Test-Case-Development.md#automated-test-inventory) map actual named cases. Future work should reference these IDs instead of creating a competing requirement list.
 
 
 ## Traceability model

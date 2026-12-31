@@ -34,6 +34,6 @@ Layout adapts dashboard/library/editor/public content and controls to available 
 
 ## Accessibility basics
 
-Native details/summary, associated labels, keyboard-reachable controls and visible focus, meaningful errors, theme contrast and reduced motion. Workspace JavaScript reveals hidden invalid fields and associates labels with dynamically added fields. Actual sampled contrast, keyboard and Orca screen-reader cases were verified; comprehensive compliance and broad production/manual AT coverage remain distinct. See [UX](../04-System-Design/03-%28UX%29-User-Experience-Design.md) and [STLC browser acceptance](STLC/browser-acceptance.md).
+Native details/summary, associated labels, keyboard-reachable controls and visible focus, meaningful errors, theme contrast and reduced motion. Workspace JavaScript reveals hidden invalid fields and associates labels with dynamically added fields. Actual sampled contrast, keyboard and Orca screen-reader cases were verified; comprehensive compliance and broad production/manual AT coverage remain distinct. See [UX](../04-System-Design/03-%28UX%29-User-Experience-Design.md) and [STLC browser acceptance](STLC/06-%28TC%29-Test-Closure-and-Report.md#browser-and-accessibility-evidence).
 
 [Frontend features](04-%28FE%29-Frontend-Features.md).

@@ -57,6 +57,6 @@ Library/editor/public layout adapts to narrow widths, allows project/demo links 
 
 ## Report and form layouts
 
-The public HTML view and A4 portrait generated PDF share resume content but use different template/rendering engines. The PDF layout should preserve hierarchy, A4 bounds, meaningful date/link rendering, readable sections and verified images across representative short/dense fixtures. Uploaded PDFs are returned as original bytes if permitted. See [PDF rendering and delivery](02-%28LLD%29-Low-Level-Design.md#pdf-rendering-and-delivery), [PDF quality checks](../05-Implementation/STLC/pdf-quality.md) and [public-resume CSS](../../../application/resources/css/public-resume.css).
+The public HTML view and A4 portrait generated PDF share resume content but use different template/rendering engines. The PDF layout should preserve hierarchy, A4 bounds, meaningful date/link rendering, readable sections and verified images across representative short/dense fixtures. Uploaded PDFs are returned as original bytes if permitted. See [PDF rendering and delivery](02-%28LLD%29-Low-Level-Design.md#pdf-rendering-and-delivery), [PDF quality checks](../05-Implementation/STLC/06-%28TC%29-Test-Closure-and-Report.md#synthetic-pdf-quality-evidence) and [public-resume CSS](../../../application/resources/css/public-resume.css).
 
 Maintain source tokens and presentation together, verify both themes and representative responsive output, and do not infer production rendering from fictional screenshots.

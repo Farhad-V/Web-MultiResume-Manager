@@ -58,7 +58,7 @@ On [main CI, 31 December 2026](https://github.com/Farhad-V/Web-MultiResume-Manag
 ## Engineering documentation
 
 - [SDLC deliverables](docs/SDLC/DELIVERABLES.md) · [SDLC map](docs/README.md) · [Requirements/acceptance](docs/SDLC/02-Requirements-Engineering/04-%28SRS%29-Software-Requirements-Specification.md#validation-and-acceptance-matrix) · [Implementation status](docs/SDLC/05-Implementation/02-%28BE%29-Backend-Features.md#implementation-status-and-evidence)
-- [STLC/test strategy](docs/SDLC/05-Implementation/STLC/test-strategy.md) · [Security regression matrix](docs/SDLC/05-Implementation/STLC/security-regression-matrix.md)
+- [STLC/test strategy](docs/SDLC/05-Implementation/STLC/02-%28TP%29-Test-Planning.md#risk-based-test-strategy) · [Security regression matrix](docs/SDLC/05-Implementation/STLC/03-%28TCD%29-Test-Case-Development.md#security-regression-matrix)
 - [Local setup](docs/SDLC/06-Deployment-Release/local-development.md) · [Operations and upgrades](docs/SDLC/06-Deployment-Release/deployment.md) · [Releases](docs/SDLC/06-Deployment-Release/Release-History/README.md)
 
 **Author:** [Farhad Valizadegan](https://github.com/Farhad-V)
