@@ -54,14 +54,36 @@ async function theme(page, mode, colorScheme) {
     const immediate = sample();
     // Force style evaluation, then allow transitions to be registered.
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    const moving = document.getAnimations().filter(animation =>
-      Number.isFinite(animation.effect?.getComputedTiming().endTime) &&
-      (animation.playState === 'running' || animation.pending));
-    const completed = await Promise.race([
-      Promise.all(moving.map(animation => animation.finished.catch(() => {}))).then(() => true),
-      new Promise(resolve => setTimeout(() => resolve(false), 2000))
-    ]);
+    // Closed details can retain unresolved animations on nonrendered
+    // descendants; axe evaluates the rendered UI. Poll live finite
+    // transitions on visible targets, not a stale array of finished promises.
+    const active = () => document.getAnimations().filter(animation => {
+      if (!Number.isFinite(animation.effect?.getComputedTiming().endTime) ||
+          !(animation.playState === 'running' || animation.pending)) return false;
+      const element = animation.effect?.target;
+      if (!(element instanceof Element) || !element.isConnected) return false;
+      const closed = element.closest('details:not([open])');
+      if (closed && element !== closed && !element.closest('summary')) return false;
+      const rect = element.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0 &&
+        element.checkVisibility({checkVisibilityCSS:true,contentVisibilityAuto:true});
+    });
+    let moving = active();
+    const finiteTransitions = moving.length;
+    const deadline = performance.now() + 2000;
+    while (moving.length && performance.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 16));
+      moving = active();
+    }
     await new Promise(resolve => requestAnimationFrame(resolve));
+    moving = active();
+    const completed = moving.length === 0;
+    const pending = moving.map(animation => ({
+      target: animation.effect?.target?.tagName,
+      classes: animation.effect?.target?.getAttribute('class'),
+      property: animation.transitionProperty || animation.animationName,
+      state: animation.playState
+    }));
     const final = sample();
     const surface = getComputedStyle(document.documentElement).getPropertyValue('--rf-surface').trim();
     // Resolve the CSS token through the browser's own serialization (the
@@ -71,7 +93,7 @@ async function theme(page, mode, colorScheme) {
     document.body.append(probe);
     const expectedBackground = getComputedStyle(probe).backgroundColor;
     probe.remove();
-    return {immediate, final, surface, expectedBackground, finiteTransitions:moving.length, completed};
+    return {immediate, final, surface, expectedBackground, finiteTransitions, completed, pending};
   });
   note('theme-settle', {mode,scheme:colorScheme,target,...settled});
   expect(settled.completed, 'finite theme transitions must settle within 2 seconds').toBe(true);
