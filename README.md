@@ -12,7 +12,9 @@ MultiResume Manager is a Laravel application for creating tailored resumes, shar
 
 **[Open the live interactive prototype](https://farhad-v.github.io/Web-MultiResume-Manager/)** · [Local prototype](docs/prototype/index.html) · [Public resume](docs/prototype/public-resume.webp) · [Mobile/dark mode](docs/prototype/mobile-dark.webp)
 
-The project is under active development. This browser-based prototype demonstrates selected user interfaces and workflows using fictional data. Password and PDF actions are simulated; it is not a production deployment or a live Laravel backend. The Laravel application implements the actual authorization and document workflows.
+This public prototype is an intentionally simplified sample of selected user interfaces and workflows, not the full application. It runs in the browser with fictional data and simulated password/PDF actions.
+
+The actual Laravel application goes beyond this preview: it implements authenticated accounts, role-based and ownership-based access control, persistent structured resume data, controlled public sharing, and generated or uploaded PDF workflows. The project is under active development; the prototype is not a production deployment.
 
 ## Implemented features
 
