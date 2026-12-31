@@ -42,7 +42,37 @@ async function login(page, email) {
 async function theme(page, mode, colorScheme) {
   await page.emulateMedia({ colorScheme });
   await page.locator('select[data-appearance]:visible').selectOption(mode);
-  await expect(page.locator('html')).toHaveAttribute('data-theme', mode === 'system' ? colorScheme : mode);
+  const target = mode === 'system' ? colorScheme : mode;
+  await expect(page.locator('html')).toHaveAttribute('data-theme', target);
+  // A data-theme attribute change precedes CSS transition completion. Scan
+  // actual settled colors instead of an arbitrary intermediate animation frame.
+  // Never suppress axe findings or disable normal motion for the audit.
+  const settled = await page.evaluate(async () => {
+    const sample = () => [...document.querySelectorAll('.bg-surface.shadow-xs.transition, .rf-navigation button.bg-surface')]
+      .filter(el => el.getBoundingClientRect().width && el.getBoundingClientRect().height)
+      .map(el => ({background:getComputedStyle(el).backgroundColor, foreground:getComputedStyle(el).color}));
+    const immediate = sample();
+    // Force style evaluation, then allow transitions to be registered.
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const moving = document.getAnimations().filter(animation =>
+      Number.isFinite(animation.effect?.getComputedTiming().endTime) &&
+      (animation.playState === 'running' || animation.pending));
+    const completed = await Promise.race([
+      Promise.all(moving.map(animation => animation.finished.catch(() => {}))).then(() => true),
+      new Promise(resolve => setTimeout(() => resolve(false), 2000))
+    ]);
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    const final = sample();
+    const surface = getComputedStyle(document.documentElement).getPropertyValue('--rf-surface').trim();
+    return {immediate, final, surface, finiteTransitions:moving.length, completed};
+  });
+  expect(settled.completed, 'finite theme transitions must settle within 2 seconds').toBe(true);
+  if (settled.final.length) {
+    // All sampled controls/cards use the actual theme surface token.
+    const expected = 'rgb(' + settled.surface.slice(1).match(/../g).map(hex => parseInt(hex,16)).join(', ') + ')';
+    for (const control of settled.final) expect(control.background).toBe(expected);
+  }
+  note('theme-settle', {mode,scheme:colorScheme,target,...settled});
 }
 async function focusEvidence(page, label, count = 8) {
   const order = [];
@@ -203,6 +233,25 @@ test('representative isolated desktop/mobile, role, resume and sharing journeys,
       await expect(ownerMenu).toHaveCSS('outline-width','3px');
       await expect(ownerMenu).toHaveCSS('outline-style','solid');
       await audit(page,'dashboard',outputDir);
+      // Verify the actual reduced-motion media query suppresses these
+      // transitions; normal-mode axe scans above retain genuine motion.
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await theme(page,'dark','dark');
+      const reduced = await page.evaluate(() => ({
+        media: matchMedia('(prefers-reduced-motion: reduce)').matches,
+        durations:[...document.querySelectorAll('.bg-surface.shadow-xs.transition, .rf-navigation button.bg-surface')]
+          .filter(el => el.getBoundingClientRect().width && el.getBoundingClientRect().height)
+          .map(el => ({transition:getComputedStyle(el).transitionDuration,animation:getComputedStyle(el).animationDuration}))
+      }));
+      expect(reduced.media).toBe(true);
+      expect(reduced.durations.length).toBeGreaterThan(0);
+      for(const value of reduced.durations) {
+        expect(value.transition).toBe('0s');
+        expect(value.animation).toBe('0s');
+      }
+      note('reduced-motion:dashboard',reduced,'pass');
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      await theme(page,'light','light');
       await reflow(page,'dashboard',outputDir);
       await page.setViewportSize({width:390,height:844});
       await page.getByRole('button',{name:'Toggle navigation'}).click();
