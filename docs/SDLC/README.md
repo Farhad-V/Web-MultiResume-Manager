@@ -6,8 +6,9 @@ This is an engineering navigation map, not a waterfall schedule. The phases orga
 2. [Requirements engineering](02-Requirements-Engineering/README.md)
 3. [System analysis](03-System-Analysis/README.md)
 4. [System design](04-System-Design/README.md)
-5. [Implementation](05-Implementation/README.md), including [STLC](05-Implementation/STLC/README.md)
-6. [Deployment and release](06-Deployment-Release/README.md)
-7. [Maintenance and evolution](07-Maintenance-Evolution/README.md)
+5. [Implementation](05-Implementation/README.md)
+6. [Testing](06-Testing/README.md), applying the STLC across four coverage areas
+7. [Deployment and release](07-Deployment-Release/README.md)
+8. [Maintenance and evolution](08-Maintenance-Evolution/README.md)
 
 [Core deliverables](DELIVERABLES.md) · [Documentation home](../README.md).

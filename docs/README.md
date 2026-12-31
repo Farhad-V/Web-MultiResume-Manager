@@ -1,6 +1,6 @@
 # Engineering documentation
 
-MultiResume Manager is a single Laravel/Blade application for structured resumes, controlled sharing and PDF delivery. Documentation follows seven SDLC areas; each area contains the relevant decisions, deliverables and evidence rather than a fictional sequence of sprints.
+MultiResume Manager is a single Laravel/Blade application for structured resumes, controlled sharing and PDF delivery. Documentation follows eight SDLC areas; each area contains the relevant decisions, deliverables and evidence rather than a fictional sequence of sprints.
 
 | Phase | Main engineering output |
 | --- | --- |
@@ -8,11 +8,12 @@ MultiResume Manager is a single Laravel/Blade application for structured resumes
 | [02 Requirements engineering](SDLC/02-Requirements-Engineering/README.md) | BRS, StRS, SyRS, SRS, RTM and product backlog |
 | [03 System analysis](SDLC/03-System-Analysis/README.md) | Feasibility, current system, process/data models and system proposal |
 | [04 System design](SDLC/04-System-Design/README.md) | High-level design, low-level design, UX, UI and decisions |
-| [05 Implementation](SDLC/05-Implementation/README.md) | Backend foundation/features, UI foundation/frontend features and separate STLC |
-| [06 Deployment and release](SDLC/06-Deployment-Release/README.md) | Local installation, deployment and recovery runbooks, release evidence |
-| [07 Maintenance and evolution](SDLC/07-Maintenance-Evolution/README.md) | Maintenance plan, monitoring, incidents and known limitations |
+| [05 Implementation](SDLC/05-Implementation/README.md) | Backend foundation/features, UI foundation/frontend features |
+| [06 Testing](SDLC/06-Testing/README.md) | Planning/integration, system/acceptance, performance/security, user experience |
+| [07 Deployment and release](SDLC/07-Deployment-Release/README.md) | Local installation, deployment and recovery runbooks, release evidence |
+| [08 Maintenance and evolution](SDLC/08-Maintenance-Evolution/README.md) | Maintenance plan, monitoring, incidents and known limitations |
 
-**Start here:** [SDLC deliverables](SDLC/DELIVERABLES.md) · [Local setup](SDLC/06-Deployment-Release/local-development.md) · [Diagram catalogue](diagram-guide.md) · [Interactive prototype](prototype/README.md).
+**Start here:** [SDLC deliverables](SDLC/DELIVERABLES.md) · [Local setup](SDLC/07-Deployment-Release/local-development.md) · [Diagram catalogue](diagram-guide.md) · [Interactive prototype](prototype/README.md).
 
 The Laravel code is in `application/` and CI is in `.github/`. Application commands run from `application/`. The demo in `docs/prototype/` uses fictional data and is not the deployed Laravel system.
 

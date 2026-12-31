@@ -39,7 +39,7 @@ npm run build
 php artisan test
 ```
 
-Tests use isolated configuration; never reset a real user database to run them. The [test guide](../05-Implementation/STLC/testing.md) explains test boundaries and Windows/GD configuration.
+Tests use isolated configuration; never reset a real user database to run them. The [test guide](../06-Testing/02-%28SA%29-System-and-Acceptance.md) explains test boundaries and Windows/GD configuration.
 
 ## Windows and XAMPP
 

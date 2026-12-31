@@ -25,7 +25,7 @@ UX-001 reflects current template behavior: Basic Information opens for any serve
 These items record gaps honestly. This documentation request does not authorize implementation of new policies or operation of a production drill.
 
 
-The 2026-12-31 QA work is documented in the [maintenance candidate evidence](../06-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md). Remaining policy decisions, performance budgets and operational approval are not automatically new committed work.
+The 2026-12-31 QA work is documented in the [maintenance candidate evidence](../07-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md). Remaining policy decisions, performance budgets and operational approval are not automatically new committed work.
 
 ## Refinement
 

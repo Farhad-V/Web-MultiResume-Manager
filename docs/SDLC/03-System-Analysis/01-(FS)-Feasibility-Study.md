@@ -4,7 +4,7 @@
 
 ## Technical feasibility
 
-The single Laravel/Blade application, Eloquent models, relational database, private file service and DOMPDF renderer already implement the essential resume workflows. PHP 8.2+, Composer and Node/npm support repeatable development; SQLite is the example/CI database and MySQL is documented for development. Existing [design decisions](../04-System-Design/01-%28HLD%29-High-Level-Design.md#design-decisions-and-trade-offs), [implementation evidence](../05-Implementation/README.md) and [maintenance candidate checks](../06-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md) support feasibility of continued implementation. A production deployment is not demonstrated by those checks.
+The single Laravel/Blade application, Eloquent models, relational database, private file service and DOMPDF renderer already implement the essential resume workflows. PHP 8.2+, Composer and Node/npm support repeatable development; SQLite is the example/CI database and MySQL is documented for development. Existing [design decisions](../04-System-Design/01-%28HLD%29-High-Level-Design.md#design-decisions-and-trade-offs), [implementation evidence](../05-Implementation/README.md) and [maintenance candidate checks](../07-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md) support feasibility of continued implementation. A production deployment is not demonstrated by those checks.
 
 ## Economic feasibility (cost-benefit)
 

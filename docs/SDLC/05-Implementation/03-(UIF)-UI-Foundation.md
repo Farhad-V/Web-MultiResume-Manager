@@ -6,7 +6,7 @@
 
 `application/package.json` declares Alpine.js, Tailwind CSS, Vite and Laravel Vite plugin. With locked `npm ci`, run `npm run dev` for local assets or `npm run build` for compiled production assets. Blade and Laravel provide routes and server-rendered views; `resources/js/app.js` imports bootstrap, appearance and workspace modules, then starts Alpine.
 
-[Package manifest](../../../application/package.json) · [JS entry](../../../application/resources/js/app.js) · [CSS](../../../application/resources/css/app.css) · [Local setup](../06-Deployment-Release/local-development.md).
+[Package manifest](../../../application/package.json) · [JS entry](../../../application/resources/js/app.js) · [CSS](../../../application/resources/css/app.css) · [Local setup](../07-Deployment-Release/local-development.md).
 
 ## Folder and component structure
 
@@ -34,6 +34,6 @@ Layout adapts dashboard/library/editor/public content and controls to available 
 
 ## Accessibility basics
 
-Native details/summary, associated labels, keyboard-reachable controls and visible focus, meaningful errors, theme contrast and reduced motion. Workspace JavaScript reveals hidden invalid fields and associates labels with dynamically added fields. Actual sampled contrast, keyboard and Orca screen-reader cases were verified; comprehensive compliance and broad production/manual AT coverage remain distinct. See [UX](../04-System-Design/03-%28UX%29-User-Experience-Design.md) and [STLC browser acceptance](STLC/browser-acceptance.md).
+Native details/summary, associated labels, keyboard-reachable controls and visible focus, meaningful errors, theme contrast and reduced motion. Workspace JavaScript reveals hidden invalid fields and associates labels with dynamically added fields. Actual sampled contrast, keyboard and Orca screen-reader cases were verified; comprehensive compliance and broad production/manual AT coverage remain distinct. See [UX](../04-System-Design/03-%28UX%29-User-Experience-Design.md) and [Browser acceptance](../06-Testing/04-%28UX%29-User-Experience.md#browser-and-accessibility-evidence).
 
 [Frontend features](04-%28FE%29-Frontend-Features.md).

@@ -51,12 +51,12 @@ Focus-visible outline is 3px with 3px offset in theme focus color; maintain obse
 
 ## Responsive layouts
 
-Library/editor/public layout adapts to narrow widths, allows project/demo links to wrap, keeps theme controls reachable and uses scroll/reflow rather than clipped content. Representative isolated browser checks used 1280 desktop and 390/320 CSS px samples, plus keyboard and native screen-reader evidence as documented in [candidate evidence](../06-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md).
+Library/editor/public layout adapts to narrow widths, allows project/demo links to wrap, keeps theme controls reachable and uses scroll/reflow rather than clipped content. Representative isolated browser checks used 1280 desktop and 390/320 CSS px samples, plus keyboard and native screen-reader evidence as documented in [candidate evidence](../07-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md).
 
 ![Mobile and dark-mode sample](../../prototype/mobile-dark.webp)
 
 ## Report and form layouts
 
-The public HTML view and A4 portrait generated PDF share resume content but use different template/rendering engines. The PDF layout should preserve hierarchy, A4 bounds, meaningful date/link rendering, readable sections and verified images across representative short/dense fixtures. Uploaded PDFs are returned as original bytes if permitted. See [PDF rendering and delivery](02-%28LLD%29-Low-Level-Design.md#pdf-rendering-and-delivery), [PDF quality checks](../05-Implementation/STLC/pdf-quality.md) and [public-resume CSS](../../../application/resources/css/public-resume.css).
+The public HTML view and A4 portrait generated PDF share resume content but use different template/rendering engines. The PDF layout should preserve hierarchy, A4 bounds, meaningful date/link rendering, readable sections and verified images across representative short/dense fixtures. Uploaded PDFs are returned as original bytes if permitted. See [PDF rendering and delivery](02-%28LLD%29-Low-Level-Design.md#pdf-rendering-and-delivery), [PDF quality checks](../06-Testing/04-%28UX%29-User-Experience.md#synthetic-pdf-quality-evidence) and [public-resume CSS](../../../application/resources/css/public-resume.css).
 
 Maintain source tokens and presentation together, verify both themes and representative responsive output, and do not infer production rendering from fictional screenshots.

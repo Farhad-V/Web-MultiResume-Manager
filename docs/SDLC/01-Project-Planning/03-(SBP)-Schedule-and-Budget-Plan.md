@@ -24,9 +24,9 @@ One documented project owner/developer, Farhad Valizadegan; no additional staffi
 
 | Checkpoint | Gate / evidence | State |
 | --- | --- | --- |
-| M-BASE | Published v1.3.0 — [release history](../06-Deployment-Release/Release-History/README.md), published 2026-10-06 | Historical delivery, not a current deployment claim |
+| M-BASE | Published v1.3.0 — [release history](../07-Deployment-Release/Release-History/README.md), published 2026-10-06 | Historical delivery, not a current deployment claim |
 | M-DOC | Engineering structure and linked requirements — reviewed docs PRs on 2026-12-31 | Documented and integrated; continue review as source changes |
-| M-QUALITY | Representative browser, PDF, access and accessibility checks — [candidate evidence](../06-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md) | Verified at isolated source-specific boundary |
+| M-QUALITY | Representative browser, PDF, access and accessibility checks — [candidate evidence](../07-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md) | Verified at isolated source-specific boundary |
 | M-OPS | Coordinated isolated backup/restore demonstration, 2026-12-31 | Rehearsal passed; actual production recovery objectives remain unapproved |
 | M-RELEASE | Final approved version/tag, operational acceptance and production decisions | Unscheduled; no new publication or deployment authorized |
 

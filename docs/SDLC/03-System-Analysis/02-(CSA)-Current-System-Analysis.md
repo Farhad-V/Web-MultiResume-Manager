@@ -59,6 +59,6 @@ Validate before persistence. Related data belongs to its owning resume; file rep
 
 ## Problems, bottlenecks and findings
 
-Existing risks and open decisions include account-deactivation/public exposure, URL scheme consistency, transaction/file cleanup crash windows, private storage and recovery operations, performance budgets and complete accessibility coverage. Earlier layout, error feedback, PDF and recovery issues were checked and improved in the 31 December 2026 isolated QA work; see the [dated evidence](../06-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md). No production load bottleneck, measured latency or live deployment evidence is claimed.
+Existing risks and open decisions include account-deactivation/public exposure, URL scheme consistency, transaction/file cleanup crash windows, private storage and recovery operations, performance budgets and complete accessibility coverage. Earlier layout, error feedback, PDF and recovery issues were checked and improved in the 31 December 2026 isolated QA work; see the [dated evidence](../07-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md). No production load bottleneck, measured latency or live deployment evidence is claimed.
 
 **Interviews and surveys:** no formal interviews/surveys or participant data were supplied. User scope decisions and source/test observations are the documented inputs. Any future elicitation should address the [open decisions](04-%28SP%29-System-Proposal.md#open-decisions-and-next-steps) and record actual evidence.

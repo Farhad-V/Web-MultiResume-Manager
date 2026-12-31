@@ -22,7 +22,7 @@ Prioritize access/privacy and data-loss risks, then broken functional workflows,
 ## Quality management plan
 
 - Requirements and acceptance: [SRS](../02-Requirements-Engineering/04-%28SRS%29-Software-Requirements-Specification.md), [RTM](../02-Requirements-Engineering/05-%28RTM%29-Requirements-Traceability-Matrix.md); review requirements, design and data impact before implementation.
-- Verification: relevant regression tests, CI locked installs/audits, build, PDF output and real browser checks, protected data and isolated backup/recovery. Record exact commit, environment, test scope and limitations in [STLC](../05-Implementation/STLC/README.md) and [candidate evidence](../06-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md).
+- Verification: relevant regression tests, CI locked installs/audits, build, PDF output and real browser checks, protected data and isolated backup/recovery. Record exact commit, environment, test scope and limitations in [Testing](../06-Testing/README.md) and [candidate evidence](../07-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md).
 - Integration: review complete diff, only merge after required checks pass, verify main again; production release/deployment requires separate owner acceptance and operational evidence.
 - Review triggers: authentication/authorization, public sharing, file/transaction changes, dependency upgrades, application key, migration, or PDF/UX changes.
 - Defects: record repeatable failure, impact and requirement; verify the fix and regression boundary. No unsupported compliance, latency, availability or recovery guarantees.
