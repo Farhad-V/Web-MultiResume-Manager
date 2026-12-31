@@ -4,6 +4,10 @@
 | --- | --- |
 | [![Fictional resume library with active and inactive records](docs/prototype/resume-library.webp)](docs/prototype/resume-library.webp) | [![Illustrative resume editor with basic settings and section navigation](docs/prototype/resume-editor.webp)](docs/prototype/resume-editor.webp) |
 
+**Technology:** `PHP 8.2+` `Laravel 12` `Blade` `JavaScript` `Tailwind CSS` `Alpine.js` `Eloquent / SQL` `MySQL` `SQLite (tests)` `Vite` `DOMPDF`
+
+**Engineering:** `PHPUnit` `GitHub Actions` `Access control` `SDLC / STLC`
+
 MultiResume Manager is a Laravel application for creating tailored resumes, sharing controlled public links and delivering PDFs to employers.
 
 **Preview** · [Interactive prototype](docs/prototype/index.html) (open from a local checkout) · [Public resume](docs/prototype/public-resume.webp) · [Mobile/dark mode](docs/prototype/mobile-dark.webp)
@@ -19,9 +23,9 @@ The images show the offline prototype with fictional data, not a connected accou
 
 ## Technical design
 
-**PHP 8.2+ · Laravel 12 · Blade · Tailwind CSS 4 · Alpine.js 3 · Vite 8 · DOMPDF**
+**Key decisions (retrospective):** Laravel/Blade monolith for one deployment; Tailwind/Alpine for responsive pages and local interactions; Eloquent/relational models for structured resume sections; DOMPDF with a separate template for printable layouts; PHPUnit/SQLite and GitHub Actions for repeatable regression checks.
 
-A server-rendered monolith using Eloquent and relational data models. MySQL is documented for development; automated tests use isolated SQLite. [Architecture diagram](docs/SDLC/04-design/system-architecture-diagram.md) · [Access sequence](docs/SDLC/04-design/public-access-sequence-diagram.md) · [Source](application)
+MySQL is documented for development; CI uses isolated SQLite. [Technology rationale and trade-offs](docs/SDLC/04-design/design-decisions-and-trade-offs.md#technology-selection) · [Architecture diagram](docs/SDLC/04-design/system-architecture-diagram.md) · [Access sequence](docs/SDLC/04-design/public-access-sequence-diagram.md) · [Source](application)
 
 ## Design system
 
@@ -31,7 +35,7 @@ A server-rendered monolith using Eloquent and relational data models. MySQL is d
 
 ## Verification
 
-**142 tests passed (748 assertions)** on [main CI, 30 December 2026](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52857234597): PHP 8.2, Node.js 22, dependency audits (zero findings), production asset build and Laravel tests. Covers authorization, resume editing, public access and PDF/file behavior; not complete browser or production verification.
+**142 tests passed (748 assertions)** on [main CI, 31 December 2026](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52900677458): PHP 8.2, Node.js 22, dependency audits (zero findings), production asset build and Laravel tests. Covers authorization, resume editing, public access and PDF/file behavior; not complete browser or production verification.
 
 ## Engineering documentation
 
