@@ -29,37 +29,37 @@ The actual Laravel application goes beyond this preview: it implements authentic
 
 **Key decisions (retrospective):** Laravel/Blade monolith for one deployment; Tailwind/Alpine for responsive pages and local interactions; Eloquent/relational models for structured resume sections; DOMPDF with a separate template for printable layouts; PHPUnit/SQLite and GitHub Actions for repeatable regression checks.
 
-MySQL is documented for development; CI uses isolated SQLite. [Technology rationale and trade-offs](docs/SDLC/04-design/design-decisions-and-trade-offs.md#technology-selection) · [Architecture diagram](docs/SDLC/04-design/system-architecture-diagram.md) · [Access sequence](docs/SDLC/04-design/public-access-sequence-diagram.md) · [Source](application)
+MySQL is documented for development; CI uses isolated SQLite. [Technology rationale and trade-offs](docs/SDLC/04-System-Design/ADR/design-decisions-and-trade-offs.md#technology-selection) · [Architecture diagram](docs/SDLC/04-System-Design/01-High-Level-Design/system-architecture-diagram.md) · [Access sequence](docs/SDLC/04-System-Design/03-Low-Level-Design/public-access-sequence-diagram.md) · [Source](application)
 
 ## UML architecture
 
-![UML deployment diagram — local development nodes, execution environments and artifacts](docs/SDLC/04-design/diagrams/deployment-uml-dark.svg)
+![UML deployment diagram — local development nodes, execution environments and artifacts](docs/SDLC/04-System-Design/diagrams/deployment-uml-dark.svg)
 
-**Deployment:** local development topology (SQLite default or optional MySQL), not a production deployment claim. [PlantUML](docs/SDLC/04-design/diagrams/deployment-uml-dark.puml) · [Local setup](docs/SDLC/07-deployment/local-development.md)
+**Deployment:** local development topology (SQLite default or optional MySQL), not a production deployment claim. [PlantUML](docs/SDLC/04-System-Design/diagrams/deployment-uml-dark.puml) · [Local setup](docs/SDLC/06-Deployment-Release/local-development.md)
 
-![UML component diagram — Laravel HTTP interface and component dependencies](docs/SDLC/04-design/diagrams/component-uml-dark.svg)
+![UML component diagram — Laravel HTTP interface and component dependencies](docs/SDLC/04-System-Design/diagrams/component-uml-dark.svg)
 
-**Component:** one Laravel application with explicit dependencies. [PlantUML](docs/SDLC/04-design/diagrams/component-uml-dark.puml) · [Component design](docs/SDLC/04-design/component-diagram.md)
+**Component:** one Laravel application with explicit dependencies. [PlantUML](docs/SDLC/04-System-Design/diagrams/component-uml-dark.puml) · [Component design](docs/SDLC/04-System-Design/01-High-Level-Design/component-diagram.md)
 
-![UML sequence diagram — PDF authorization, mode and file validation](docs/SDLC/04-design/diagrams/sequence-uml-dark.svg)
+![UML sequence diagram — PDF authorization, mode and file validation](docs/SDLC/04-System-Design/diagrams/sequence-uml-dark.svg)
 
-**Sequence:** controlled public PDF download. [PlantUML](docs/SDLC/04-design/diagrams/sequence-uml-dark.puml) · [Public access](docs/SDLC/04-design/public-access-sequence-diagram.md) · [ERD](docs/SDLC/04-design/data-model-and-erd.md)
+**Sequence:** controlled public PDF download. [PlantUML](docs/SDLC/04-System-Design/diagrams/sequence-uml-dark.puml) · [Public access](docs/SDLC/04-System-Design/03-Low-Level-Design/public-access-sequence-diagram.md) · [ERD](docs/SDLC/04-System-Design/01-High-Level-Design/data-model-and-erd.md)
 
 ## Design system
 
 ![Source-derived light and dark palette, typography and semantic status states](docs/prototype/design-system.svg)
 
-[UI and accessibility design](docs/SDLC/04-design/ui-and-accessibility-design.md) · [Prototype details](docs/prototype/README.md)
+[UI and accessibility design](docs/SDLC/04-System-Design/02-UI-UX-Design/ui-and-accessibility-design.md) · [Prototype details](docs/prototype/README.md)
 
 ## Verification
 
-**142 tests passed (748 assertions)** on [main CI, 31 December 2026](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52900677458): PHP 8.2, Node.js 22, dependency audits (zero findings), production asset build and Laravel tests. Covers authorization, resume editing, public access and PDF/file behavior; not complete browser or production verification.
+On [main CI, 31 December 2026](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52993769923), the Laravel tests, locked dependency audits and build passed; [browser acceptance](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52993769914), [isolated backup recovery](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52993769878) and [synthetic PDF quality](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52993769982) also passed. [Orca screen-reader evidence](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52991481274) is separately recorded on the earlier exact main source. These are isolated source-specific checks, not production deployment or complete accessibility compliance.
 
 ## Engineering documentation
 
-- [SDLC deliverables](docs/SDLC/DELIVERABLES.md) · [SDLC map](docs/README.md) · [Requirements/acceptance](docs/SDLC/02-requirements/validation-and-acceptance-matrix.md) · [Implementation status](docs/SDLC/05-implementation/implementation-status.md)
-- [STLC/test strategy](docs/SDLC/06-testing/test-strategy.md) · [Security regression matrix](docs/SDLC/06-testing/security-regression-matrix.md)
-- [Local setup](docs/SDLC/07-deployment/local-development.md) · [Operations and upgrades](docs/SDLC/07-deployment/deployment.md) · [Releases](docs/Releases/README.md)
+- [SDLC deliverables](docs/SDLC/DELIVERABLES.md) · [SDLC map](docs/README.md) · [Requirements/acceptance](docs/SDLC/02-Requirements-Engineering/01-Software-Requirements-Specification/validation-and-acceptance-matrix.md) · [Implementation status](docs/SDLC/05-Implementation/implementation-status.md)
+- [STLC/test strategy](docs/SDLC/05-Implementation/STLC/test-strategy.md) · [Security regression matrix](docs/SDLC/05-Implementation/STLC/security-regression-matrix.md)
+- [Local setup](docs/SDLC/06-Deployment-Release/local-development.md) · [Operations and upgrades](docs/SDLC/06-Deployment-Release/deployment.md) · [Releases](docs/SDLC/06-Deployment-Release/Release-History/README.md)
 
 **Author:** [Farhad Valizadegan](https://github.com/Farhad-V)
 
