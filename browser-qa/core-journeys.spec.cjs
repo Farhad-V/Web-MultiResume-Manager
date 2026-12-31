@@ -64,15 +64,19 @@ async function theme(page, mode, colorScheme) {
     await new Promise(resolve => requestAnimationFrame(resolve));
     const final = sample();
     const surface = getComputedStyle(document.documentElement).getPropertyValue('--rf-surface').trim();
-    return {immediate, final, surface, finiteTransitions:moving.length, completed};
+    // Resolve the CSS token through the browser's own serialization (the
+    // production minifier can shorten #ffffff to #fff).
+    const probe = document.createElement('span');
+    probe.style.cssText = 'position:fixed;visibility:hidden;background-color:var(--rf-surface)';
+    document.body.append(probe);
+    const expectedBackground = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return {immediate, final, surface, expectedBackground, finiteTransitions:moving.length, completed};
   });
-  expect(settled.completed, 'finite theme transitions must settle within 2 seconds').toBe(true);
-  if (settled.final.length) {
-    // All sampled controls/cards use the actual theme surface token.
-    const expected = 'rgb(' + settled.surface.slice(1).match(/../g).map(hex => parseInt(hex,16)).join(', ') + ')';
-    for (const control of settled.final) expect(control.background).toBe(expected);
-  }
   note('theme-settle', {mode,scheme:colorScheme,target,...settled});
+  expect(settled.completed, 'finite theme transitions must settle within 2 seconds').toBe(true);
+  // All sampled controls/cards use the actual theme surface token.
+  for (const control of settled.final) expect(control.background).toBe(settled.expectedBackground);
 }
 async function focusEvidence(page, label, count = 8) {
   const order = [];
