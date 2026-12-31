@@ -1,4 +1,4 @@
-# 06 — Deployment and release
+# 07 — Deployment and release
 
 Separate local setup, release approval and operating procedures. The current evidence is candidate-level only, not a claim of production deployment.
 

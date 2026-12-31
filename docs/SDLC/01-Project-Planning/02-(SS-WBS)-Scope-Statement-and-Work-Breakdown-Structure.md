@@ -26,7 +26,7 @@ A deliverable-oriented decomposition, not an invented sequence of historical spr
 
 ## Acceptance and change control
 
-Owner/role isolation and public grant behavior must pass targeted regressions. Editing/public/PDF workflows require representative successful verification, and the reviewed main commit must pass required CI. Backup and recovery evidence must name environment and scope; no production readiness follows merely from isolated checks. Detailed input rules, acceptance criteria and measurements stay in the [SRS](../02-Requirements-Engineering/04-%28SRS%29-Software-Requirements-Specification.md) and [STLC](../05-Implementation/STLC/README.md).
+Owner/role isolation and public grant behavior must pass targeted regressions. Editing/public/PDF workflows require representative successful verification, and the reviewed main commit must pass required CI. Backup and recovery evidence must name environment and scope; no production readiness follows merely from isolated checks. Detailed input rules, acceptance criteria and measurements stay in the [SRS](../02-Requirements-Engineering/04-%28SRS%29-Software-Requirements-Specification.md) and [Testing](../06-Testing/README.md).
 
 Change control: record requested outcome and requirement IDs in the [product backlog](../02-Requirements-Engineering/06-%28PB%29-Product-Backlog.md); review dependencies, risks, source/data and acceptance implications; obtain owner agreement on scope changes; implement on a branch; verify and review before merge; verify main again. Preserve unrelated work and keep release approval separate from CI success.
 

@@ -39,4 +39,4 @@ Cost, benefits and risks are qualitative: developer time, tests, hosting/recover
 | PDFs | Separate template, A4 portrait | Sampled PDF evidence recorded; broader viewer acceptance separate |
 | Operations | Isolated runbooks and recovery verified | Backup frequency, retention, recovery goals and responsible operator |
 
-Record actual answers with rationale, changed requirements, impacted design/tests and owner approval date. Do not silently implement different policies during documentation work. See [deployment and release](../06-Deployment-Release/README.md) and [maintenance](../07-Maintenance-Evolution/README.md).
+Record actual answers with rationale, changed requirements, impacted design/tests and owner approval date. Do not silently implement different policies during documentation work. See [deployment and release](../07-Deployment-Release/README.md) and [maintenance](../08-Maintenance-Evolution/README.md).

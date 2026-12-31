@@ -6,7 +6,7 @@
 
 Operate from `application/` using PHP 8.2+, Composer and a configured relational database; Laravel 12 is the application framework. Windows/XAMPP with a virtual host pointing only to `application/public/` is documented; Bash/Linux with Artisan's development server is another local option. The example uses SQLite; MySQL can be configured for development. CI runs PHP 8.2, Node.js 22 and disposable SQLite. Match PHP extensions and supported Node/npm versions.
 
-[Local development procedure](../06-Deployment-Release/local-development.md) · [Composer manifest](../../../application/composer.json) · [CI workflow](../../../.github/workflows/tests.yml).
+[Local development procedure](../07-Deployment-Release/local-development.md) · [Composer manifest](../../../application/composer.json) · [CI workflow](../../../.github/workflows/tests.yml).
 
 ## Version control and branching
 
@@ -77,6 +77,6 @@ Lockfile inventory reviewed 2026-12-31 at source `0669d11`; unchanged applicatio
 
 ## Build and verification
 
-From `application/`, run locked `composer install`, `composer validate`, `composer audit`, `npm ci`, `npm audit --audit-level=high`, `npm run build` and `php artisan test` with isolated configuration and required PHP extensions. Do not execute test resets against real data. GitHub CI supplies exact-source evidence; the [STLC](STLC/README.md) records procedures and [dated candidate results](../06-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md). Use browser/PDF/access/recovery validation as applicable; SQLite does not prove MySQL-specific concurrency or production behavior.
+From `application/`, run locked `composer install`, `composer validate`, `composer audit`, `npm ci`, `npm audit --audit-level=high`, `npm run build` and `php artisan test` with isolated configuration and required PHP extensions. Do not execute test resets against real data. GitHub CI supplies exact-source evidence; the [Testing](../06-Testing/README.md) records procedures and [dated candidate results](../07-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md). Use browser/PDF/access/recovery validation as applicable; SQLite does not prove MySQL-specific concurrency or production behavior.
 
 [UI foundation](03-%28UIF%29-UI-Foundation.md) · [backend features](02-%28BE%29-Backend-Features.md).

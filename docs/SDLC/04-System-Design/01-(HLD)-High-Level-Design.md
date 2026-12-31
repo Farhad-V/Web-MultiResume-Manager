@@ -38,7 +38,7 @@ The development topology uses PHP and SQLite or configured MySQL; tests use isol
 
 ![Local deployment UML](Diagrams/deployment-uml-dark.svg)
 
-[Editable deployment UML](Diagrams/deployment-uml-dark.puml) · [Repository layout](Diagrams/repository-layout.svg) · [editable layout](Diagrams/repository-layout.puml). Laravel commands run in `application/`; a web server must expose only `application/public/`. Consult [deployment boundaries](../06-Deployment-Release/README.md); this is not a production inventory.
+[Editable deployment UML](Diagrams/deployment-uml-dark.puml) · [Repository layout](Diagrams/repository-layout.svg) · [editable layout](Diagrams/repository-layout.puml). Laravel commands run in `application/`; a web server must expose only `application/public/`. Consult [deployment boundaries](../07-Deployment-Release/README.md); this is not a production inventory.
 
 ## Security approach
 
@@ -46,11 +46,11 @@ Server-side role/ownership and active-account checks, current public access gran
 
 ## Backup and recovery
 
-Coordinate database, private uploads and original application key; validate restore before claiming recovery. Isolated recovery was exercised and evidence recorded; operational RPO/RTO, backup retention and production restores need separate decisions. [Recovery runbook](../06-Deployment-Release/backup-and-recovery-runbook.md).
+Coordinate database, private uploads and original application key; validate restore before claiming recovery. Isolated recovery was exercised and evidence recorded; operational RPO/RTO, backup retention and production restores need separate decisions. [Recovery runbook](../07-Deployment-Release/backup-and-recovery-runbook.md).
 
 ## Performance, scalability and monitoring
 
-Single deployment is proportionate to current scope. Avoid multiple app instances unless shared session/storage/key and database capacity requirements justify them. Define workload, response-latency and PDF-generation budgets and collect representative measurements before capacity/scalability claims. Configure health/error logging, backup alerts and retention/access policy in the actual deployment environment; no production monitoring integration or availability SLO is asserted. [Maintenance](../07-Maintenance-Evolution/README.md).
+Single deployment is proportionate to current scope. Avoid multiple app instances unless shared session/storage/key and database capacity requirements justify them. Define workload, response-latency and PDF-generation budgets and collect representative measurements before capacity/scalability claims. Configure health/error logging, backup alerts and retention/access policy in the actual deployment environment; no production monitoring integration or availability SLO is asserted. [Maintenance](../08-Maintenance-Evolution/README.md).
 
 ## Design decisions and trade-offs
 
@@ -82,7 +82,7 @@ Retrospective rationale, reviewed 2026-12-31 against main commit `d6bafe9` and i
 | JavaScript, Alpine.js, Tailwind CSS, Vite | Responsive layouts and local browser interactions without a separately deployed frontend application; CSS and JavaScript still require an asset build and UI verification. | [npm manifest](../../../application/package.json), [JS entry](../../../application/resources/js/app.js), [CSS entry](../../../application/resources/css/app.css) |
 | Eloquent, relational SQL, MySQL (documented development) | One-to-many resume sections map to relational models; migrations support schema evolution and structured persistence. Database/filesystem cleanup remains a separate concern (DD-003). | [Resume model](../../../application/app/Models/Resume.php), [ERD](01-%28HLD%29-High-Level-Design.md#logical-data-model), [architecture](01-%28HLD%29-High-Level-Design.md#system-and-software-architecture) |
 | DOMPDF and separate Blade template | PDF-specific layouts can differ from public HTML (DD-005); both output paths need validation. | [Public resume controller](../../../application/app/Http/Controllers/PublicResumeController.php), [Composer manifest](../../../application/composer.json) |
-| PHPUnit 11, SQLite in memory, GitHub Actions | Isolated test data makes server-contract regression checks repeatable; CI enforces dependency audits and build/test gates. It does not substitute for MySQL-specific, browser or production testing. | [Test configuration](../../../application/phpunit.xml), [CI workflow](../../../.github/workflows/tests.yml), [test strategy](../05-Implementation/STLC/02-%28TP%29-Test-Planning.md#risk-based-test-strategy) |
+| PHPUnit 11, SQLite in memory, GitHub Actions | Isolated test data makes server-contract regression checks repeatable; CI enforces dependency audits and build/test gates. It does not substitute for MySQL-specific, browser or production testing. | [Test configuration](../../../application/phpunit.xml), [CI workflow](../../../.github/workflows/tests.yml), [test strategy](../06-Testing/01-%28PI%29-Planning-and-Integration.md#risk-based-test-strategy) |
 
 
 

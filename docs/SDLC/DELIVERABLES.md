@@ -1,6 +1,6 @@
 # SDLC deliverables
 
-**Purpose:** reviewer-facing engineering outputs, organized by the seven lifecycle areas and the STLC subarea. These concise summaries complement, not replace, the authoritative [SDLC documentation](README.md) and [documentation map](../README.md).
+**Purpose:** reviewer-facing engineering outputs, organized by the eight lifecycle areas. These concise summaries complement, not replace, the authoritative [SDLC documentation](README.md) and [documentation map](../README.md).
 
 **Evidence:** retrospective synthesis of current implementation and main `1b09f92`, 31 December 2026. Requirements retain original IDs; test results cite actual execution. A document does not establish historical sign-off, release approval or deployment. Phases may recur in an iteration rather than require sequential waterfall.
 
@@ -11,8 +11,8 @@
 | [Analysis](03-System-Analysis/README.md) | [Feasibility study](03-System-Analysis/01-%28FS%29-Feasibility-Study.md) · [Current system](03-System-Analysis/02-%28CSA%29-Current-System-Analysis.md) · [Process and data models](03-System-Analysis/03-%28PDM%29-Process-and-Data-Models.md) · [System proposal](03-System-Analysis/04-%28SP%29-System-Proposal.md) |
 | [Design](04-System-Design/README.md) | [HLD](04-System-Design/01-%28HLD%29-High-Level-Design.md) · [LLD](04-System-Design/02-%28LLD%29-Low-Level-Design.md) · [UX Design](04-System-Design/03-%28UX%29-User-Experience-Design.md) · [UI Design](04-System-Design/04-%28UI%29-User-Interface-Design.md) |
 | [Implementation](05-Implementation/README.md) | [Backend foundation/data](05-Implementation/01-%28BFD%29-Backend-Foundation-and-Data.md) · [Backend features](05-Implementation/02-%28BE%29-Backend-Features.md) · [UI foundation](05-Implementation/03-%28UIF%29-UI-Foundation.md) · [Frontend features](05-Implementation/04-%28FE%29-Frontend-Features.md) |
-| [Testing / STLC](05-Implementation/STLC/README.md) | [Requirements analysis](05-Implementation/STLC/01-%28TRA%29-Test-Requirements-Analysis.md) · [Planning](05-Implementation/STLC/02-%28TP%29-Test-Planning.md) · [Test case design](05-Implementation/STLC/03-%28TCD%29-Test-Case-Development.md) · [Environment](05-Implementation/STLC/04-%28TES%29-Test-Environment-Setup.md) · [Execution](05-Implementation/STLC/05-%28TE%29-Test-Execution.md) · [Closure/report](05-Implementation/STLC/06-%28TC%29-Test-Closure-and-Report.md) |
-| [Deployment](06-Deployment-Release/README.md) | [Release readiness record](06-Deployment-Release/Deliverables/01-Release/RELEASE-READINESS.md) · [Deployment and upgrade runbook](06-Deployment-Release/Deliverables/02-Operations/DEPLOYMENT-RUNBOOK.md) |
-| [Maintenance](07-Maintenance-Evolution/README.md) | [Maintenance plan](07-Maintenance-Evolution/Deliverables/01-Operations/MAINTENANCE-PLAN.md) · [Known limitations and follow-up](07-Maintenance-Evolution/Deliverables/02-Risks/KNOWN-LIMITATIONS.md) |
+| [Testing](06-Testing/README.md) | [Planning and integration](06-Testing/01-%28PI%29-Planning-and-Integration.md) · [System and acceptance](06-Testing/02-%28SA%29-System-and-Acceptance.md) · [Performance and security](06-Testing/03-%28PS%29-Performance-and-Security.md) · [User experience](06-Testing/04-%28UX%29-User-Experience.md) |
+| [Deployment](07-Deployment-Release/README.md) | [Release readiness record](07-Deployment-Release/Deliverables/01-Release/RELEASE-READINESS.md) · [Deployment and upgrade runbook](07-Deployment-Release/Deliverables/02-Operations/DEPLOYMENT-RUNBOOK.md) |
+| [Maintenance](08-Maintenance-Evolution/README.md) | [Maintenance plan](08-Maintenance-Evolution/Deliverables/01-Operations/MAINTENANCE-PLAN.md) · [Known limitations and follow-up](08-Maintenance-Evolution/Deliverables/02-Risks/KNOWN-LIMITATIONS.md) |
 
 Existing source documents retain their phase-specific details, including diagram sources and risk/test catalogs. Proposed backlog entries remain proposed. Each output links to its sources and verification boundary.

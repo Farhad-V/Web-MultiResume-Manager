@@ -1,24 +1,82 @@
-# (TC) Test Closure and Report
+# (UX) User Experience
 
-**STLC stage 6 — closure, evidence and residual risk.** Every run is tied to its exact source/environment; do not treat a green older commit as proof of a later application change.
+Verify usability, accessibility, browser compatibility, responsive layouts, visual UI, localization and printable PDF quality using representative synthetic fixtures. English is primary and German secondary; other scripts are out of scope. Human usability studies, broader browser/device/AT combinations and actual deployment installation/upgrade acceptance remain separate; see [deployment runbooks](../07-Deployment-Release/README.md).
 
-**Entry:** [execution records](05-%28TE%29-Test-Execution.md), resolved/remaining defect status and agreed acceptance boundaries.  
-**Exit:** actual results, test/evidence coverage, resolved and outstanding findings, residual risk and release recommendation are explicit; owner acceptance and production decisions remain separate.
+## User experience scope
 
-## Latest reviewed source and outcome (31 December 2026)
-
-Exact main `dcd8e80c11fc1933046466a29a6bf1afe3fd91b6` (Implementation documentation before this consolidation) completed all four push CI workflows. The Laravel job log explicitly records **148 passed, 954 assertions**, Composer audit without advisories, npm audit zero vulnerabilities and successful build.
-
-| Executed gate | Result and exact source evidence |
+| Roadmap activity | Current evidence / decision |
 | --- | --- |
-| Locked dependency audits, frontend build, Laravel tests | [53033049852](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53033049852) — success; 148 tests / 954 assertions |
-| Isolated real-browser acceptance | [53033049883](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53033049883) — success |
-| Synthetic PDF quality | [53033049781](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53033049781) — success |
-| Isolated coordinated recovery | [53033049822](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53033049822) — success |
+| Usability and accessibility | Representative task completion, keyboard, contrast and recorded Orca checks; no independent user study or broad WCAG certification. |
+| Browser and screen size | Locked Chromium desktop/mobile viewport and zoom samples; cross-browser and physical-device tests remain separate. |
+| Visual UI | Browser appearance checks and actual PDF raster inspections below. |
+| Localization | English primary and German secondary; Latin/German PDF samples verified; no universal localization claim. |
+| Installation and upgrade | Isolated test setup and CI builds are evidenced; deployment/upgrade acceptance is not. See [deployment and upgrades](../07-Deployment-Release/deployment.md). |
+| Feedback and retest | Actual observed failures and scoped fixes/retests below; no invented user feedback. |
 
-See [current automated test inventory](03-%28TCD%29-Test-Case-Development.md#automated-test-inventory) for named source cases and the [maintenance candidate evidence](../../06-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md) for precise application-change evidence and release decision limits. Prior exact source `4ce71f48781d432ec3f69c6e9320a2c7064d0efb` passed [real Orca focused run 52991481274](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52991481274); this is a separate, source-specific AT result.
+## Manual acceptance checklist
 
-Historical source `1b09f92`, [run 52905157493](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52905157493), recorded Composer/npm audits clear, build passed, **142 tests / 748 assertions**. Retain the historical result independently of fresh checks.
+Use synthetic data; record exact commit, browser/version, viewport, appearance, DB and result. This checklist describes a procedure, not itself a passed test.
+
+| Check | Expected behavior |
+| --- | --- |
+| Empty create form | Collapsed sections; required title error reveals/focuses field |
+| Repeatable sections | Add/remove rows; values/labels retained on validation failure |
+| Edit saved resume | Existing content/files survive unchanged submission |
+| Section navigation | Target opens; keyboard can expand/collapse; values remain |
+| Unsaved changes | Relevant field edits warn on leaving; successful submit clears warning |
+| Appearance | Light/Dark/System persists; focus/text/input contrast readable |
+| Narrow viewport | Navigation, long brand, cards and actions remain usable without clipping |
+| Public access | Password-free/protected/inactive states match contracts |
+| Downloads | generated/uploaded/both enforced even through direct URL |
+| Evidence/demo | Correct custom labels, safe navigation and wrapping |
+| Month dates | Equal/ongoing/future-education cases; invalid ranges fail |
+| PDF short/long fixtures | Readable font, no lost sections, links work, page breaks acceptable |
+| Account deactivation | Existing authenticated session blocked; separately record public resume behavior |
+
+For accessibility inspect labels, headings, keyboard reachability, visible focus, error announcement, zoom and contrast. Agree any target standard/level separately; representative observations cannot certify comprehensive conformance. See [execution procedures](02-%28SA%29-System-and-Acceptance.md).
+
+## Browser acceptance and accessibility procedure
+
+This procedure addresses the runnable portion of issues #97 and #99. It does **not** certify a production deployment, WCAG conformance, or an end-to-end screen-reader experience. The repository documents local Laravel topology; there is no authorized deployed URL or designated deployed test account for this run.
+
+The [isolated workflow](../../../.github/workflows/browser-acceptance.yml) installs PHP/Node dependencies, builds actual application assets and creates a fresh runner-only SQLite database. It seeds synthetic owner, administrator and inactive accounts (`example.test`) and generates a synthetic PDF. The separate locked [browser harness](../../../browser-qa) refuses non-disposable targets and external browser requests. Never point it at a real installation. Cleanup explicitly deletes the created resume, and the isolated runner discards all fixture accounts, database, session and upload storage after completion.
+
+### Coverage and limits
+
+- Guest redirect, login/password visibility, user/admin role boundaries, inactive login, desktop/mobile navigation.
+- Real owner create, personal information, dynamic section data, upload, update, persistence, search/reset, delete and logout.
+- Public access, controlled browser PDF downloads, protected visitor unlock, password rotation/revocation, direct protected file requests and deletion.
+- Keyboard Tab order, visible-focus style observations, native validation reveal/focus, real server validation alert, accessibility tree and axe observations in light/dark/system appearance. Axe findings/incomplete checks are preserved, not reclassified as conformance.
+- Narrow 390/320 CSS px reflow, touch section navigation, CDP pinch zoom observations. A 320 CSS px viewport is a reflow proxy; actual desktop browser chrome zoom, device hardware and browser matrix remain separate.
+- A Chromium accessibility tree is **not** speech output from an actual assistive technology. A human or desktop AT session must still perform NVDA/Firefox or VoiceOver/Safari smoke: traverse sign-in labels/password toggle, dashboard landmarks/navigation, collapsed editor sections and invalid field/error announcement, public resume headings/navigation/download links and protected-password errors; record spoken name, role, state, reading/focus order, and any unannounced updates. Record browser/AT versions and evidence without claiming certification.
+
+The workflow log reports exact checkout revision, browser and dependency versions, named journey steps, structured observations and findings. Review retained artifact with accessibility reports, focus/reflow evidence and synthetic screenshots. The issue's production-environment and live AT criteria remain unresolved until the owner authorizes a real target and suitable assistive-technology test environment. Follow-up findings should be tracked with reproduction, severity and evidence.
+
+
+
+The subsequent focused Orca workflow resolved two missing speech observations for the specifically exercised interactions. Human NVDA/VoiceOver, additional devices and production validation remain separate. See [dated browser/AT results](04-%28UX%29-User-Experience.md#browser-and-accessibility-evidence).
+
+
+## PDF quality procedure
+
+### Scope and reproducibility
+
+This verification exercises the actual password-gated public generated and uploaded PDF endpoints, disposable SQLite fixtures and private-storage fake. The renderer is the repository's locked DOMPDF 3.1.6 + CPDF (barryvdh/laravel-dompdf 3.1.2), A4 portrait. No real resumes, remote images, credentials, production account, deployed application or certificate contents are used. Synthetic PDFs, rasterized pages and exact checked-out Git SHA are retained in the **Synthetic PDF quality** Actions workflow artifact for 30 days. This is reproducible local/CI evidence, not release or production certification.
+
+From `application/`, after installing the locked Composer dependencies and preparing a local test-only `.env`/APP_KEY:
+
+```bash
+PDF_QA_ARTIFACTS="$PWD/storage/pdf-quality" php artisan test --filter=PdfQualityTest
+python -m pip install PyMuPDF==1.26.6
+python tests/pdf-quality/verify.py "$PWD/storage/pdf-quality"
+```
+
+The tests create five safe samples: one short, optional-field-free resume; three equivalent dense resumes with `professional_blue`, `dark_modern`, `minimal_light` public theme selection; and an exploratory multilingual sample. The dense fixture includes 24 linked skills, eight jobs (one over 6,000 characters), education, a synthetic private raster portrait and certificate, dates, repository/demo links, and a 208-character unbroken token. Public HTML assertions independently check the theme, full address, dates, credential metadata and project links. PDF output is a common white-page print design across web theme selections; comparing page raster hashes ensures all three inputs use the same PDF layout, not that web theme colors are reproduced.
+
+
+
+English is primary, German secondary. Other complex-script exploratory findings remain historical/scope-qualified. See [PDF results](04-%28UX%29-User-Experience.md#synthetic-pdf-quality-evidence).
+
 
 ## Browser and accessibility evidence
 
@@ -57,7 +115,7 @@ Actual native Chromium Ctrl-plus reached 200% and 400% browser zoom (DPR 2 and 4
 
 [Exact baseline diagnostic 52990062073](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52990062073) used unchanged source `daa343c1facc95c68efcfcbf8765be2f125a1c3c` and temporary harness head `8a1e96306e408f628e1b09a963adc31877696bcf`. Physical Tab/Return successfully navigated to My Resumes and expanded Basic Information, then physical Tab reached Resume Title. Its online observation failed because Orca's debug file is buffered: the initial Tab at 15:25:22.779574 produced actual `My Resumes link.` at 15:25:22.810708, present in the completed speech transcript but not the live-read interval. Scripted DOM focus in the earlier smoke also did not establish synchronization with Orca's browse caret. Neither observation established an application defect.
 
-The retained [focused Orca workflow](../../../../.github/workflows/orca-navigation.yml) and [harness](../../../../browser-qa/orca-navigation.cjs) now traverse from a fresh foreground document using physical X11 Tab and Return (no scripted focus on target controls), capture Orca and Speech Dispatcher independently, then match the complete debug transcript by UTC event windows rather than file offsets. The runner must produce a >5-second decoded nonzero actual synthesized waveform. It is an isolated Ubuntu 24.04, SQLite and synthetic-account workflow: run manually when needed or when the harness/workflow changes. Never point it at production.
+The retained [focused Orca workflow](../../../.github/workflows/orca-navigation.yml) and [harness](../../../browser-qa/orca-navigation.cjs) now traverse from a fresh foreground document using physical X11 Tab and Return (no scripted focus on target controls), capture Orca and Speech Dispatcher independently, then match the complete debug transcript by UTC event windows rather than file offsets. The runner must produce a >5-second decoded nonzero actual synthesized waveform. It is an isolated Ubuntu 24.04, SQLite and synthetic-account workflow: run manually when needed or when the harness/workflow changes. Never point it at production.
 
 [Focused run 52990490195](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52990490195) tested PR #137 head `cc6956299bebdeb63c3e70188521b2645e0a03c2` and actual merge checkout `5f8d09d` over `daa343c1`; [actual speech/debug, observation JSON, audio artifact 18340477635](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52990490195/artifacts/18340477635). Ubuntu 24.04, Orca 46.1, AT-SPI 2.52, Speech Dispatcher 0.12 and headed locked Chromium 141. All five required observations passed:
 
@@ -70,6 +128,7 @@ The retained [focused Orca workflow](../../../../.github/workflows/orca-navigati
 | Physical Tab into title | Actual #title focus and `Resume Title * entry Example: Data Analyst Resume required.` at 15:28:36.168385; dispatcher record matched. |
 
 Actual independently captured speech was 36.42 seconds, RMS 5252.77. Both previous observations now have successful physical-key and real-speech evidence on the unchanged application; this is a harness correction, not an application code fix or proof that every reader/browser combination works. No authorization, access controls, upload/PDF code, contrast or focus behavior was modified. Earlier 11/13 run remains accurately recorded above, and independent human NVDA/VoiceOver/physical-device/production checks remain outside this scoped result. No WCAG conformance claim.
+
 
 
 ## Synthetic PDF quality evidence
@@ -90,31 +149,3 @@ Local corrected renders were visually inspected page by page (including the mult
 
 
 **Scope decision:** #133 was closed as not planned after owner clarification: English is primary and German secondary; Persian/RTL and CJK are outside current scope. Historical unsupported-script observations are retained without implying a current renderer-change commitment.
-
-## Isolated backup recovery evidence
-
-The [dated maintenance candidate evidence](../../06-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md) records disposable SQLite recovery through 19 tables and four verified private file hashes, original key, restored login, ownership/role access, edit and PDF behavior. The owner accepted isolated thresholds of backup age <=300s and restore/verification <=120s for this fixture; recorded elapsed time was under 3 seconds. Production workload, live backup schedule, operational RPO/RTO and recovery acceptance remain separate. No real personal data or production restoration is claimed.
-
-## Historical documentation review
-
-Status: Documentation checks passed; owner review remains the acceptance step.
-Source baseline: 0ca188f. Changes: local documentation and root README only.
-
-### Checks performed
-
-Inspected application routes, role/active-account middleware, public grants/downloads, private-file controller/service, resume request validation, model relationships, migration operations, test methods, dependency lockfiles, CI workflow and local release targets. Generated schema/test/dependency inventories from source. Verified local relative links resolve, Markdown fences balance, no trailing whitespace is present, and the original diagram blocks matched their editable sources. These sources have since been replaced by validated PlantUML sources and SVG previews. Checked every documented area has an index and git diff --check passes for tracked changes.
-
-### Limits
-
-The original consistency check did not certify rendering. The subsequent PlantUML update checked syntax and generated all 20 SVG previews locally; representative architecture, data model and sequence previews were visually inspected. No application code, schema, live data or external service was changed. Application tests were not rerun solely for this documentation change; historical suite/CI results are explicitly identified as historical. Browser/PDF conformance, performance, production backup/restore, retention policy and deployment security still require their defined verification procedures and owner decisions.
-
-### Result
-
-Detailed documentation is ready for factual review and adoption. Existing source limitations are recorded as questions/backlog items rather than silently fixed or presented as verified. No past sprint history, deployment dates or new release version was invented.
-
-
-## Closure recommendation and remaining limits
-
-The reviewed source-specific automated checks passed. Completed scoped QA issues are reflected in GitHub Issues and release evidence; the owner accepted isolated verification as the relevant stage. No production deployment or release approval follows automatically. Full human/AT/browser/device combinations, production MySQL locking/load/performance, privacy/retention and actual backup/restore objectives remain unverified or require approved scope. Future changes require fresh checks and specific defect retests; record residual items in the [product backlog](../../02-Requirements-Engineering/06-%28PB%29-Product-Backlog.md) and release decision separately.
-
-[STLC overview](README.md) · [Test requirements](01-%28TRA%29-Test-Requirements-Analysis.md) · [Test plan](02-%28TP%29-Test-Planning.md) · [Execution](05-%28TE%29-Test-Execution.md).
