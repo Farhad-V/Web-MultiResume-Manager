@@ -20,4 +20,4 @@ In scope: administrator-provisioned accounts, owner-managed resumes, controlled 
 
 Expected benefits are less duplicate work, clearer employer-facing information and better control of shared resume access. No quantified business impact, service-level agreement or production certification is claimed.
 
-[Project scope](../01-Project-Planning/Project-Definition/scope-and-stakeholders.md) · [Project goals](../01-Project-Planning/Project-Definition/overview-and-goals.md) · [Stakeholder requirements](02-%28StRS%29-Stakeholder-Requirements-Specification.md) · [Traceability](05-%28RTM%29-Requirements-Traceability-Matrix.md).
+[Project scope](../01-Project-Planning/02-%28SS-WBS%29-Scope-Statement-and-Work-Breakdown-Structure.md#scope) · [Project goals](../01-Project-Planning/01-%28PC%29-Project-Charter.md#purpose-and-objectives) · [Stakeholder requirements](02-%28StRS%29-Stakeholder-Requirements-Specification.md) · [Traceability](05-%28RTM%29-Requirements-Traceability-Matrix.md).

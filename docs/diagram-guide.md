@@ -6,8 +6,8 @@ SVG previews are committed so GitHub readers can see the diagrams without instal
 
 | View | Editable source | Rendered preview |
 | --- | --- | --- |
-| [Project Context Diagram](SDLC/01-Project-Planning/Project-Definition/project-context-diagram.md) | [Source](SDLC/01-Project-Planning/Project-Definition/diagrams/project-context-diagram.puml) | [Diagram](SDLC/01-Project-Planning/Project-Definition/diagrams/project-context-diagram.svg) |
-| [Scope Boundary Diagram](SDLC/01-Project-Planning/Project-Definition/scope-boundary-diagram.md) | [Source](SDLC/01-Project-Planning/Project-Definition/diagrams/scope-boundary-diagram.puml) | [Diagram](SDLC/01-Project-Planning/Project-Definition/diagrams/scope-boundary-diagram.svg) |
+| [Project Context Diagram](SDLC/01-Project-Planning/01-%28PC%29-Project-Charter.md#system-context) | [Source](SDLC/01-Project-Planning/Diagrams/project-context-diagram.puml) | [Diagram](SDLC/01-Project-Planning/Diagrams/project-context-diagram.svg) |
+| [Scope Boundary Diagram](SDLC/01-Project-Planning/02-%28SS-WBS%29-Scope-Statement-and-Work-Breakdown-Structure.md#scope-boundary) | [Source](SDLC/01-Project-Planning/Diagrams/scope-boundary-diagram.puml) | [Diagram](SDLC/01-Project-Planning/Diagrams/scope-boundary-diagram.svg) |
 | [Data Flow Diagram](SDLC/03-System-Analysis/data-flow-diagram.md) | [Source](SDLC/03-System-Analysis/diagrams/data-flow-diagram.puml) | [Diagram](SDLC/03-System-Analysis/diagrams/data-flow-diagram.svg) |
 | [Domain Model](SDLC/03-System-Analysis/domain-model.md) | [Source](SDLC/03-System-Analysis/diagrams/domain-model.puml) | [Diagram](SDLC/03-System-Analysis/diagrams/domain-model.svg) |
 | [Resume State Diagram](SDLC/03-System-Analysis/resume-state-diagram.md) | [Source](SDLC/03-System-Analysis/diagrams/resume-state-diagram.puml) | [Diagram](SDLC/03-System-Analysis/diagrams/resume-state-diagram.svg) |
@@ -32,7 +32,7 @@ SVG previews are committed so GitHub readers can see the diagrams without instal
 | [Resume deletion and file cleanup](SDLC/04-System-Design/03-Low-Level-Design/resume-deletion-sequence.md) | [Source](SDLC/04-System-Design/diagrams/resume-deletion-sequence.puml) | [Diagram](SDLC/04-System-Design/diagrams/resume-deletion-sequence.svg) |
 | [Coordinated backup and recovery](SDLC/06-Deployment-Release/backup-recovery-activity.md) | [Source](SDLC/06-Deployment-Release/diagrams/backup-recovery-activity.puml) | [Diagram](SDLC/06-Deployment-Release/diagrams/backup-recovery-activity.svg) |
 | [Editor sections, validation and unsaved changes](SDLC/04-System-Design/02-UI-UX-Design/editor-interaction-flow.md) | [Source](SDLC/04-System-Design/diagrams/editor-interaction-flow.puml) | [Diagram](SDLC/04-System-Design/diagrams/editor-interaction-flow.svg) |
-| [Roadmap outcomes](SDLC/01-Project-Planning/Project-Management/roadmap.md) | [Source](SDLC/01-Project-Planning/Project-Management/diagrams/roadmap-outcomes.puml) | [Diagram](SDLC/01-Project-Planning/Project-Management/diagrams/roadmap-outcomes.svg) |
+| [Roadmap outcomes](SDLC/01-Project-Planning/03-%28SBP%29-Schedule-and-Budget-Plan.md#milestones-and-timeline) | [Source](SDLC/01-Project-Planning/Diagrams/roadmap-outcomes.puml) | [Diagram](SDLC/01-Project-Planning/Diagrams/roadmap-outcomes.svg) |
 | [Page navigation sitemap](SDLC/04-System-Design/02-UI-UX-Design/site-map.md) | [Source](SDLC/04-System-Design/diagrams/site-map.puml) | [Diagram](SDLC/04-System-Design/diagrams/site-map.svg) |
 | [Implementation status and evidence](SDLC/05-Implementation/implementation-status.md) | [Source](SDLC/05-Implementation/diagrams/implementation-evidence-map.puml) | [Diagram](SDLC/05-Implementation/diagrams/implementation-evidence-map.svg) |
 | [PDF rendering pipeline](SDLC/04-System-Design/03-Low-Level-Design/pdf-rendering-design.md) | [Source](SDLC/04-System-Design/diagrams/pdf-rendering-pipeline.puml) | [Diagram](SDLC/04-System-Design/diagrams/pdf-rendering-pipeline.svg) |
