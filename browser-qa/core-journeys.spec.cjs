@@ -115,10 +115,50 @@ async function focusEvidence(page, label, count = 8) {
   note('keyboard-focus:' + label, { order });
   if (order.some(o => !o.visible)) finding('keyboard-focus:' + label, {severity:'review', reason:'Tab reached an element without a visible bounding box', order});
 }
+async function checkInputBoundaries(page,label,mode,scheme) {
+  // Scope to actual rendered text/password fields whose fill and surrounding
+  // surface do not independently provide a 3:1 visible field boundary.
+  const selectors=label==='login'?['#email','#password']:label==='editor'?['#title','#email','#resume_password']:[];
+  if(!selectors.length)return;
+  const samples=await page.evaluate(selectors=>{
+    const canvas=document.createElement('canvas');canvas.width=1;canvas.height=1;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    const rgb=color=>{
+      ctx.clearRect(0,0,1,1);ctx.fillStyle=color;ctx.fillRect(0,0,1,1);
+      return [...ctx.getImageData(0,0,1,1).data];
+    };
+    const lum=color=>rgb(color).slice(0,3).map(v=>{
+      v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
+    }).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+    const contrast=(a,b)=>{const x=lum(a),y=lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+    const surface=element=>{
+      for(let node=element;node;node=node.parentElement){
+        const color=getComputedStyle(node).backgroundColor;
+        if(rgb(color)[3]===255)return color;
+      }
+      throw Error('No opaque surrounding surface');
+    };
+    return selectors.map(selector=>{
+      const element=document.querySelector(selector);
+      if(!element||!element.checkVisibility({checkVisibilityCSS:true,contentVisibilityAuto:true})||!element.getBoundingClientRect().width)
+        throw Error('Expected rendered field: '+selector);
+      if(element.matches(':focus'))element.blur();
+      const style=getComputedStyle(element), border=style.borderTopColor, fill=surface(element), adjacent=surface(element.parentElement);
+      return {selector,border,fill,adjacent,borderWidth:style.borderTopWidth,
+        boundaryRatio:contrast(border,adjacent),fillRatio:contrast(fill,adjacent)};
+    });
+  },selectors);
+  note('input-boundary-contrast:'+label,{mode,scheme,samples});
+  for(const sample of samples){
+    expect(parseFloat(sample.borderWidth)).toBeGreaterThan(0);
+    expect(sample.boundaryRatio, sample.selector+' actual border versus surrounding surface').toBeGreaterThanOrEqual(3);
+  }
+}
 async function audit(page, label, outputDir, modes = true) {
   const modesToCheck = modes ? [['light','light'],['dark','dark'],['system','dark'],['system','light']] : [['light','light']];
   for (const [mode, scheme] of modesToCheck) {
     await theme(page, mode, scheme);
+    await checkInputBoundaries(page,label,mode,scheme);
     await page.addScriptTag({path: require.resolve('axe-core')});
     const axe = await page.evaluate(async () => window.axe.run({
       runOnly: {type:'tag', values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}
