@@ -11,8 +11,8 @@ Outcome-based planning; the active GitHub board is the working backlog. Retrospe
 
 ## Related engineering records
 
-- [Product backlog](../../02-Requirements-Engineering/02-Product-Backlog/README.md)
-- [Traceability](../../02-Requirements-Engineering/03-Requirements-Traceability-Matrix/README.md)
+- [Product backlog](../../02-Requirements-Engineering/06-Product-Backlog.md)
+- [Traceability](../../02-Requirements-Engineering/05-Requirements-Traceability-Matrix.md)
 - [Release process](../../06-Deployment-Release/README.md)
 
 ## Optional reference

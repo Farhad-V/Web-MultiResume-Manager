@@ -17,6 +17,8 @@ Rules, domain/data flow, lifecycle, threats and questions.
 
 [Return to documentation map](../../README.md).
 
+- [User stories and use-case scenarios](user-stories-and-use-cases.md)
+- [Roles and use-case diagram](roles-and-use-cases.md)
 - [Resume editing activity](resume-editing-activity.md)
 
 ## Core deliverables

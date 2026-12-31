@@ -10,7 +10,7 @@ The groups below distinguish implemented source, conditional availability, autom
 
 ![Implementation status and evidence map](diagrams/implementation-evidence-map.svg)
 
-[Editable PlantUML source](diagrams/implementation-evidence-map.puml) · [Full-size diagram](diagrams/implementation-evidence-map.svg) · [Proposed follow-up work](../02-Requirements-Engineering/02-Product-Backlog/product-backlog.md)
+[Editable PlantUML source](diagrams/implementation-evidence-map.puml) · [Full-size diagram](diagrams/implementation-evidence-map.svg) · [Proposed follow-up work](../02-Requirements-Engineering/06-Product-Backlog.md)
 ## Delivered source baseline
 
 Current main contains administrator/user workspaces; owned structured resumes; private resume uploads and authorization gates; public password/session access; PDFs and aggregate statistics; Light/Dark/System appearance; evidence/demo labels; month editing; collapsible sections; and the project rename. Relevant entry points are in [implementation guide](implementation.md).

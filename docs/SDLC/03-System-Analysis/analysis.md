@@ -12,7 +12,7 @@ Experience and education are edited by month. Employment dates cannot be future 
 
 Skills and projects have optional external evidence links. These destinations are supplied by owners, and the application does not verify their external content. View counts represent accesses, not deduplicated people.
 
-Open analysis questions: appropriate analytics retention; agreed accessibility and performance targets; and recovery expectations. Track work in the [backlog](../02-Requirements-Engineering/02-Product-Backlog/product-backlog.md), not as completed controls.
+Open analysis questions: appropriate analytics retention; agreed accessibility and performance targets; and recovery expectations. Track work in the [backlog](../02-Requirements-Engineering/06-Product-Backlog.md), not as completed controls.
 
 ## Detailed analysis
 

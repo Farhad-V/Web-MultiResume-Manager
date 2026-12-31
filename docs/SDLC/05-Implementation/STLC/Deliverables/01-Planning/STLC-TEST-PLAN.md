@@ -11,6 +11,6 @@
 | Defect triage/retest | Classify source, test, environment or dependency defect; rerun justified checks and preserve run links. |
 | Closure | Record exact commit, results and residual manual/operational work; owner review remains separate. |
 
-**Sources:** [Test strategy](../../test-strategy.md) · [Traceability](../../../../02-Requirements-Engineering/03-Requirements-Traceability-Matrix/traceability.md) · [Security regression matrix](../../security-regression-matrix.md).
+**Sources:** [Test strategy](../../test-strategy.md) · [Traceability](../../../../02-Requirements-Engineering/05-Requirements-Traceability-Matrix.md#software-requirement-coverage) · [Security regression matrix](../../security-regression-matrix.md).
 
 [Return to deliverables index](../../../../DELIVERABLES.md).

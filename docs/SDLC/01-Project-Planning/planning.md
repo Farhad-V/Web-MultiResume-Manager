@@ -4,7 +4,7 @@ Status: Documented baseline
 Reviewed: 2026-10-06
 Evidence baseline: local commit 0ca188f (merged project rename), with release history through v1.2.1.
 
-Use small, reviewable changes based on the [backlog](../02-Requirements-Engineering/02-Product-Backlog/product-backlog.md). Before implementation identify the outcome, acceptance criteria, affected code, data changes and verification required. Preserve unrelated local changes.
+Use small, reviewable changes based on the [backlog](../02-Requirements-Engineering/06-Product-Backlog.md). Before implementation identify the outcome, acceptance criteria, affected code, data changes and verification required. Preserve unrelated local changes.
 
 Use a feature/fix branch and a pull request for integration. Review the complete diff, run proportionate checks, and verify the integrated main commit before tagging a release. A sprint can include requirements, design, implementation and testing; it is not an SDLC phase and does not automatically produce a release.
 

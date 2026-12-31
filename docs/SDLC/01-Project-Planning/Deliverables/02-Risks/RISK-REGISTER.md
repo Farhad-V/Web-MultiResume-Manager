@@ -11,6 +11,6 @@
 
 Review after route, authentication, storage or dependency changes. Severity and residual risk acceptance require owner review.
 
-**Sources:** [Authoritative risk register](../../../03-System-Analysis/security-threat-model-and-risk-register.md) · [Backlog](../../../02-Requirements-Engineering/02-Product-Backlog/product-backlog.md).
+**Sources:** [Authoritative risk register](../../../03-System-Analysis/security-threat-model-and-risk-register.md) · [Backlog](../../../02-Requirements-Engineering/06-Product-Backlog.md).
 
 [Return to deliverables index](../../../DELIVERABLES.md).

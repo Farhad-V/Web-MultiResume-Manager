@@ -25,4 +25,4 @@ The diagram separates delivered capabilities from proposed outcomes. Each propos
 
 [Editable PlantUML source](diagrams/roadmap-outcomes.puml) · [Full-size diagram](diagrams/roadmap-outcomes.svg)
 
-Use the [product backlog](../../02-Requirements-Engineering/02-Product-Backlog/product-backlog.md) for item details and acceptance evidence, and the [release records](../../06-Deployment-Release/Release-History/README.md) for delivered scope. This diagram summarizes the four proposed outcomes above; it does not create a second backlog.
+Use the [product backlog](../../02-Requirements-Engineering/06-Product-Backlog.md) for item details and acceptance evidence, and the [release records](../../06-Deployment-Release/Release-History/README.md) for delivered scope. This diagram summarizes the four proposed outcomes above; it does not create a second backlog.
