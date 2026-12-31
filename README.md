@@ -29,27 +29,27 @@ The actual Laravel application goes beyond this preview: it implements authentic
 
 **Key decisions (retrospective):** Laravel/Blade monolith for one deployment; Tailwind/Alpine for responsive pages and local interactions; Eloquent/relational models for structured resume sections; DOMPDF with a separate template for printable layouts; PHPUnit/SQLite and GitHub Actions for repeatable regression checks.
 
-MySQL is documented for development; CI uses isolated SQLite. [Technology rationale and trade-offs](docs/SDLC/04-System-Design/ADR/design-decisions-and-trade-offs.md#technology-selection) · [Architecture diagram](docs/SDLC/04-System-Design/01-High-Level-Design/system-architecture-diagram.md) · [Access sequence](docs/SDLC/04-System-Design/03-Low-Level-Design/public-access-sequence-diagram.md) · [Source](application)
+MySQL is documented for development; CI uses isolated SQLite. [Technology rationale and trade-offs](docs/SDLC/04-System-Design/01-%28HLD%29-High-Level-Design.md#technology-selection) · [Architecture diagram](docs/SDLC/04-System-Design/01-%28HLD%29-High-Level-Design.md#system-and-software-architecture) · [Access sequence](docs/SDLC/04-System-Design/02-%28LLD%29-Low-Level-Design.md#public-access-and-download-sequences) · [Source](application)
 
 ## UML architecture
 
-![UML deployment diagram — local development nodes, execution environments and artifacts](docs/SDLC/04-System-Design/diagrams/deployment-uml-dark.svg)
+![UML deployment diagram — local development nodes, execution environments and artifacts](docs/SDLC/04-System-Design/Diagrams/deployment-uml-dark.svg)
 
-**Deployment:** local development topology (SQLite default or optional MySQL), not a production deployment claim. [PlantUML](docs/SDLC/04-System-Design/diagrams/deployment-uml-dark.puml) · [Local setup](docs/SDLC/06-Deployment-Release/local-development.md)
+**Deployment:** local development topology (SQLite default or optional MySQL), not a production deployment claim. [PlantUML](docs/SDLC/04-System-Design/Diagrams/deployment-uml-dark.puml) · [Local setup](docs/SDLC/06-Deployment-Release/local-development.md)
 
-![UML component diagram — Laravel HTTP interface and component dependencies](docs/SDLC/04-System-Design/diagrams/component-uml-dark.svg)
+![UML component diagram — Laravel HTTP interface and component dependencies](docs/SDLC/04-System-Design/Diagrams/component-uml-dark.svg)
 
-**Component:** one Laravel application with explicit dependencies. [PlantUML](docs/SDLC/04-System-Design/diagrams/component-uml-dark.puml) · [Component design](docs/SDLC/04-System-Design/01-High-Level-Design/component-diagram.md)
+**Component:** one Laravel application with explicit dependencies. [PlantUML](docs/SDLC/04-System-Design/Diagrams/component-uml-dark.puml) · [Component design](docs/SDLC/04-System-Design/01-%28HLD%29-High-Level-Design.md#components-and-responsibilities)
 
-![UML sequence diagram — PDF authorization, mode and file validation](docs/SDLC/04-System-Design/diagrams/sequence-uml-dark.svg)
+![UML sequence diagram — PDF authorization, mode and file validation](docs/SDLC/04-System-Design/Diagrams/sequence-uml-dark.svg)
 
-**Sequence:** controlled public PDF download. [PlantUML](docs/SDLC/04-System-Design/diagrams/sequence-uml-dark.puml) · [Public access](docs/SDLC/04-System-Design/03-Low-Level-Design/public-access-sequence-diagram.md) · [ERD](docs/SDLC/04-System-Design/01-High-Level-Design/data-model-and-erd.md)
+**Sequence:** controlled public PDF download. [PlantUML](docs/SDLC/04-System-Design/Diagrams/sequence-uml-dark.puml) · [Public access](docs/SDLC/04-System-Design/02-%28LLD%29-Low-Level-Design.md#public-access-and-download-sequences) · [ERD](docs/SDLC/04-System-Design/01-%28HLD%29-High-Level-Design.md#logical-data-model)
 
 ## Design system
 
 ![Source-derived light and dark palette, typography and semantic status states](docs/prototype/design-system.svg)
 
-[UI and accessibility design](docs/SDLC/04-System-Design/02-UI-UX-Design/ui-and-accessibility-design.md) · [Prototype details](docs/prototype/README.md)
+[UI and accessibility design](docs/SDLC/04-System-Design/04-%28UI%29-User-Interface-Design.md#interactive-states-and-accessibility) · [Prototype details](docs/prototype/README.md)
 
 ## Verification
 

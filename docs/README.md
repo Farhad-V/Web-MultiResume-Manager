@@ -7,7 +7,7 @@ MultiResume Manager is a single Laravel/Blade application for structured resumes
 | [01 Project planning](SDLC/01-Project-Planning/README.md) | Project charter, scope/WBS, schedule/budget, risk/quality/communication |
 | [02 Requirements engineering](SDLC/02-Requirements-Engineering/README.md) | BRS, StRS, SyRS, SRS, RTM and product backlog |
 | [03 System analysis](SDLC/03-System-Analysis/README.md) | Feasibility, current system, process/data models and system proposal |
-| [04 System design](SDLC/04-System-Design/README.md) | Architecture, UI/UX, detailed design and decisions |
+| [04 System design](SDLC/04-System-Design/README.md) | High-level design, low-level design, UX, UI and decisions |
 | [05 Implementation](SDLC/05-Implementation/README.md) | Code organization, build, change workflow and separate STLC evidence |
 | [06 Deployment and release](SDLC/06-Deployment-Release/README.md) | Local installation, deployment and recovery runbooks, release evidence |
 | [07 Maintenance and evolution](SDLC/07-Maintenance-Evolution/README.md) | Maintenance plan, monitoring, incidents and known limitations |

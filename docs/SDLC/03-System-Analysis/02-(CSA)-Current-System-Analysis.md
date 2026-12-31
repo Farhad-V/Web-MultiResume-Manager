@@ -17,7 +17,7 @@ The initial problem is repetitive document editing, inconsistencies between inde
 
 One Laravel/Blade application serves HTTP routes and browser views. The relational database stores account/resume/detail records; private filesystem access is gated for protected uploads, while profile photos follow a separate policy. DOMPDF uses a separate rendering template for generated PDFs. SQLite is the example and isolated CI database; MySQL is documented for development. GitHub handles source history and CI; Composer/npm provide locked dependencies. Configured mail is a dependency, not proof of working live delivery. External professional/evidence/demo/map URLs are user-provided destinations, not integrated providers.
 
-[System architecture](../04-System-Design/01-High-Level-Design/system-architecture-diagram.md) · [Process and data models](03-%28PDM%29-Process-and-Data-Models.md).
+[System architecture](../04-System-Design/01-%28HLD%29-High-Level-Design.md#system-and-software-architecture) · [Process and data models](03-%28PDM%29-Process-and-Data-Models.md).
 
 ## Existing documents and data
 

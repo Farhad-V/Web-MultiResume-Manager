@@ -48,4 +48,4 @@ GitHub Issues/Project board track decisions and work, Pull Requests track review
 | DEC-004 | Account vs public state | Public queries gate resume state, not owner state; product policy decision pending. |
 | DEC-005 | Evidence meaning | Implemented, tested and production-ready are different; each verification names exact commit and environment. |
 
-Record new decisions with context, alternatives, outcome, impact, owner approval and evidence. Technical trade-offs remain in [design decisions](../04-System-Design/ADR/design-decisions-and-trade-offs.md).
+Record new decisions with context, alternatives, outcome, impact, owner approval and evidence. Technical trade-offs remain in [design decisions](../04-System-Design/01-%28HLD%29-High-Level-Design.md#design-decisions-and-trade-offs).
