@@ -9,6 +9,7 @@ Evidence baseline: local commit 0ca188f (merged project rename), with release hi
 | routes/web.php and routes/auth.php | Route groups, authentication/public boundaries |
 | app/Http/Middleware | Role and active-account enforcement |
 | app/Http/Controllers/User/ResumeController.php | Editing, validation and nested-section persistence |
+| app/Http/Requests/User/ResumeRules.php | Shared create/update validation rule groups, preserving operation-specific rules; controller normalizes inputs and executes validation |
 | app/Http/Controllers/PublicResumeController.php | Public access, views and PDF downloads |
 | app/Http/Controllers/ResumeFileController.php | Authorized file responses |
 | app/Services/ResumeFiles.php | Upload/replacement cleanup around transactions |

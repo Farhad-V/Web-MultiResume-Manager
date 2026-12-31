@@ -20,6 +20,8 @@ These decisions describe the observed implementation retrospectively; they are n
 
 New decisions should record context, alternatives, selected choice, consequences, source/test references and approval date. Keep future options explicitly proposed.
 
+**DD-008 follow-up:** the repeated create/update rules are now extracted into [ResumeRules](../../../application/app/Http/Requests/User/ResumeRules.php); the controller still owns request normalization, authorization and validation execution. Operation-specific certificate scoping, password and status rules remain distinct. The change addresses duplication without changing the route, storage or validation contract.
+
 ## Technology selection
 
 Retrospective rationale, reviewed 2026-12-31 against main commit `d6bafe9` and its [passing CI](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52900677458). The choices are observed in code; the explanations summarize their fit, not separately recorded historical approvals.
