@@ -75,14 +75,14 @@
 
                 <!-- Error Message -->
                 @if (session('error'))
-                    <div class="mb-5 p-4 bg-red-soft border border-red-soft text-red-strong rounded-xl font-semibold">
+                    <div id="resume-password-error" role="alert" class="mb-5 p-4 bg-red-soft border border-red-soft text-red-strong rounded-xl font-semibold">
                         {{ session('error') }}
                     </div>
                 @endif
 
                 <!-- Validation Error -->
                 @error('resume_password')
-                    <div class="mb-5 p-4 bg-red-soft border border-red-soft text-red-strong rounded-xl font-semibold">
+                    <div id="resume-password-validation-error" role="alert" class="mb-5 p-4 bg-red-soft border border-red-soft text-red-strong rounded-xl font-semibold">
                         {{ $message }}
                     </div>
                 @enderror
@@ -101,6 +101,7 @@
                                name="resume_password"
                                class="w-full border border-line rounded-md px-4 py-3 shadow-xs focus:border-blue-500 focus:ring-blue-500"
                                placeholder="Enter resume password"
+                               @if(session('error') || $errors->has('resume_password')) aria-invalid="true" aria-describedby="{{ $errors->has('resume_password') ? 'resume-password-validation-error' : 'resume-password-error' }}" @endif
                                required
                                autofocus>
                     </div>
@@ -134,7 +135,7 @@
         </div>
 
         <!-- Footer -->
-        <p class="text-center text-blue-100 text-sm mt-5">
+        <p class="text-center text-muted text-sm mt-5">
             Secure public resume access
         </p>
 

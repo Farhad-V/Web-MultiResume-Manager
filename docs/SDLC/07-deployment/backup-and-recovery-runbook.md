@@ -60,3 +60,18 @@ The [rehearsal harness](../../../application/tests/Recovery/rehearse.py) and [fi
 ### Follow-up boundaries
 
 This rehearsal does not certify the currently deployed instance, other database engines, production encryption/backup transport, file/object-storage compatibility, a production recovery point, external mail/queue replay, distributed sessions or disaster response. Issue [#97](https://github.com/Farhad-V/Web-MultiResume-Manager/issues/97) tracks deployment/core-journey baseline; [#100](https://github.com/Farhad-V/Web-MultiResume-Manager/issues/100) tracks broader visual/functional PDF checks; [#101](https://github.com/Farhad-V/Web-MultiResume-Manager/issues/101) tracks release decisions. Keep any unperformed or failed criterion distinct from this rehearsal evidence.
+
+### Observed isolated rehearsal, 2026-12-31 (UTC)
+
+[Recovery CI 52981525377](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52981525377) passed for candidate `cee87038ea71b6103332344144c31e3c0b08d42d` (runner checkout `fd68fee44c440787f59fd294bac515c8c8b0376f`), PHP 8.2.37, SQLite and Poppler 26.01.0. The associated [ordinary Laravel CI](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52981525338) also passed. This is a historical observation tied to that source, not a result for subsequent candidates.
+
+| Checkpoint | Observed result |
+| --- | --- |
+| Coherent backup | 135,168-byte SQLite snapshot, 19 tables, four referenced uploads. |
+| Restore integrity | All 19 table snapshots and four file hashes matched; preserved original key passed continuity probe; later source-only edit excluded. |
+| Application | Authentication, role/owner isolation, session invalidation, public/protected routes, public/private file integrity and both PDF download paths passed; post-restore owner edit persisted and preserved upload hashes. |
+| Backup age at restore start | 0.402 s, below provisional 300 s threshold. |
+| Restore through application verification | 1.986 s, below provisional 120 s threshold. |
+| Teardown | Temporary code/runtime, database, upload, configuration and backup directories removed. |
+
+The initial [recovery run 52981281460](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52981281460) successfully compared the restore but failed a test expecting unsigned private storage access to return 404. The actual signed local-disk route denied the request with 403; corrected coverage requires 403 and verifies no private PDF bytes are disclosed. The complete subsequent run above passed. None of these synthetic measurements establish production RPO/RTO, a selected live deployment recovery process or other unresolved operational decisions.
