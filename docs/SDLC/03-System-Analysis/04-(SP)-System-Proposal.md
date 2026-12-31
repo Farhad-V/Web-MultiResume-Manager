@@ -15,7 +15,7 @@ Continue the existing single Laravel/Blade application for the scoped resume-man
 | Separate API and SPA/frontend | Independent client evolution and potential API reuse | Added authentication/API contracts, build/deployment coordination and complexity not justified without concrete product demand |
 | Managed third-party resume service | Potentially less self-hosted operations | Provider lock-in, subscription/data/privacy and capability constraints; no supplier or cost evaluation was performed |
 
-Cost, benefits and risks are qualitative: developer time, tests, hosting/recovery and operator work versus simpler editing and controlled presentation. No fabricated ROI, cost estimate, vendor selection or delivery date. See [feasibility](01-%28FS%29-Feasibility-Study.md), [planning budget](../01-Project-Planning/03-%28SBP%29-Schedule-and-Budget-Plan.md) and [observed architecture trade-offs](../04-System-Design/ADR/design-decisions-and-trade-offs.md).
+Cost, benefits and risks are qualitative: developer time, tests, hosting/recovery and operator work versus simpler editing and controlled presentation. No fabricated ROI, cost estimate, vendor selection or delivery date. See [feasibility](01-%28FS%29-Feasibility-Study.md), [planning budget](../01-Project-Planning/03-%28SBP%29-Schedule-and-Budget-Plan.md) and [observed architecture trade-offs](../04-System-Design/01-%28HLD%29-High-Level-Design.md#design-decisions-and-trade-offs).
 
 ## Recommendation and implementation outline
 

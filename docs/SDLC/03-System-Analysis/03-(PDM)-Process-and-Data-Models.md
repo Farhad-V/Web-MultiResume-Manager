@@ -1,6 +1,6 @@
 # (PDM) Process and Data Models
 
-**Purpose:** show as-is workflow, actors, information structures, data movement and lifecycle from repository models and existing editable diagrams. These are conceptual/implementation evidence; framework infrastructure and later migration changes belong in the [schema reference](../04-System-Design/03-Low-Level-Design/schema-reference.md).
+**Purpose:** show as-is workflow, actors, information structures, data movement and lifecycle from repository models and existing editable diagrams. These are conceptual/implementation evidence; framework infrastructure and later migration changes belong in the [schema reference](../04-System-Design/02-%28LLD%29-Low-Level-Design.md#migration-and-schema-reference).
 
 ## Context and interfaces
 
@@ -31,7 +31,7 @@ One user owns many resumes; each resume owns independent contact/profile fields 
 
 ![Entity-relationship diagram](Diagrams/data-model-and-erd.svg)
 
-[Editable ERD](Diagrams/data-model-and-erd.puml) · [Physical schema/migration reference](../04-System-Design/03-Low-Level-Design/schema-reference.md). The diagram focuses on product entities, not every framework table; migration operations must be read in sequence.
+[Editable ERD](Diagrams/data-model-and-erd.puml) · [Physical schema/migration reference](../04-System-Design/02-%28LLD%29-Low-Level-Design.md#migration-and-schema-reference). The diagram focuses on product entities, not every framework table; migration operations must be read in sequence.
 
 ## Data dictionary
 
