@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="568" viewBox="0 0 1160 568" role="img" aria-labelledby="title description">
+<title id="title">Software architecture</title>
+<desc id="description">Routes and middleware direct owner, administrator, public visitor, and private-file requests to separate controllers. The controller layer uses Eloquent models, ResumeFiles, Blade and DOMPDF, and gated filesystem operations as applicable. This is a single Laravel monolith, not microservices.</desc>
+<defs><linearGradient id="canvas" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#081322"/><stop offset="1" stop-color="#122038"/></linearGradient>
+<marker id="cyan-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#56d8e8"/></marker>
+<marker id="blue-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#6ea8fe"/></marker>
+<marker id="violet-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#ba9cff"/></marker>
+<marker id="amber-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#ffd080"/></marker>
+<marker id="green-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#77e4b7"/></marker>
+<marker id="rose-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#ff9da7"/></marker>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#92b9e8" stroke-opacity=".055"/></pattern></defs>
+<rect width="1160" height="568" rx="16" fill="url(#canvas)"/><rect width="1160" height="568" rx="16" fill="url(#grid)"/>
+<text x="32" y="28" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#56d8e8">MULTIRESUME MANAGER  /  ENGINEERING VIEW</text>
+<text x="32" y="63" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="31" font-weight="700" fill="#eaf3ff">Software architecture</text>
+<text x="32" y="88" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#a9bdcf">Laravel monolith · controller responsibilities · shared implementation components</text>
+<path d="M32 104 L1128 104" fill="none" stroke="#37506b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="126" width="1096" height="79" rx="15" fill="#101d30" stroke="#6ea8fe" stroke-width="1.2"/>
+<text x="48" y="150" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#6ea8fe">01  WEB ENTRY / MIDDLEWARE</text>
+<text x="49" y="177" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#eaf3ff">Web routes  ·  authentication  ·  role/active account checks  ·  public access routes</text>
+<path d="M166 205 L166 227" fill="none" stroke="#6ea8fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M442 205 L442 227" fill="none" stroke="#6ea8fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M718 205 L718 227" fill="none" stroke="#6ea8fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<path d="M994 205 L994 227" fill="none" stroke="#6ea8fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue-arrow)"/>
+<rect x="32" y="230" width="266" height="125" rx="10" fill="#182941" stroke="#56d8e8" stroke-width="1.2"/>
+<rect x="33" y="240" width="4" height="105" rx="2" fill="#56d8e8"/>
+<text x="46" y="249" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#56d8e8">02  OWNER WORKSPACE</text>
+<text x="46" y="270" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf3ff">Owner resume controller</text>
+<text x="46" y="292" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Validate and edit owned resumes</text>
+<text x="46" y="310" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Structured collection persistence</text>
+<text x="46" y="328" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Upload replacement lifecycle</text>
+<rect x="308" y="230" width="266" height="125" rx="10" fill="#182941" stroke="#6ea8fe" stroke-width="1.2"/>
+<rect x="309" y="240" width="4" height="105" rx="2" fill="#6ea8fe"/>
+<text x="322" y="249" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#6ea8fe">02  ADMIN WORKSPACE</text>
+<text x="322" y="270" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf3ff">Admin controllers</text>
+<text x="322" y="292" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Account roles and status</text>
+<text x="322" y="310" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Last-admin safeguards</text>
+<text x="322" y="328" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Manage platform resumes</text>
+<rect x="584" y="230" width="266" height="125" rx="10" fill="#182941" stroke="#ba9cff" stroke-width="1.2"/>
+<rect x="585" y="240" width="4" height="105" rx="2" fill="#ba9cff"/>
+<text x="598" y="249" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#ba9cff">02  PUBLIC SHARING</text>
+<text x="598" y="270" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf3ff">Public resume controller</text>
+<text x="598" y="292" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Active resume and grant</text>
+<text x="598" y="310" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">View counters; download mode</text>
+<text x="598" y="328" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">HTML / generated or uploaded PDF</text>
+<rect x="860" y="230" width="268" height="125" rx="10" fill="#182941" stroke="#ffd080" stroke-width="1.2"/>
+<rect x="861" y="240" width="4" height="105" rx="2" fill="#ffd080"/>
+<text x="874" y="249" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffd080">02  FILE DELIVERY</text>
+<text x="874" y="270" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf3ff">Resume file controller</text>
+<text x="874" y="292" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Scoped resume/certificate lookup</text>
+<text x="874" y="310" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Owner/admin or visitor access</text>
+<text x="874" y="328" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Private file response</text>
+<path d="M166 355 L166 379" fill="none" stroke="#56d8e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M441 355 L441 379" fill="none" stroke="#6ea8fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M717 355 L717 379" fill="none" stroke="#ba9cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M994 355 L994 379" fill="none" stroke="#ffd080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M166 379 L994 379" fill="none" stroke="#37506b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="580" y="397" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#a9bdcf">Controllers use the relevant shared components below</text>
+<path d="M166 405 L166 416" fill="none" stroke="#56d8e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#cyan-arrow)"/>
+<path d="M442 405 L442 416" fill="none" stroke="#56d8e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#cyan-arrow)"/>
+<path d="M718 405 L718 416" fill="none" stroke="#56d8e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#cyan-arrow)"/>
+<path d="M994 405 L994 416" fill="none" stroke="#56d8e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#cyan-arrow)"/>
+<rect x="32" y="419" width="266" height="94" rx="10" fill="#182941" stroke="#77e4b7" stroke-width="1.2"/>
+<rect x="33" y="429" width="4" height="74" rx="2" fill="#77e4b7"/>
+<text x="46" y="438" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#77e4b7">03  DATA</text>
+<text x="46" y="459" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf3ff">Eloquent models</text>
+<text x="46" y="481" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Relationships and transactions</text>
+<text x="46" y="499" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Relational database</text>
+<rect x="308" y="419" width="266" height="94" rx="10" fill="#182941" stroke="#ffd080" stroke-width="1.2"/>
+<rect x="309" y="429" width="4" height="74" rx="2" fill="#ffd080"/>
+<text x="322" y="438" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffd080">03  WRITE LIFECYCLE</text>
+<text x="322" y="459" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf3ff">ResumeFiles service</text>
+<text x="322" y="481" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Upload, replacement and cleanup</text>
+<text x="322" y="499" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Compensation around transactions</text>
+<rect x="584" y="419" width="266" height="94" rx="10" fill="#182941" stroke="#ba9cff" stroke-width="1.2"/>
+<rect x="585" y="429" width="4" height="74" rx="2" fill="#ba9cff"/>
+<text x="598" y="438" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#ba9cff">03  PRESENTATION</text>
+<text x="598" y="459" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf3ff">Blade and DOMPDF</text>
+<text x="598" y="481" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Editor, HTML and PDF templates</text>
+<text x="598" y="499" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Renderer-specific layouts</text>
+<rect x="860" y="419" width="268" height="94" rx="10" fill="#182941" stroke="#ffd080" stroke-width="1.2"/>
+<rect x="861" y="429" width="4" height="74" rx="2" fill="#ffd080"/>
+<text x="874" y="438" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffd080">03  STORAGE</text>
+<text x="874" y="459" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#eaf3ff">Private filesystem</text>
+<text x="874" y="481" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">Authorized photo / certificate</text>
+<text x="874" y="499" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#a9bdcf">and uploaded PDF access</text>
+<text x="32" y="550" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#a9bdcf">Implemented components within one Laravel application · not independent services or a distributed transaction.</text>
+</svg>

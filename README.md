@@ -25,6 +25,20 @@ The images show the offline prototype with fictional data, not a connected accou
 
 MySQL is documented for development; CI uses isolated SQLite. [Technology rationale and trade-offs](docs/SDLC/04-design/design-decisions-and-trade-offs.md#technology-selection) · [Architecture diagram](docs/SDLC/04-design/system-architecture-diagram.md) · [Access sequence](docs/SDLC/04-design/public-access-sequence-diagram.md) · [Source](application)
 
+## Architecture diagrams
+
+![System architecture: browser, Laravel monolith, Blade/PDF rendering and persistence boundaries](docs/SDLC/04-design/diagrams/system-architecture-dark.svg)
+
+[System architecture and source diagram](docs/SDLC/04-design/system-architecture-diagram.md)
+
+![Software architecture: web routes, controllers, Eloquent, ResumeFiles, presentation and storage](docs/SDLC/04-design/diagrams/software-architecture-dark.svg)
+
+[Component design and source diagram](docs/SDLC/04-design/component-diagram.md)
+
+![Resume data and sharing workflow: relational ownership, access gate, HTML and PDF paths](docs/SDLC/04-design/diagrams/data-sharing-dark.svg)
+
+[ERD](docs/SDLC/04-design/data-model-and-erd.md) · [Public access sequence](docs/SDLC/04-design/public-access-sequence-diagram.md) · [PDF rendering design](docs/SDLC/04-design/pdf-rendering-design.md)
+
 ## Design system
 
 ![Source-derived light and dark palette, typography and semantic status states](docs/prototype/design-system.svg)
