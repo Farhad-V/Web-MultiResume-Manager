@@ -37,7 +37,7 @@ MySQL is documented for development; CI uses isolated SQLite. [Technology ration
 
 ## Engineering documentation
 
-- [SDLC map](docs/README.md) · [Requirements/acceptance](docs/SDLC/02-requirements/validation-and-acceptance-matrix.md) · [Implementation status](docs/SDLC/05-implementation/implementation-status.md)
+- [SDLC deliverables](docs/SDLC/DELIVERABLES.md) · [SDLC map](docs/README.md) · [Requirements/acceptance](docs/SDLC/02-requirements/validation-and-acceptance-matrix.md) · [Implementation status](docs/SDLC/05-implementation/implementation-status.md)
 - [STLC/test strategy](docs/SDLC/06-testing/test-strategy.md) · [Security regression matrix](docs/SDLC/06-testing/security-regression-matrix.md)
 - [Local setup](docs/SDLC/07-deployment/local-development.md) · [Operations and upgrades](docs/SDLC/07-deployment/deployment.md) · [Releases](docs/Releases/README.md)
 
