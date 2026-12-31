@@ -76,6 +76,7 @@ async function audit(page, label, outputDir, modes = true) {
     };
     await fs.writeFile(path.join(outputDir, label+'-'+mode+'-'+scheme+'.json'), JSON.stringify(result,null,2));
     note('axe:'+label, {mode,scheme,passedRules:result.passedRules,violations:result.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})),incomplete:result.incomplete.map(v=>v.id)});
+    if (['dashboard','public-password'].includes(label)) expect(result.violations.filter(v=>v.id==='color-contrast')).toEqual([]);
     for (const v of result.violations) finding('axe:'+label+':'+mode+':'+scheme, {severity:v.impact,rule:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.summary}))});
   }
   await theme(page,'light','light');
@@ -157,6 +158,12 @@ test('representative isolated desktop/mobile, role, resume and sharing journeys,
       await page.locator('#email').focus();
       await page.keyboard.press('Tab');
       await expect(page.locator('#password')).toBeFocused();
+      await expect(page.locator('#password')).toHaveCSS('outline-width','3px');
+      await expect(page.locator('#password')).toHaveCSS('outline-style','solid');
+      await page.keyboard.press('Shift+Tab');
+      await expect(page.locator('#email')).toBeFocused();
+      await expect(page.locator('#email')).toHaveCSS('outline-width','3px');
+      await page.keyboard.press('Tab');
       await page.keyboard.press('Tab');
       await expect(page.getByRole('button',{name:'Show password'})).toBeFocused();
       await page.keyboard.press('Enter');
@@ -187,8 +194,14 @@ test('representative isolated desktop/mobile, role, resume and sharing journeys,
       await expect(inactivePage.getByText(/credentials|match/i)).toBeVisible();
       await expect.poll(async()=> (await inactivePage.request.get(origin+'/user/dashboard',{maxRedirects:0})).status()).toBe(302);
       const loginError=await inactivePage.locator('#email').getAttribute('aria-invalid');
+      await expect(inactivePage.locator('#email')).toHaveAttribute('aria-describedby','login-email-error');
+      await expect(inactivePage.locator('#login-email-error')).toHaveAttribute('role','alert');
       note('inactive-login',{ariaInvalid:loginError,alertCount:await inactivePage.getByRole('alert').count()},'pass');
       await focusEvidence(page,'dashboard');
+      const ownerMenu=page.getByRole('button',{name:'Browser QA Owner'});
+      await ownerMenu.focus();
+      await expect(ownerMenu).toHaveCSS('outline-width','3px');
+      await expect(ownerMenu).toHaveCSS('outline-style','solid');
       await audit(page,'dashboard',outputDir);
       await reflow(page,'dashboard',outputDir);
       await page.setViewportSize({width:390,height:844});
@@ -293,7 +306,8 @@ test('representative isolated desktop/mobile, role, resume and sharing journeys,
       await expect(visitor.getByText('Incorrect password.')).toBeVisible();
       const publicErrorAlerts=await visitor.getByRole('alert').count();
       note('public-password-error',{alertCount:publicErrorAlerts,visible:true});
-      if(!publicErrorAlerts) finding('public-password-error',{severity:'moderate',reason:'Incorrect password is visible but has no explicit alert role or live announcement.'});
+      await expect(visitor.getByRole('alert').filter({hasText:'Incorrect password.'})).toBeVisible();
+      await expect(visitor.locator('#resume_password')).toHaveAttribute('aria-describedby','resume-password-error');
       await audit(visitor,'public-password',outputDir);
       await visitor.locator('#resume_password').fill(publicPassword);
       await visitor.getByRole('button',{name:'Unlock Resume'}).click();
