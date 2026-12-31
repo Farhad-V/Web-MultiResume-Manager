@@ -1,0 +1,101 @@
+name: Isolated browser acceptance
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    name: SQLite and Chromium representative journeys
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
+        with:
+          php-version: '8.2'
+          extensions: mbstring, dom, fileinfo, pdo_sqlite, gd
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+      - name: Install and build exact app dependencies
+        working-directory: application
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci
+          npm run build
+      - name: Prepare disposable SQLite, synthetic accounts, PDF fixture and server
+        working-directory: application
+        run: |
+          cat > .env <<EOF
+          APP_NAME="MultiResume Manager"
+          APP_ENV=local
+          APP_KEY=
+          APP_DEBUG=false
+          APP_URL=http://127.0.0.1:8123
+          DB_CONNECTION=sqlite
+          DB_DATABASE=$RUNNER_TEMP/multiresume-browser.sqlite
+          SESSION_DRIVER=database
+          CACHE_STORE=file
+          QUEUE_CONNECTION=sync
+          MAIL_MAILER=array
+          TURNSTILE_ENABLED=false
+          BCRYPT_ROUNDS=4
+          EOF
+          touch "$RUNNER_TEMP/multiresume-browser.sqlite"
+          php artisan key:generate
+          php artisan migrate --force
+          php artisan tinker --execute='\App\Models\User::factory()->create(["name"=>"Browser QA Owner","email"=>"owner-browser-qa@example.test"]); \App\Models\User::factory()->create(["name"=>"Browser QA Admin","email"=>"admin-browser-qa@example.test","role"=>"admin"]); \App\Models\User::factory()->create(["name"=>"Browser QA Inactive","email"=>"inactive-browser-qa@example.test","status"=>"inactive"]); file_put_contents(getenv("RUNNER_TEMP")."/multiresume-browser-upload.pdf", \Barryvdh\DomPDF\Facade\Pdf::loadHTML("<p>Synthetic browser fixture, no real data</p>")->output());'
+          php artisan serve --host=127.0.0.1 --port=8123 > "$RUNNER_TEMP/multiresume-browser-server.log" 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8123/login >/dev/null && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/multiresume-browser-server.log"
+          exit 1
+      - name: Install locked Playwright and axe, provision Chromium
+        working-directory: browser-qa
+        run: |
+          npm ci
+          npm audit --audit-level=high
+          npx playwright install --with-deps chromium
+      - name: Exercise browser journeys and record accessibility observations
+        working-directory: browser-qa
+        env:
+          MULTIRESUME_QA_DISPOSABLE: '1'
+          MULTIRESUME_QA_URL: http://127.0.0.1:8123
+          MULTIRESUME_QA_PDF: ${{ runner.temp }}/multiresume-browser-upload.pdf
+        run: |
+          printf 'Tested revision: %s\n' "$(git rev-parse HEAD)"
+          uname -a
+          node --version
+          php --version
+          npx playwright --version
+          npx playwright test
+      - name: Print local server diagnostics on failure
+        if: failure()
+        run: |
+          tail -n 100 "$RUNNER_TEMP/multiresume-browser-server.log" || true
+          tail -n 100 application/storage/logs/laravel.log || true
+      - name: Retain synthetic browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: isolated-browser-evidence
+          path: |
+            browser-qa/test-results/
+            browser-qa/playwright-report/
+            ${{ runner.temp }}/multiresume-browser-server.log
+          if-no-files-found: warn
+          retention-days: 7
