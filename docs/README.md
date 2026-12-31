@@ -11,7 +11,7 @@ MultiResume Manager is a single Laravel/Blade application for structured resumes
 | [05 Implementation](SDLC/05-Implementation/README.md) | Backend foundation/features, UI foundation/frontend features |
 | [06 Testing](SDLC/06-Testing/README.md) | Planning/integration, system/acceptance, performance/security, user experience |
 | [07 Deployment and release](SDLC/07-Deployment-Release/README.md) | Production preparation, release planning, production release, go-live and handover |
-| [08 Maintenance and evolution](SDLC/08-Maintenance-Evolution/README.md) | Maintenance plan, monitoring, incidents and known limitations |
+| [08 Maintenance and evolution](SDLC/08-Maintenance-Evolution/README.md) | Monitoring and reliability, corrective/preventive, support/incidents, adaptive improvements |
 
 **Start here:** [SDLC deliverables](SDLC/DELIVERABLES.md) · [Local setup](SDLC/07-Deployment-Release/01-%28PP%29-Production-Preparation.md#local-development) · [Diagram catalogue](diagram-guide.md) · [Interactive prototype](prototype/README.md).
 
