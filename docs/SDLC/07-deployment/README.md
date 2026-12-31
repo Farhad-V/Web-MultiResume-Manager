@@ -10,6 +10,7 @@ Environment, architecture, upgrade and recovery procedures.
 - [Deployment Boundaries](deployment-architecture.md)
 - [Deployment, Upgrades and Recovery](deployment.md)
 - [Environment and Configuration](environment-and-configuration.md)
+- [Local Development](local-development.md)
 - [Release and Upgrade Runbook](release-and-upgrade-runbook.md)
 
 [Return to documentation map](../../README.md).
