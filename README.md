@@ -43,4 +43,4 @@ MySQL is documented for development; CI uses isolated SQLite. [Technology ration
 
 **Author:** [Farhad Valizadegan](https://github.com/Farhad-V)
 
-**License:** [Proprietary Software Notice](LICENSE). Prior written authorization is required except where applicable law permits. Third-party and previously granted licenses remain unaffected.
+**License:** [MIT](LICENSE) (Copyright © 2026 Farhad Valizadegan) for the project-owned software and documentation. Third-party components retain their own licenses and notices; earlier distributions retain their applicable terms. Personal branding and trademark rights are not granted by the software license.
