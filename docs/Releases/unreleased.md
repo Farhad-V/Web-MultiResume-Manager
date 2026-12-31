@@ -1,9 +1,10 @@
-# Changes After v1.2.1
+# Changes After v1.3.0
 
-Status: Unreleased
-Reviewed: 2026-10-06 (Europe/Berlin)
-Source baseline: 0ca188f. This is documentation evidence, not production certification.
+Status: Unreleased maintenance (no assigned version, publication date, tag or release decision)
+Reviewed: 2026-12-31 (UTC)
 
-Current main includes the name change merged at 0ca188f: app display name MultiResume Manager, folder/repository Web-MultiResume-Manager, updated metadata/setup paths and shared visible-brand config. PR #45 is the rename integration. The detailed documentation set was merged through PR #46 at 71bca2f. The next repository organization change separates Laravel code into application/ alongside docs/; its publication is verified through its pull request checks.
+The most recent published tag is [v1.3.0](https://github.com/Farhad-V/Web-MultiResume-Manager/releases/tag/v1.3.0), published 2026-10-06 at 09:22 UTC. Its annotated tag peels to `cf9f26b2f4d4f395da409fceb2315430c1dd7309`. The previous rename and repository-organization record belongs to that published release rather than this unreleased entry.
 
-No new tag/version is assigned here. When preparing a release, inspect the final commit range, document acceptance/validation/upgrade implications and obtain the owner’s release decision. Existing deployments need APP_NAME updated and stale configuration cleared for branding changes; repository/folder changes may require remote/document-root/server updates. Database identity and live domain remain separate.
+Since then, maintenance work has included dependency/security updates, documentation and visual engineering evidence, project-owned MIT licensing, resume validation refactoring, accessibility fixes and browser acceptance, isolated recovery rehearsal, and PDF delivery/layout fixes. See the [dated maintenance candidate](maintenance-candidate-2026-12-31.md) for precise source comparison, dependency versions, fresh check evidence, draft release notes, upgrade/rollback boundaries, limitations and the owner's pending decision.
+
+No new version or tag is assigned by this document. The actual deployment, operational recovery targets and remaining manual/assistive-technology/PDF-support decisions require separate approval and evidence.

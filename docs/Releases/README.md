@@ -1,8 +1,8 @@
 # Release History
 
-Status: Documented baseline
-Reviewed: 2026-10-06
-Evidence baseline: local commit 0ca188f (merged project rename), with release history through v1.2.1.
+Status: Published history and separately unapproved maintenance candidate
+Reviewed: 2026-12-31
+Evidence: historical local records reviewed 2026-10-06; v1.3.0 tag/release identity verified via GitHub on 2026-12-31.
 
 History below is derived from local Git tags and this project's recorded release work. Older detailed notes should be reconciled with published release evidence before expanding claims (DOC-002).
 
@@ -14,8 +14,9 @@ History below is derived from local Git tags and this project's recorded release
 | v1.1.0 | d261a27 | Appearance modes and resume interface improvements |
 | v1.2.0 | 004e508 | Skill evidence, project labels/demo links and public layout refinements |
 | [v1.2.1](v1.2.1.md) | d7dac7e | Month/year dates, date validation and collapsible editors |
+| [v1.3.0 (published)](https://github.com/Farhad-V/Web-MultiResume-Manager/releases/tag/v1.3.0) | `cf9f26b2f4d4f395da409fceb2315430c1dd7309` | Repository organization, visual engineering documentation, Alpine and Vite updates |
 
-The merged rename at 0ca188f follows v1.2.1 and is not included in that tag. Documentation creation does not change existing release content or create a new release.
+The merged rename at 0ca188f follows v1.2.1 and is included in the subsequently published v1.3.0 history. The v1.3.0 annotated tag object is `16e605025d7a8786dfb518408a4f7cf6ed110e21`; its peeled commit is shown above, not the moving `main` branch. Documentation creation does not change existing release content or create a new release.
 
 Before releasing, confirm intended scope, acceptance evidence, required tests/audits/builds, known limitations, migration/upgrade instructions and recovery approach. Verify the integrated main commit before tagging. Keep notes factual and identify checks not performed.
 
@@ -27,4 +28,6 @@ Before releasing, confirm intended scope, acceptance evidence, required tests/au
 - [v1.1.0](v1.1.0.md)
 - [v1.2.0](v1.2.0.md)
 - [v1.2.1](v1.2.1.md)
-- [Unreleased](unreleased.md)
+- [v1.3.0 published release notes](https://github.com/Farhad-V/Web-MultiResume-Manager/releases/tag/v1.3.0)
+- [Unreleased maintenance scope](unreleased.md)
+- [Maintenance candidate evidence and decision checklist](maintenance-candidate-2026-12-31.md)

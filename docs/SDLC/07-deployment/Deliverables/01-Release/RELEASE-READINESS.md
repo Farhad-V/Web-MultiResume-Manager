@@ -1,5 +1,7 @@
 # Release readiness record
 
+**Current maintenance assessment:** [Dated exact-source candidate and release decision checklist](../../../../Releases/maintenance-candidate-2026-12-31.md). This is the current evidence and recommendation; the earlier retrospective summary below is preserved as historical context. No release or deployment is approved by either record.
+
 **Evidence boundary:** concise retrospective output based on the existing engineering records and main `1b09f92` (2026-12-31). It is not a historical sign-off or new release claim.
 
 | Gate | Recorded boundary |
