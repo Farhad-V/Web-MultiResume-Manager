@@ -4,9 +4,7 @@
 | --- | --- |
 | [![Fictional resume library with active and inactive records](docs/prototype/resume-library.webp)](docs/prototype/resume-library.webp) | [![Illustrative resume editor with basic settings and section navigation](docs/prototype/resume-editor.webp)](docs/prototype/resume-editor.webp) |
 
-**Technology:** `PHP 8.2+` `Laravel 12` `Blade` `JavaScript` `Tailwind CSS` `Alpine.js` `Eloquent / SQL` `MySQL` `SQLite (tests)` `Vite` `DOMPDF`
-
-**Engineering:** `PHPUnit` `GitHub Actions` `Access control` `SDLC / STLC`
+![Technology and engineering skills: PHP 8.2+, Laravel 12, Blade, JavaScript, Tailwind CSS, Alpine.js, Eloquent / SQL, MySQL, SQLite (tests), Vite, DOMPDF, PHPUnit, GitHub Actions, Access control, SDLC / STLC](docs/prototype/technology-badges.svg)
 
 MultiResume Manager is a Laravel application for creating tailored resumes, sharing controlled public links and delivering PDFs to employers.
 
