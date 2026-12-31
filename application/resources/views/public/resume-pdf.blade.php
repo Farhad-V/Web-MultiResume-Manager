@@ -14,6 +14,7 @@
             color: #1f2937;
             font-size: 11.5px;
             line-height: 1.45;
+            overflow-wrap: break-word;
             margin: 0;
             padding: 0;
             background: #ffffff;
@@ -30,6 +31,26 @@
             padding: 18px 20px;
             border-radius: 10px;
             margin-bottom: 16px;
+        }
+
+        .portrait {
+            float: right;
+            width: 76px;
+            max-height: 95px;
+            margin-left: 12px;
+            margin-bottom: 6px;
+        }
+
+        .header::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+        .contact a {
+            color: #e5e7eb;
+            text-decoration: underline;
+            overflow-wrap: break-word;
         }
 
         .name {
@@ -56,7 +77,6 @@
 
         .section {
             margin-top: 14px;
-            page-break-inside: avoid;
         }
 
         .section-title {
@@ -68,6 +88,7 @@
             margin-bottom: 8px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            page-break-after: avoid;
         }
 
         .section-box {
@@ -77,6 +98,10 @@
             background: #f9fafb;
             margin-bottom: 8px;
             page-break-inside: avoid;
+        }
+
+        .section-box.splittable {
+            page-break-inside: auto;
         }
 
         .item {
@@ -93,6 +118,7 @@
             font-weight: bold;
             color: #111827;
             margin-bottom: 2px;
+            page-break-after: avoid;
         }
 
         .item-subtitle {
@@ -100,6 +126,7 @@
             font-weight: bold;
             color: #374151;
             margin-bottom: 2px;
+            page-break-after: avoid;
         }
 
         .muted {
@@ -111,12 +138,14 @@
         .text {
             color: #374151;
             font-size: 11.2px;
+            orphans: 2;
+            widows: 2;
         }
 
         .link {
             color: #1d4ed8;
             font-size: 10.5px;
-            word-break: break-all;
+            overflow-wrap: break-word;
         }
 
         .badge {
@@ -180,7 +209,14 @@
 <body>
 
     <!-- Header -->
+    @php
+        $address = trim(implode(', ', array_filter([$resume->address, trim(($resume->postal_code ?? '') . ' ' . ($resume->city ?? '')), $resume->country])));
+        $httpLink = static fn ($value) => is_string($value) && preg_match('~^https?://~i', $value);
+    @endphp
     <div class="header">
+        @if (!empty($portraitDataUri))
+            <img class="portrait" src="{{ $portraitDataUri }}" alt="Portrait">
+        @endif
         <div class="name">
             {{ ($resume->full_name ?: $resume->title) }}
         </div>
@@ -190,39 +226,22 @@
         </div>
 
         <div class="contact">
-            <div class="contact-item">
-                Email: {{ $resume->email }}
-            </div>
-
+            @if ($resume->email)
+                <div class="contact-item">Email: <a href="mailto:{{ $resume->email }}">{{ $resume->email }}</a></div>
+            @endif
             @if ($resume->phone)
-                <div class="contact-item">
-                    Phone: {{ $resume->phone }}
-                </div>
+                <div class="contact-item">Phone: <a href="tel:{{ preg_replace('/[^0-9+]/', '', $resume->phone) }}">{{ $resume->phone }}</a></div>
             @endif
-
-            @if ($resume->address)
-                <div class="contact-item">
-                    Location: {{ $resume->address }}
-                </div>
+            @if ($address)
+                <div class="contact-item">Location: {{ $address }}</div>
             @endif
-
-            @if ($resume->website)
-                <div class="contact-item">
-                    Website: {{ $resume->website }}
-                </div>
-            @endif
-
-            @if ($resume->linkedin)
-                <div class="contact-item">
-                    LinkedIn: {{ $resume->linkedin }}
-                </div>
-            @endif
-
-            @if ($resume->github)
-                <div class="contact-item">
-                    GitHub: {{ $resume->github }}
-                </div>
-            @endif
+            @foreach (['Website' => $resume->website, 'LinkedIn' => $resume->linkedin, 'GitHub' => $resume->github] as $label => $url)
+                @if ($url)
+                    <div class="contact-item">{{ $label }}:
+                        @if ($httpLink($url))<a href="{{ $url }}">{{ $url }}</a>@else{{ $url }}@endif
+                    </div>
+                @endif
+            @endforeach
 
 
         </div>
@@ -234,7 +253,7 @@
             Professional Summary
         </div>
 
-        <div class="section-box">
+        <div class="section-box {{ mb_strlen($resume->professional_summary ?? '') > 2000 ? 'splittable' : '' }}">
             <p class="text">
                 {{ $resume->title }}
             </p>
@@ -308,7 +327,7 @@
             </div>
 
             @foreach ($resume->experiences as $experience)
-                <div class="section-box">
+                <div class="section-box {{ mb_strlen($experience->description ?? '') > 2000 ? 'splittable' : '' }}">
                     @if ($experience->job_title)
                         <div class="item-title">
                             {{ $experience->job_title }}
@@ -351,7 +370,7 @@
             </div>
 
             @foreach ($resume->educations as $education)
-                <div class="section-box">
+                <div class="section-box {{ mb_strlen($education->description ?? '') > 2000 ? 'splittable' : '' }}">
                     @if ($education->institution_name)
                         <div class="item-title">
                             {{ $education->institution_name }}
@@ -404,7 +423,7 @@
             </div>
 
             @foreach ($resume->certificates as $certificate)
-                <div class="section-box">
+                <div class="section-box {{ mb_strlen($certificate->description ?? '') > 2000 ? 'splittable' : '' }}">
                     @if ($certificate->certificate_title)
                         <div class="item-title">
                             {{ $certificate->certificate_title }}
@@ -431,7 +450,7 @@
 
                     @if ($certificate->credential_url)
                         <p class="link">
-                            {{ $certificate->credential_url }}
+                            @if ($httpLink($certificate->credential_url))<a href="{{ $certificate->credential_url }}">{{ $certificate->credential_url }}</a>@else{{ $certificate->credential_url }}@endif
                         </p>
                     @endif
 
@@ -450,7 +469,7 @@
 
                     @if ($certificate->related_project_link)
                         <p class="link">
-                            {{ $certificate->related_project_link }}
+                            @if ($httpLink($certificate->related_project_link))<a href="{{ $certificate->related_project_link }}">{{ $certificate->related_project_link }}</a>@else{{ $certificate->related_project_link }}@endif
                         </p>
                     @endif
                 </div>
@@ -466,7 +485,7 @@
             </div>
 
             @foreach ($resume->projects as $project)
-                <div class="section-box">
+                <div class="section-box {{ mb_strlen($project->project_description ?? '') > 2000 ? 'splittable' : '' }}">
                     @if ($project->project_title)
                         <div class="item-title">
                             {{ $project->project_title }}

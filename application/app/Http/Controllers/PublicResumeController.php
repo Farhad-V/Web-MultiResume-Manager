@@ -6,6 +6,8 @@ use App\Models\Resume;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use League\Flysystem\FilesystemException;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class PublicResumeController extends Controller
@@ -110,13 +112,48 @@ class PublicResumeController extends Controller
             abort(403, 'Generated PDF download is not enabled for this resume.');
         }
 
-        $fileName = str_replace(' ', '-', strtolower($resume->full_name ?: $resume->title)) . '-generated-resume.pdf';
+        $fileName = $this->pdfFilename($resume, 'generated');
 
         $pdf = Pdf::loadView('public.resume-pdf', [
             'resume' => $resume,
+            'portraitDataUri' => $this->pdfPortrait($resume),
         ])->setPaper('a4', 'portrait');
 
         return $pdf->download($fileName);
+    }
+
+    private function pdfFilename(Resume $resume, string $kind): string
+    {
+        $stem = rtrim(Str::limit(Str::slug($resume->full_name ?: $resume->title), 180, ''), '-') ?: 'resume';
+
+        return $stem.'-'.$kind.'-resume.pdf';
+    }
+
+    /** Embed only this authorized resume's own locally stored, bounded raster portrait. */
+    private function pdfPortrait(Resume $resume): ?string
+    {
+        $path = $resume->profile_photo;
+        if (!$path || !preg_match('~\Aresume-profile-photos/[A-Za-z0-9_-]+\.(?:jpe?g|png|webp)\z~i', $path)) {
+            return null;
+        }
+
+        try {
+            $disk = Storage::disk('private');
+            if (!$disk->exists($path) || $disk->size($path) > 2 * 1024 * 1024) {
+                return null;
+            }
+            $bytes = $disk->get($path);
+        } catch (FilesystemException) {
+            // A missing/unreadable optional portrait must not prevent the resume download.
+            return null;
+        }
+        $dimensions = $bytes ? @getimagesizefromstring($bytes) : false;
+        if (!$dimensions || strlen($bytes) > 2 * 1024 * 1024 || $dimensions[0] * $dimensions[1] > 16_000_000
+            || !in_array($dimensions['mime'], ['image/jpeg', 'image/png', 'image/webp'], true)) {
+            return null;
+        }
+
+        return 'data:'.$dimensions['mime'].';base64,'.base64_encode($bytes);
     }
 
     public function downloadUploadedPdf(string $publicLink)
@@ -140,7 +177,7 @@ class PublicResumeController extends Controller
             abort(404, 'Uploaded resume file not found.');
         }
 
-        $fileName = str_replace(' ', '-', strtolower($resume->full_name ?: $resume->title)) . '-uploaded-resume.pdf';
+        $fileName = $this->pdfFilename($resume, 'uploaded');
 
         return Storage::disk('private')->download($resume->uploaded_resume_file, $fileName);
     }

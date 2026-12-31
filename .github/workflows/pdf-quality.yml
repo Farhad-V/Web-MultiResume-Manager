@@ -1,0 +1,53 @@
+name: Synthetic PDF quality
+
+on:
+  push:
+    branches: [main, 'ci/**']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pdf-quality:
+    name: Generate and inspect synthetic PDFs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: application
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, dom, fileinfo, pdo_sqlite, gd
+          coverage: none
+          tools: composer:v2
+      - name: Install pinned Laravel dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Generate actual synthetic download responses and test access
+        env:
+          PDF_QA_ARTIFACTS: ${{ runner.temp }}/synthetic-pdf-quality
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test --filter=PdfQualityTest
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Inspect PDF annotations, extraction, page bounds and raster output
+        run: |
+          python -m pip install --disable-pip-version-check PyMuPDF==1.26.6
+          python tests/pdf-quality/verify.py "$RUNNER_TEMP/synthetic-pdf-quality"
+      - name: Retain safe synthetic sample PDFs and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: synthetic-pdf-quality-${{ github.sha }}
+          path: ${{ runner.temp }}/synthetic-pdf-quality/
+          if-no-files-found: warn
+          retention-days: 30
