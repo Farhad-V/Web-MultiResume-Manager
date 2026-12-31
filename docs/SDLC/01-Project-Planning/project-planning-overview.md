@@ -6,7 +6,7 @@ Source baseline: 0ca188f. This is documentation evidence, not production certifi
 
 ## Inputs and decisions
 
-Planning consumes the product definition, current implementation, known defects, operational constraints and [backlog](../02-Requirements-Engineering/06-Product-Backlog.md). It produces a bounded goal, acceptance criteria, dependencies and verification plan. Dates and staffing are only recorded when actually agreed.
+Planning consumes the product definition, current implementation, known defects, operational constraints and [backlog](../02-Requirements-Engineering/06-%28PB%29-Product-Backlog.md). It produces a bounded goal, acceptance criteria, dependencies and verification plan. Dates and staffing are only recorded when actually agreed.
 
 ## Change workflow
 

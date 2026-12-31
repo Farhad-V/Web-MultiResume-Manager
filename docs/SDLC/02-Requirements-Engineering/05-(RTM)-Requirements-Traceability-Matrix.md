@@ -1,4 +1,4 @@
-# Requirements traceability matrix (RTM)
+# (RTM) Requirements Traceability Matrix
 
 Cross-reference business goals, stakeholder needs, system requirements, software requirement IDs and representative verification evidence. These are engineering mappings, not claims that every requirement has passed an exhaustive test or that all future work is approved.
 
@@ -12,7 +12,7 @@ Cross-reference business goals, stakeholder needs, system requirements, software
 | BR-004 | ST-001/003/006 | SYS-002/003/004 | FR-006/007/008, NFR-003, SEC-006 | Named links, editor, responsive, keyboard and PDF tests |
 | BR-005 | ST-005 | SYS-005/006/007 | NFR-002/004/005/006/007/008, SEC-011/012 | CI, isolated backup recovery, documentation and open operational gates |
 
-Sources: [BRS](01-Business-Requirements-Specification.md) · [StRS](02-Stakeholder-Requirements-Specification.md) · [SyRS](03-System-Requirements-Specification.md) · [SRS](04-Software-Requirements-Specification.md).
+Sources: [BRS](01-%28BRS%29-Business-Requirements-Specification.md) · [StRS](02-%28StRS%29-Stakeholder-Requirements-Specification.md) · [SyRS](03-%28SyRS%29-System-Requirements-Specification.md) · [SRS](04-%28SRS%29-Software-Requirements-Specification.md).
 
 ## Software requirement coverage
 

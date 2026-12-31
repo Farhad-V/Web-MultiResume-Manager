@@ -21,6 +21,6 @@ Use the explicit GD flag where local image-related tests need it. php artisan te
 
 ## Recorded baseline and limits
 
-The v1.2.1 work recorded 142 tests / 748 assertions locally and a successful main CI run. This is historical evidence, not a fresh run for this documentation change. Test counts can change. Relevant suites cover ownership, public access, file handling, nested sections, evidence/demo links and date editing. See [traceability](../../02-Requirements-Engineering/05-Requirements-Traceability-Matrix.md#software-requirement-coverage).
+The v1.2.1 work recorded 142 tests / 748 assertions locally and a successful main CI run. This is historical evidence, not a fresh run for this documentation change. Test counts can change. Relevant suites cover ownership, public access, file handling, nested sections, evidence/demo links and date editing. See [traceability](../../02-Requirements-Engineering/05-%28RTM%29-Requirements-Traceability-Matrix.md#software-requirement-coverage).
 
 Before a visual release manually inspect both editors, empty/populated sections, validation feedback, keyboard operation, narrow screens, Light/Dark/System, public resumes and generated PDFs. Check that links retain labels and that long content does not overflow. Record browser, viewport, sample data and commit. Existing suite success does not establish complete PDF pagination or accessibility conformance.

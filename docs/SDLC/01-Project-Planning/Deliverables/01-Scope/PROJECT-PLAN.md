@@ -10,6 +10,6 @@
 - Prioritize access/privacy defects before broken workflows and presentation/evidence improvements.
 - Future QA, PDF layout, recovery and operations work remains in the backlog; no invented milestone dates or sprint approval.
 
-**Sources:** [Project definition](../../Project-Definition/overview-and-goals.md) · [Planning](../../planning.md) · [Backlog](../../../02-Requirements-Engineering/06-Product-Backlog.md) · [Roadmap](../../Project-Management/roadmap.md).
+**Sources:** [Project definition](../../Project-Definition/overview-and-goals.md) · [Planning](../../planning.md) · [Backlog](../../../02-Requirements-Engineering/06-%28PB%29-Product-Backlog.md) · [Roadmap](../../Project-Management/roadmap.md).
 
 [Return to deliverables index](../../../DELIVERABLES.md).

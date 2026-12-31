@@ -1,4 +1,4 @@
-# System requirements specification (SyRS)
+# (SyRS) System Requirements Specification
 
 **Purpose:** state the required behavior and constraints of the whole system: browser, application, database, private storage, and operating environment. This is not an infrastructure or production certification.
 
@@ -16,4 +16,4 @@
 
 The system is a Laravel/Blade web application, with a browser interface and HTTP routes, a relational database, private filesystem storage and generated PDF output. The example uses SQLite; MySQL is documented for development. The documented host needs PHP 8.2+, Composer and compatible Node/npm for the build. Production web-server configuration, TLS, secret storage, backup retention and monitoring remain environment-specific. External evidence/demo links are destinations, not claimed managed integrations.
 
-See [system architecture](../04-System-Design/01-High-Level-Design/system-architecture-diagram.md), [data flow and trust boundaries](../03-System-Analysis/data-flow-diagram.md), [deployment boundaries](../06-Deployment-Release/deployment-architecture.md), and [software requirements](04-Software-Requirements-Specification.md).
+See [system architecture](../04-System-Design/01-High-Level-Design/system-architecture-diagram.md), [data flow and trust boundaries](../03-System-Analysis/data-flow-diagram.md), [deployment boundaries](../06-Deployment-Release/deployment-architecture.md), and [software requirements](04-%28SRS%29-Software-Requirements-Specification.md).
