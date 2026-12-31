@@ -1,29 +1,14 @@
 # 03 — System analysis
 
-Status: Documented current implementation
-Reviewed: 2026-10-06 (Europe/Berlin)
-Source baseline: 0ca188f. This is documentation evidence, not production certification.
+Four concise analysis documents based on observed product evidence and the existing engineering models. The initials in filenames are local navigation shorthand.
 
-Rules, domain/data flow, lifecycle, threats and questions.
+| Document | Responsibility |
+| --- | --- |
+| [01 (FS) — Feasibility Study](01-%28FS%29-Feasibility-Study.md) | Technical, economic, operational, legal and schedule feasibility; risk and recommendation |
+| [02 (CSA) — Current System Analysis](02-%28CSA%29-Current-System-Analysis.md) | Existing workflows, users, business rules/data, interfaces, problems and elicitation boundaries |
+| [03 (PDM) — Process and Data Models](03-%28PDM%29-Process-and-Data-Models.md) | Context, DFD, ERD, data dictionary, use-case and activity/state models |
+| [04 (SP) — System Proposal](04-%28SP%29-System-Proposal.md) | Proposed approach, alternatives, costs/benefits/risks, recommendation and implementation outline |
 
-- [Analysis Decisions and Open Questions](analysis-decisions-and-open-questions.md)
-- [Journeys and Business Rules](analysis.md)
-- [Business Rules Catalog](business-rules-catalog.md)
-- [Data Classification and Lifecycle](data-classification-and-lifecycle.md)
-- [Data Flow and Trust Boundaries](data-flow-diagram.md)
-- [Domain Model](domain-model.md)
-- [Resume and Access States](resume-state-diagram.md)
-- [Threat Model and Risk Register](security-threat-model-and-risk-register.md)
+Editable diagrams and SVGs are in [Diagrams](Diagrams). Detailed design and acceptance evidence are linked rather than copied.
 
-[Return to documentation map](../../README.md).
-
-- [User stories and use-case scenarios](user-stories-and-use-cases.md)
-- [Roles and use-case diagram](roles-and-use-cases.md)
-- [Resume editing activity](resume-editing-activity.md)
-
-## Core deliverables
-
-- [System analysis and domain model](Deliverables/01-Models/SYSTEM-ANALYSIS.md)
-- [Data flows and use boundaries](Deliverables/02-Workflows/DATA-FLOWS.md)
-
-[All SDLC deliverables](../DELIVERABLES.md).
+[SDLC overview](../README.md) · [Requirements Engineering](../02-Requirements-Engineering/README.md).

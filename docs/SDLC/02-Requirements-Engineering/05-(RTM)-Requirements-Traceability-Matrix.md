@@ -6,11 +6,11 @@ Cross-reference business goals, stakeholder needs, system requirements, software
 
 | BRS | StRS | SyRS | SRS | Representative validation |
 | --- | --- | --- | --- | --- |
-| BR-001 | ST-001 | SYS-002 | FR-002/003/007/012, NFR-004 | Owned CRUD, date/certificate/file consistency regressions |
-| BR-002 | ST-002/003 | SYS-003 | FR-004/005/009, SEC-002/003/007 | Password/grant/public file/PDF checks |
-| BR-003 | ST-002/004 | SYS-001/006 | FR-001/010/011, NFR-001/008, SEC-001/004/005/008/009/010 | Role, ownership, private file, lifecycle and security checks |
-| BR-004 | ST-001/003/006 | SYS-002/003/004 | FR-006/007/008, NFR-003, SEC-006 | Named links, editor, responsive, keyboard and PDF tests |
-| BR-005 | ST-005 | SYS-005/006/007 | NFR-002/004/005/006/007/008, SEC-011/012 | CI, isolated backup recovery, documentation and open operational gates |
+| BRS-001 | ST-001 | SYS-002 | FR-002/003/007/012, NFR-004 | Owned CRUD, date/certificate/file consistency regressions |
+| BRS-002 | ST-002/003 | SYS-003 | FR-004/005/009, SEC-002/003/007 | Password/grant/public file/PDF checks |
+| BRS-003 | ST-002/004 | SYS-001/006 | FR-001/010/011, NFR-001/008, SEC-001/004/005/008/009/010 | Role, ownership, private file, lifecycle and security checks |
+| BRS-004 | ST-001/003/006 | SYS-002/003/004 | FR-006/007/008, NFR-003, SEC-006 | Named links, editor, responsive, keyboard and PDF tests |
+| BRS-005 | ST-005 | SYS-005/006/007 | NFR-002/004/005/006/007/008, SEC-011/012 | CI, isolated backup recovery, documentation and open operational gates |
 
 Sources: [BRS](01-%28BRS%29-Business-Requirements-Specification.md) · [StRS](02-%28StRS%29-Stakeholder-Requirements-Specification.md) · [SyRS](03-%28SyRS%29-System-Requirements-Specification.md) · [SRS](04-%28SRS%29-Software-Requirements-Specification.md).
 
@@ -48,7 +48,7 @@ Test names without a path prefix above are under tests/Feature; section tests ar
 | NFR-007 | Performance requirement | No declared measurement; owner targets pending |
 | NFR-008 | Data lifecycle/operations | Privacy/log/retention review pending |
 
-The [threat register](../03-System-Analysis/security-threat-model-and-risk-register.md) maps security requirements to scenarios and observed controls. The [security matrix](../05-Implementation/STLC/security-regression-matrix.md) and [test inventory](../05-Implementation/STLC/automated-test-inventory.md) map actual named cases. Future work should reference these IDs instead of creating a competing requirement list.
+The [threat register](../03-System-Analysis/01-%28FS%29-Feasibility-Study.md#technical-risk-assessment) maps security requirements to scenarios and observed controls. The [security matrix](../05-Implementation/STLC/security-regression-matrix.md) and [test inventory](../05-Implementation/STLC/automated-test-inventory.md) map actual named cases. Future work should reference these IDs instead of creating a competing requirement list.
 
 
 ## Traceability model

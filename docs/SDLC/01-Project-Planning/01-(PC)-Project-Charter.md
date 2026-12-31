@@ -42,10 +42,10 @@ Python/CI tooling supports verification; application operating requirements incl
 
 ## High-level risks
 
-Unauthorized access and sharing, file/database inconsistency, dependency vulnerability, PDF/usability regressions, key or backup loss, and unsupported operational claims. See [risk, quality and communication plan](04-%28RQCP%29-Risk-Quality-and-Communication-Plan.md) and [System Analysis threat register](../03-System-Analysis/security-threat-model-and-risk-register.md).
+Unauthorized access and sharing, file/database inconsistency, dependency vulnerability, PDF/usability regressions, key or backup loss, and unsupported operational claims. See [risk, quality and communication plan](04-%28RQCP%29-Risk-Quality-and-Communication-Plan.md) and [System Analysis threat register](../03-System-Analysis/01-%28FS%29-Feasibility-Study.md#technical-risk-assessment).
 
 ## System context
 
-![Project context](Diagrams/project-context-diagram.svg)
+![Project context](../03-System-Analysis/Diagrams/project-context-diagram.svg)
 
-[Editable PlantUML](Diagrams/project-context-diagram.puml). GitHub and package registries are delivery dependencies, not runtime identity services. External links lead outside the system, are not synchronized integrations, and may expose information to the destination (e.g. addresses in map links).
+[Editable PlantUML](../03-System-Analysis/Diagrams/project-context-diagram.puml). GitHub and package registries are delivery dependencies, not runtime identity services. External links lead outside the system, are not synchronized integrations, and may expose information to the destination (e.g. addresses in map links).

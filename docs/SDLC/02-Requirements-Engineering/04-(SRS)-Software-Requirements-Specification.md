@@ -57,7 +57,7 @@ Proposed performance budgets and operational privacy/retention decisions remain 
 | SEC-011 | Review dependency advisories before release | Composer audit and npm audit high threshold in CI |
 | SEC-012 | Restore without replacing an existing application key | Isolated recovery preserves key; operational backup/key policy pending |
 
-These are engineering requirements, not a declaration of regulatory compliance. See [data lifecycle](../03-System-Analysis/data-classification-and-lifecycle.md) for unresolved retention decisions.
+These are engineering requirements, not a declaration of regulatory compliance. See [data lifecycle](../03-System-Analysis/02-%28CSA%29-Current-System-Analysis.md#data-classification-and-lifecycle) for unresolved retention decisions.
 
 ## Validation and acceptance matrix
 
