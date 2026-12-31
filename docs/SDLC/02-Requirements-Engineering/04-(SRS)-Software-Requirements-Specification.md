@@ -1,10 +1,10 @@
-# Software requirements specification (SRS)
+# (SRS) Software Requirements Specification
 
 **Purpose:** authoritative software requirements, acceptance boundaries and constraints. The identifiers below are retained from the inspected 2026-10-06 baseline; the 2026-12-31 evidence is linked separately. This does not claim historical sign-off, full accessibility compliance or production deployment.
 
 ## Scope
 
-Administrator-provisioned accounts, owned structured resumes, permitted uploads, controlled public sharing, PDF generation/uploaded delivery, aggregate views and appearance. Public self-registration is disabled. English is primary; German is secondary. Other languages are not current scope. See [BRS](01-Business-Requirements-Specification.md), [StRS](02-Stakeholder-Requirements-Specification.md) and [SyRS](03-System-Requirements-Specification.md).
+Administrator-provisioned accounts, owned structured resumes, permitted uploads, controlled public sharing, PDF generation/uploaded delivery, aggregate views and appearance. Public self-registration is disabled. English is primary; German is secondary. Other languages are not current scope. See [BRS](01-%28BRS%29-Business-Requirements-Specification.md), [StRS](02-%28StRS%29-Stakeholder-Requirements-Specification.md) and [SyRS](03-%28SyRS%29-System-Requirements-Specification.md).
 
 ## Functional requirements
 
@@ -82,4 +82,4 @@ Website/social/certificate URL fields use their own URL rules; do not generalize
 
 ## Acceptance and verification
 
-Record requirement ID, sample, expected and actual result, commit, environment and verifier. Backend assertions demonstrate their exercised boundary; representative browser, keyboard, accessibility and PDF checks are distinct from production acceptance. The [traceability matrix](05-Requirements-Traceability-Matrix.md) maps required behavior to implementation/tests; the [STLC](../05-Implementation/STLC/README.md) contains procedures and [dated candidate evidence](../06-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md) records actual runs and unresolved operational gates. Full use-case narratives and diagrams are in [System Analysis](../03-System-Analysis/README.md).
+Record requirement ID, sample, expected and actual result, commit, environment and verifier. Backend assertions demonstrate their exercised boundary; representative browser, keyboard, accessibility and PDF checks are distinct from production acceptance. The [traceability matrix](05-%28RTM%29-Requirements-Traceability-Matrix.md) maps required behavior to implementation/tests; the [STLC](../05-Implementation/STLC/README.md) contains procedures and [dated candidate evidence](../06-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md) records actual runs and unresolved operational gates. Full use-case narratives and diagrams are in [System Analysis](../03-System-Analysis/README.md).

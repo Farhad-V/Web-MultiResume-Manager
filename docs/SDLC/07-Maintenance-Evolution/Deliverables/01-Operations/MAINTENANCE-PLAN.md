@@ -9,6 +9,6 @@
 - Record changes, defects and coverage in the backlog, decision records and release history.
 - Agree support responsibilities, retention and recovery targets with the owner before promising service levels.
 
-**Sources:** [Maintenance guide](../../maintenance.md) · [Backlog](../../../02-Requirements-Engineering/06-Product-Backlog.md) · [Release history](../../../06-Deployment-Release/Release-History/README.md). These are maintenance obligations, not evidence that production drills occurred.
+**Sources:** [Maintenance guide](../../maintenance.md) · [Backlog](../../../02-Requirements-Engineering/06-%28PB%29-Product-Backlog.md) · [Release history](../../../06-Deployment-Release/Release-History/README.md). These are maintenance obligations, not evidence that production drills occurred.
 
 [Return to deliverables index](../../../DELIVERABLES.md).

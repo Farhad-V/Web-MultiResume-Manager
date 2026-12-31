@@ -1,4 +1,4 @@
-# Stakeholder requirements specification (StRS)
+# (StRS) Stakeholder Requirements Specification
 
 **Purpose:** describe what each stakeholder needs, using the product's actual actors and workflows. This is a documented baseline; no invented interviews, approvals or sign-offs.
 
@@ -17,4 +17,4 @@ The core journeys are owner sign-in and resume creation/editing, controlled shar
 
 Full user stories, use cases and diagrams belong in **System Analysis**: [user stories and use cases](../03-System-Analysis/user-stories-and-use-cases.md) · [roles and use-case diagram](../03-System-Analysis/roles-and-use-cases.md).
 
-[Business requirements](01-Business-Requirements-Specification.md) · [System requirements](03-System-Requirements-Specification.md) · [Traceability](05-Requirements-Traceability-Matrix.md).
+[Business requirements](01-%28BRS%29-Business-Requirements-Specification.md) · [System requirements](03-%28SyRS%29-System-Requirements-Specification.md) · [Traceability](05-%28RTM%29-Requirements-Traceability-Matrix.md).
