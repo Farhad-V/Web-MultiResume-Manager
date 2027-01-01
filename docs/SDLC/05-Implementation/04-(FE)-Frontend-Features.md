@@ -32,6 +32,18 @@ Existing frontend evidence is mainly representative browser tests and isolated s
 
 Review source diffs, actual visual states and accessibility observations, avoid unrelated lockfile or generated-file churn, and review required CI before merge. [Testing](../06-Testing/README.md) holds test plan, browser/PDF/security/recovery procedures and evidence. [Delivery workflow](01-%28BFD%29-Backend-Foundation-and-Data.md#version-control-and-branching).
 
+## Screen behavior and submit/recovery contract
+
+| Surface | Interaction | On failure / reload |
+| --- | --- | --- |
+| Owner library and editor | Select owned record, modify personal details and repeatable sections, submit | Use server validation and old text values; confirm persisted rows and existing file references; foreign access rejected. |
+| Public password/view | Request resume, verify if protected, read | Invalid password returns alert; stale grant redirects public endpoint; public file access independently denied. |
+| PDF controls | Only enabled modes presented; actual GET guarded | Disabled/missing/ungranted result handled by server regardless of button visibility. |
+| Admin accounts | Valid create/update/status actions | Role and last-active-admin safeguards prevent prohibited changes; errors should leave prior data intact. |
+| Appearance/accessibility | Light/Dark/System and keyboard navigation | Browser-local preference persists; reduced-motion and visible errors verified on actual UI. |
+
+Progressively enhance native forms and disclosures: server-side behavior is normative, client interactions guide usability. The [browser acceptance suite](../../../browser-qa) exercises actual synthetic web journeys and [prototype guide](../../prototype/README.md) explains the distinct fictional client-only walkthrough.
+
 ## Testing handoff
 
 The implementation map and frontend/backend behavior guide reproducible testing. Representative browser and Orca results plus PDF/recovery runs are recorded in the [dated evidence](../07-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md). The [interactive prototype](https://farhad-v.github.io/Web-MultiResume-Manager/) is a fictional sample; browser smoke tests of it do not prove authenticated persistence or secure PDF delivery.

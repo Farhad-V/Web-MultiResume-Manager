@@ -64,6 +64,30 @@ Resume::publicAccessToken computes a password-hash/application-key HMAC. Correct
 | Download mode decision | [SVG](Diagrams/download-decision.svg) | [PlantUML](Diagrams/download-decision.puml) |
 | Controlled PDF delivery UML | [SVG](Diagrams/sequence-uml-dark.svg) | [PlantUML](Diagrams/sequence-uml-dark.puml) |
 
+### Password change and direct file request
+
+A password update computes a new stored hash. Existing session grants derive a token from the old hash and application key, so the next guarded public request fails until the visitor presents the current password.
+
+![Password change and grant invalidation](Diagrams/password-change-sequence.svg)
+
+[Editable sequence source](Diagrams/password-change-sequence.puml).
+
+File requests take a different path: an authenticated owner or administrator may obtain the intended private file; a public visitor must pass active state, current grant and uploaded-mode gate where applicable. A foreign certificate ID is resolved through the selected resume relation, not from an unscoped uploaded path.
+
+![Private-file access sequence](Diagrams/private-file-access-sequence.svg)
+
+[Editable sequence source](Diagrams/private-file-access-sequence.puml).
+
+The separate download decision evaluates current access, then permitted mode, then generation or actual private-file existence. These outcomes are independent of whether the public page displays a button.
+
+![Download mode decision](Diagrams/download-decision.svg)
+
+[Editable decision flow](Diagrams/download-decision.puml). The formal controlled PDF sequence below emphasizes the authorization boundary and the two different response paths.
+
+![Formal UML sequence — controlled public PDF delivery](Diagrams/sequence-uml-dark.svg)
+
+[Editable formal sequence](Diagrams/sequence-uml-dark.puml).
+
 ## File storage and update consistency
 
 Private disk roots at `storage/app/private`, public disk at `storage/app/public` (profile photo policy distinct). File responses include nosniff. ResumeFiles::transaction tracks created/obsolete paths around DB::transaction; store records new paths; delete queues obsolete paths. On error, DB rolls back and new files are removed. After successful commit, obsolete files are removed. Nested calls reuse tracker. Cleanup failure is reported; crash windows/orphans can require reconciliation. This is not a distributed atomic transaction.
@@ -73,6 +97,14 @@ Most replaceable details are deleted/recreated from validated rows; certificates
 ![Resume update sequence](Diagrams/resume-update-sequence-diagram.svg)
 
 [Editable update](Diagrams/resume-update-sequence-diagram.puml) · [Resume deletion sequence](Diagrams/resume-deletion-sequence.svg) · [editable deletion](Diagrams/resume-deletion-sequence.puml).
+
+### Resume deletion
+
+The authorized deletion path queues resume and certificate files, deletes the row and uses database cascades for dependent section rows. Only successful DB commit permits the normal obsolete-file cleanup. If the operation fails, existing references must remain intact; any physical cleanup error is an operator reconciliation signal, not automatic retry authorization.
+
+![Resume deletion sequence](Diagrams/resume-deletion-sequence.svg)
+
+[Editable deletion sequence](Diagrams/resume-deletion-sequence.puml).
 
 ## PDF rendering and delivery
 
@@ -112,6 +144,16 @@ Focus tests on deterministic rule groups and token invalidation, date normalizat
 ## Database tables, keys and indexes
 
 Users, resumes and resume detail tables use relational identifiers and foreign key relationships; unique user email and unique resume public link are database-level rules. Active status, session and framework indexes live in migration definitions. A conceptual Profile relationship is not proof of a database unique constraint; inspect final migrations. The [ERD](../03-System-Analysis/Diagrams/data-model-and-erd.svg) and [data dictionary](../03-System-Analysis/03-%28PDM%29-Process-and-Data-Models.md#data-dictionary) explain logical entities. The appendix preserves the original 2026-10-06 migration-operation source excerpts; later alterations supersede earlier definitions and actual source migrations govern the schema.
+
+### Physical product ERD
+
+The actual migration sequence defines the following selected product keys, foreign keys and cardinality. The profile model can be treated as one account profile at Eloquent level, but the schema allows more than one profile row for the same user_id because that FK is not unique. Do not equate ORM conventions with database guarantees. Unique email and public link are database-level uniqueness rules. Resume detail foreign keys cascade with resume deletion; infrastructure tables and the full remaining column inventory are in the subsequent migration reference.
+
+![Physical product ERD (actual migration keys and associations)](Diagrams/physical-product-erd-dark.svg)
+
+[Editable PlantUML source](Diagrams/physical-product-erd-dark.puml). The logical model in System Analysis remains useful for business concepts and is not substituted for this physical view. No new schema migration is introduced by this document.
+
+The actual PHP dispatch and storage contracts are browser-oriented: full HTTP method/path definitions remain in `routes/web.php` and `routes/auth.php`. Representative states include guest redirect to login; validated POST/PUT with subsequent navigation; 403 for denied access/mode; 404 for absent/inactive resume or file. The browser does not consume an externally stable JSON API contract. Review any future API requirement through separate versioning, security and migration acceptance.
 
 ## Migration and schema reference
 

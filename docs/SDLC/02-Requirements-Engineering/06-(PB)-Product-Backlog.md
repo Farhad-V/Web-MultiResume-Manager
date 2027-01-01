@@ -27,6 +27,12 @@ These items record gaps honestly. This documentation request does not authorize 
 
 The 2026-12-31 QA work is documented in the [maintenance candidate evidence](../07-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md). Remaining policy decisions, performance budgets and operational approval are not automatically new committed work.
 
+## Prioritization and definition of ready / done
+
+Prioritize SEC-013/014 and OPS-002 according to actual exposure and owner policy, not speculative severity scores. PERF-001 starts by defining representative input size and target environment; no performance improvement can be accepted before a measured baseline. UX-001 must retain all values and focus behavior, while DOC-002 needs immutable release provenance rather than fabricated historic activities.
+
+A ready backlog entry has a bounded observable outcome, requirement references, reproduction or target behavior, negative cases, data/privacy constraints, dependency review, and a named acceptance gate. A done entry has the reviewed source/PR, verified check on the exact candidate and final main, updated references, and a residual-risk note. Approval to merge a documentation or code increment is not authorization to release a new version, operate a server, or close a live issue. The current documentation pass leaves all existing product policy statuses unchanged.
+
 ## Refinement
 
 Each proposed item needs a problem, expected observable outcome, requirement references, scope/exclusions, risk, affected source, acceptance checks, evidence and dependencies. Split independently reviewable outcomes. Owner decides priority and commitment; no estimates or dates without agreement. Close delivered items with code/PR and specific checks, and keep unresolved work explicit.

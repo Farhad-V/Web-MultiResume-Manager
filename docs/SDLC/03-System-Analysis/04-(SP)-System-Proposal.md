@@ -26,6 +26,18 @@ Cost, benefits and risks are qualitative: developer time, tests, hosting/recover
 
 **Recommendation:** continue current architecture and keep new features/infrastructure proportional to verified requirements. A real production deployment is a separate decision and is not authorized by this proposal.
 
+## Proposed transition without a system rewrite
+
+The target remains an owner-scoped Laravel application, with the approved structured resume and sharing capabilities. Separate immediate engineering verification from future work. First pin and validate the reviewed source; then evaluate the unresolved account-status/public-link policy and URL scheme consistency. Before any change to a running deployment, confirm actual configuration, security boundary, version and recovery rehearsal. Keep proposed policy and operational changes in the backlog until accepted.
+
+| Alternative | Rationale | Trigger to reconsider |
+| --- | --- | --- |
+| Continue server-rendered monolith | Existing auth/form/template conventions and shared relational transaction boundaries reduce integration overhead | A concrete separation or integration requirement with measured operational value. |
+| Dedicated API / separate frontend | Could enable external clients independent of Blade | Approved public API contracts, versioning, auth, serialization, cost and deployment strategy first. |
+| Broad synchronization with external CV platforms | Might reduce manual transfer | User-approved scope, consent, provider contracts and privacy design; currently external links only. |
+
+This proposed evolution deliberately excludes additional services, employer accounts, AI content or collaboration. It does not assert that a production configuration was reviewed.
+
 ## Open decisions and next steps
 
 | Topic | Current interpretation | Decision still needed |

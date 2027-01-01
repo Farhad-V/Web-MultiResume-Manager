@@ -30,6 +30,17 @@ Test authenticated access, ownership, private file boundaries, vulnerability aud
 Exact named methods above are traceability; execution evidence is in [closure](02-%28SA%29-System-and-Acceptance.md). Broader deployed headers/cookies, MySQL concurrency and secret/backup controls require environment-specific verification.
 
 
+## Negative-case review and measurement design
+
+| Threat/control | Exercise | Required result / evidence limit |
+| --- | --- | --- |
+| Cross-owner authorization | Make valid-looking edit/delete/file request from distinct actor | Reject without mutating target or exposing its private bytes. |
+| Current password grant | Grant access, update hash, reuse old browser session | Subsequent guarded public/file request rejects the stale grant. |
+| Upload association and format | Use foreign certificate ID, prohibited mode, missing/oversized file | Validation/access rejection; retained records/files remain coherent. |
+| Dependency or migration risk | Review exact locks/audit and isolated DB restore | Recorded CI and recovered fixture evidence, not deployed configuration check. |
+
+Proposed performance experiment, not yet executed: define separate owner-edit, public-view and generated-PDF workloads; use small and dense synthetic resumes and representative image sizes, record p50/p95/maximum latency, error counts, storage footprint and peak memory, and repeat under agreed concurrency in a representative isolated environment. Compare before/after on the same configuration. Do not invent an SLA from test duration; production load testing requires separate authorization and protection against interference.
+
 ## Isolated recovery procedure
 
 Use the [recovery workflow](../../../.github/workflows/isolated-backup-recovery.yml) and [backup/recovery runbook](../07-Deployment-Release/03-%28PR%29-Production-Release.md#backup-and-recovery-runbook). Create disposable fixture; back up database, private uploads, original test key/config; restore into distinct isolated environment; compare schema/table contents and file hashes; exercise restored authentication, scoped access, edit and PDF behavior; record elapsed time/limitations and discard test environment. Provisional rehearsal limits apply only to the fixture and are not production RPO/RTO.

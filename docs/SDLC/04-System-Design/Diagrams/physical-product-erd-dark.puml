@@ -1,0 +1,172 @@
+@startuml
+skinparam backgroundColor #0B1422
+skinparam defaultFontName SansSerif
+skinparam defaultFontColor #E8F3FF
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #7DD3FC
+skinparam ArrowFontColor #DCEBFA
+skinparam lineColor #7DD3FC
+skinparam stereotypeFontColor #E8F3FF
+skinparam TitleFontColor #67E8F9
+skinparam CaptionFontColor #A5C3DF
+skinparam noteBackgroundColor #24384F
+skinparam noteBorderColor #FBBF24
+skinparam noteFontColor #F1F7FF
+skinparam packageBackgroundColor #122237
+skinparam packageBorderColor #60A5FA
+skinparam packageFontColor #93C5FD
+skinparam actorBorderColor #67E8F9
+skinparam actorFontColor #E7F5FF
+skinparam usecaseBackgroundColor #163C4A
+skinparam usecaseBorderColor #67E8F9
+skinparam usecaseFontColor #F3FAFF
+skinparam classBackgroundColor #18364F
+skinparam classBorderColor #60A5FA
+skinparam classFontColor #F1F7FF
+skinparam classAttributeFontColor #D9EAFE
+skinparam classStereotypeFontColor #93C5FD
+skinparam classFontStyle bold
+skinparam componentBackgroundColor #173E4A
+skinparam componentBorderColor #67E8F9
+skinparam componentFontColor #F2F9FF
+skinparam rectangleBackgroundColor #1A344D
+skinparam rectangleBorderColor #60A5FA
+skinparam rectangleFontColor #EAF6FF
+skinparam databaseBackgroundColor #40304D
+skinparam databaseBorderColor #C084FC
+skinparam databaseFontColor #F6EAFE
+skinparam nodeBackgroundColor #18364F
+skinparam nodeBorderColor #60A5FA
+skinparam nodeFontColor #EAF6FF
+skinparam artifactBackgroundColor #174A43
+skinparam artifactBorderColor #5EEAD4
+skinparam artifactFontColor #F0FDFA
+skinparam activityBackgroundColor #163C4A
+skinparam activityBorderColor #67E8F9
+skinparam activityFontColor #F0FAFF
+skinparam activityDiamondBackgroundColor #4B3651
+skinparam activityDiamondBorderColor #C084FC
+skinparam activityDiamondFontColor #FAF0FF
+skinparam activityStartColor #5EEAD4
+skinparam activityEndColor #5EEAD4
+skinparam stateBackgroundColor #1B3C52
+skinparam stateBorderColor #7DD3FC
+skinparam stateFontColor #EAF6FF
+skinparam stateStartColor #5EEAD4
+skinparam stateEndColor #5EEAD4
+skinparam sequenceParticipantBorderColor #7DD3FC
+skinparam sequenceParticipantBackgroundColor #163C4A
+skinparam sequenceParticipantFontColor #F3FAFF
+skinparam sequenceLifeLineBorderColor #5D85AA
+skinparam sequenceArrowColor #7DD3FC
+skinparam sequenceArrowFontColor #E8F3FF
+skinparam sequenceGroupBorderColor #A78BFA
+skinparam sequenceGroupHeaderFontColor #E9D5FF
+skinparam sequenceGroupBackgroundColor #20324B
+skinparam sequenceDividerBackgroundColor #24384F
+skinparam sequenceDividerFontColor #E8F3FF
+skinparam responseMessageBelowArrow true
+skinparam entityBackgroundColor #18364F
+skinparam entityBorderColor #60A5FA
+skinparam entityFontColor #EAF6FF
+skinparam interfaceBackgroundColor #174A43
+skinparam interfaceBorderColor #5EEAD4
+skinparam interfaceFontColor #E8F3FF
+skinparam legendBackgroundColor #20324B
+skinparam legendBorderColor #A78BFA
+skinparam legendFontColor #F1F7FF
+skinparam folderBackgroundColor #1E4269
+skinparam folderBorderColor #60A5FA
+skinparam folderFontColor #EAF6FF
+skinparam sequenceActorBackgroundColor #1D4060
+skinparam sequenceActorFontColor #E7F5FF
+skinparam sequenceLifeLineBackgroundColor #20324B
+skinparam sequenceGroupFontColor #EAF6FF
+title MultiResume Manager • physical product schema (migration-backed)
+left to right direction
+hide methods
+hide stereotypes
+entity "users" as U #1D4060 {
+ * id : bigint PK
+ --
+ * email : varchar UNIQUE
+ * role : varchar = user
+ * status : varchar = active
+ password : varchar (hash)
+}
+entity "profiles" as P #174A43 {
+ * id : bigint PK
+ --
+ * user_id : bigint FK
+ phone / address / bio
+ profile_photo / social links
+}
+entity "resumes" as R #40345C {
+ * id : bigint PK
+ --
+ * user_id : bigint FK
+ * title : varchar
+ * public_link : varchar UNIQUE
+ resume_password_hash : nullable
+ * status : varchar = active
+ uploaded_resume_file : nullable
+ * download_resume_type : enum
+ * view_count : integer
+ last_viewed_at : nullable
+}
+entity "resume_skills" as S #174A43 {
+ * id : bigint PK
+ * resume_id : bigint FK
+ * skill_name : varchar
+ evidence_url / evidence_label
+}
+entity "resume_experiences" as E #174A43 {
+ * id : bigint PK
+ * resume_id : bigint FK
+ * company_name / job_title
+ start_date / end_date
+}
+entity "resume_educations" as ED #174A43 {
+ * id : bigint PK
+ * resume_id : bigint FK
+ * institution_name
+ start_date / end_date
+}
+entity "resume_projects" as PR #174A43 {
+ * id : bigint PK
+ * resume_id : bigint FK
+ * project_title
+ project_link / demo_url / labels
+}
+entity "resume_certificates" as C #174A43 {
+ * id : bigint PK
+ * resume_id : bigint FK
+ * certificate_title
+ certificate_file / credential_url
+}
+entity "resume_languages" as L #174A43 {
+ * id : bigint PK
+ * resume_id : bigint FK
+ * language_name
+}
+entity "resume_interests" as I #174A43 {
+ * id : bigint PK
+ * resume_id : bigint FK
+ * interest_name
+}
+U ||--o{ P : FK cascade
+U ||--o{ R : FK cascade
+R ||--o{ S : FK cascade
+R ||--o{ E : FK cascade
+R ||--o{ ED : FK cascade
+R ||--o{ PR : FK cascade
+R ||--o{ C : FK cascade
+R ||--o{ L : FK cascade
+R ||--o{ I : FK cascade
+note bottom of P
+No unique constraint on user_id in migration:
+logical hasOne is not physical 1:1 enforcement.
+end note
+caption Selected product keys and attributes; framework tables and remaining fields in migration reference.
+@enduml

@@ -50,3 +50,9 @@ These are proposed work items; no fake deadlines, performance targets, malware-s
 **Current interpretation of the historical limitations table:** QA-001, PDF-001 and OPS-001 have representative isolated verification recorded after the earlier baseline; UX-001, OPS-002, SEC-013/014 and PERF-001 remain proposed. Production-specific coverage and recovery objectives are separate. See the [authoritative backlog](../02-Requirements-Engineering/06-%28PB%29-Product-Backlog.md) and [dated evidence](../07-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md). No earlier evidence has been erased.
 
 [Back to maintenance overview](README.md).
+
+## Proposed improvement guardrails
+
+For each candidate improvement, identify requirement/backlog ID, affected actor and measurable success criterion before analysis. SEC-013 remains an explicit policy decision on inactive-owner versus active-public resume behavior, not an implemented policy change. SEC-014 is URL scheme inventory and owner-approved policy with affected validation/output tests. PERF-001 requires representative synthetic workload and measured baseline; OPS-002 requires actual environment and privacy/retention decision. If accepted, trace the new decision to source, diagram, regression and release evidence rather than marking it complete during documentation.
+
+The owner-reported live Hetzner service is not an independently measured analytics source. Obtain approved operator access and target-specific evidence before adapting operations; never infer use counts, user satisfaction or compliance from the illustrative prototype or isolated checks. Keep the original traceable records and models where they are.

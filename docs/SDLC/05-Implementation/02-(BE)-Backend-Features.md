@@ -26,6 +26,18 @@
 
 Business rules and scenarios: [Current System Analysis](../03-System-Analysis/02-%28CSA%29-Current-System-Analysis.md#business-rules-catalog) and [detailed design](../04-System-Design/02-%28LLD%29-Low-Level-Design.md).
 
+## Feature execution and invariant checks
+
+| Source seam | Request or operation | Mutation / verification boundary |
+| --- | --- | --- |
+| [ResumeRules](../../../application/app/Http/Requests/User/ResumeRules.php) | Validate create versus update | Shared groups preserve distinct operation contract and nested certificate checks; see ResumeValidationContractTest. |
+| [ResumeFiles](../../../application/app/Services/ResumeFiles.php) | Coordinate DB and file operations | New paths compensated after error; obsolete paths removed after commit. |
+| [Resume](../../../application/app/Models/Resume.php) | Calculate public grant and manage relation graph | Hash-derived token and scope; relation-specific file deletion hooks. |
+| [Admin UserController](../../../application/app/Http/Controllers/Admin/UserController.php) | Provision/update/deactivate/delete | Unique email/role/status validation; active admin-set lock for competing role/status changes. |
+| [Public controller](../../../application/app/Http/Controllers/PublicResumeController.php) | Authorized HTML/PDF | HTML increments aggregate count, PDF validates mode and current grant independently. |
+
+Changes in one seam do not imply correctness of the others. Test actual entry points including invalid requests and reloads. Source presence, API enablement and successful execution are separate claims; public registration code is not an enabled public route.
+
 ## HTTP endpoints and integration contract
 
 Browser-oriented Laravel [web routes](../../../application/routes/web.php) and [auth routes](../../../application/routes/auth.php) expose user/admin workspace forms, profile, public resume entry/view/password and generated/uploaded PDF/file routes. The front end submits normal Laravel form requests, with method override/CSRF as applicable; controllers return rendered pages, redirects and errors. No separately versioned public REST API or independent SPA is part of this implementation. See [route contracts](../04-System-Design/02-%28LLD%29-Low-Level-Design.md#route-and-request-contracts).

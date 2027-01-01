@@ -69,6 +69,17 @@ Native disclosures preserve mounted form fields and keyboard semantics, appearan
 
 Use visible associated labels, reachable controls by keyboard, meaningful focus order, error announcement, clear disclosure states, responsive reflow and contrast. Native semantics alone do not prove complete accessibility compliance. Recorded isolated tests covered actual representative Chromium journeys, desktop/mobile sizes, sampled contrast and Orca screen-reader interactions. See [browser acceptance](../06-Testing/04-%28UX%29-User-Experience.md#browser-and-accessibility-evidence) and [candidate evidence](../07-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md). Human usability research, comprehensive AT coverage and production checks remain separate.
 
+## Interaction acceptance and error recovery
+
+| Journey / state | Observable expected behavior | Boundary |
+| --- | --- | --- |
+| New owner | Dashboard/library establish intended account and list only owned resumes | Actual account created by administrator; no public registration. |
+| Editor dirty / invalid submission | Native disclosure values retained; error summary and relevant section exposed; beforeunload confirmation may be browser-dependent | Files need explicit reselection when rejected; do not infer availability from retained old text. |
+| Public locked / wrong password | Password form provides visible alert; stale or missing grant cannot disclose resume; correct grant reveals active permitted content | Deactivated resume and disabled PDF remain separate controls. |
+| Device/theme change | Layout reflows, focus remains identifiable, reduced motion honored where relevant | Isolated browser/AT observations are representative, not complete accessibility evaluation. |
+
+Use the [actual browser test harness](../../../browser-qa) and [testing evidence](../06-Testing/04-%28UX%29-User-Experience.md) for what has been exercised. The source-derived prototype is useful for a public walkthrough, not proof of authentication, storage or deployed rendering.
+
 ## Feedback and iteration
 
 Observed defects (focus/error feedback, field contrast and screen-reader test instrumentation) were recorded and verified through scoped QA changes. Use reproducible journey evidence, stakeholder feedback and requirement IDs before revising behavior. Record unresolved cases and owner decisions in the [product backlog](../02-Requirements-Engineering/06-%28PB%29-Product-Backlog.md); avoid duplicated feature requests and claims of unverified testing.

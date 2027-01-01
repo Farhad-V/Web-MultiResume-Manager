@@ -36,6 +36,12 @@ No invented historic milestone dates, sprint numbers, future deadlines or new ve
 
 [Editable PlantUML](Diagrams/roadmap-outcomes.puml).
 
+## Milestone gate evidence and forecast discipline
+
+The canonical source reviewed for this documentation increment is main `6982d23a8c8cf66e1b6043d4e1fd2b6834e4e103`. Its four isolated workflows passed: [Laravel Tests](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041424973), [browser](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041424990), [recovery](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041425024) and [PDF](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041424995). These record a verified repository checkpoint rather than an approved deployment deadline.
+
+Track future estimates per work package: expected work, assumptions, optimistic/most likely/pessimistic duration estimates, dependency readiness, reviewer availability, verification and contingency. Forecast only after actual estimates exist; compare elapsed versus remaining effort at each integration checkpoint and record variances before making a new commitment. Releasing to a running service requires separately authorized maintenance time, backup validation and a rollback window. No dates or costs were solicited or established for that service.
+
 ## Cost estimate and budget baseline
 
 | Cost category | Current evidence / estimate status |

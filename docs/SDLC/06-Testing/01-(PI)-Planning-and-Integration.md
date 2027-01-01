@@ -139,6 +139,19 @@ From repository checkout use `application/` for PHP/npm commands. Install locked
 Use explicit XAMPP PHP executable and GD when testing local images, check required extensions and matching Node/npm versions. Never reset a development/production database, replace a real application key, expose private file paths/credentials, or upload actual resumes as test artifacts. Do not infer MySQL locking or production behavior from SQLite.
 
 
+## Exact-source verification checkpoint
+
+The integrated main `6982d23a8c8cf66e1b6043d4e1fd2b6834e4e103` is the documentation review input, not a deployment claim.
+
+| Triggered workflow | Result from exact source | Evidence scope |
+| --- | --- | --- |
+| [Laravel Tests](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041424973) | 148 tests / 954 assertions; locked install/audits/build successful | Laravel feature/unit coverage on PHP 8.2 and Node 22; isolated SQLite |
+| [Isolated browser acceptance](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041424990) | 1 representative Chromium journey passed; synthetic browser evidence retained (artifact 18360654812) | Owner/edit, public/password, theme, input errors, generated/uploaded bytes, cleanup/revocation |
+| [Isolated Backup Recovery](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041425024) | 19 tables, 4 referenced uploads and original key restored; authorized post-restore editing | SQLite disposable fixture, not production backup schedule or recovery objective |
+| [Synthetic PDF quality](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041424995) | 3 PDF tests / 175 assertions and PyMuPDF inspection succeeded | Synthetic samples and representative extraction, annotations, page bounds and rendering |
+
+When reproducing, pin the same commit separately from today's edits; never point test setup at live data. The prior Orca run remains a separately reviewed accessibility checkpoint, not a fresh run for this exact source.
+
 ## Evidence handling and teardown
 
 Record commit, OS/runtime/browser/AT versions, DB/storage/session mode, commands, results, screenshots/PDF artifacts and limitations. Use synthetic data only and remove runner-specific test state; artifact retention follows the workflow settings. Inspect exact logs if setup fails. [Test execution](02-%28SA%29-System-and-Acceptance.md).

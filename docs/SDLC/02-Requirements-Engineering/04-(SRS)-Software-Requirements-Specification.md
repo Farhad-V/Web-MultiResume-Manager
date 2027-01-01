@@ -80,6 +80,21 @@ These are engineering requirements, not a declaration of regulatory compliance. 
 
 Website/social/certificate URL fields use their own URL rules; do not generalize evidence/demo scheme restrictions. HTTP upload ceilings also depend on PHP/web-server settings.
 
+## Requirement-driven scenario catalog
+
+In each scenario, use disposable records with distinct roles, not an existing personal resume. Initial conditions are as important as a successful response.
+
+| Scenario | Requirements | Initial action and expected result |
+| --- | --- | --- |
+| AC-SW-01 | FR-001/010/011; SEC-001/008/010 | Admin creates account, owner signs in; deactivate fixture owner and make another authenticated request. Session no longer permits protected use. Reject last-admin removal or downgrade. |
+| AC-SW-02 | FR-002/003/012; SEC-001/004/005 | Owner creates two resumes with different sections; submit a foreign resume/certificate ID. Reject cross-owner or foreign association; verify referenced data/file hashes unchanged. |
+| AC-SW-03 | FR-004/005; SEC-002/003/007 | Password-protected active resume; unauthenticated visitor submits incorrect then correct password. Only current grant allows configured modes; password rotation revokes previous grant on next request. |
+| AC-SW-04 | FR-006/007; SEC-006 | Submit named evidence/demo links and month fields; reject unsafe schemes/invalid intervals, render accepted labels in public and PDF views. |
+| AC-SW-05 | FR-008/009; NFR-003 | Navigate owner/editor/public at narrow and desktop sizes and inspect disclosure/error states. Authorized public view changes aggregate count and timestamp; do not identify the visitor. |
+| AC-SW-06 | NFR-002/004/006; SEC-011/012 | Locked dependencies, audits/build and synthetic regression suite; restore a coherent SQLite/file/key snapshot and replay authorized workflows. |
+
+These scenario IDs are documentation acceptance aids, not additional product requirements or individually asserted executed tests. The exact mapped automated evidence is in RTM and STLC; the 2026-12-31 exact main Laravel test run contains 148 passed tests and 954 assertions, but not every proposed live-environment criterion is proven.
+
 ## Acceptance and verification
 
 Record requirement ID, sample, expected and actual result, commit, environment and verifier. Backend assertions demonstrate their exercised boundary; representative browser, keyboard, accessibility and PDF checks are distinct from production acceptance. The [traceability matrix](05-%28RTM%29-Requirements-Traceability-Matrix.md) maps required behavior to implementation/tests; the [Testing](../06-Testing/README.md) contains procedures and [dated candidate evidence](../07-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md) records actual runs and unresolved operational gates. Full use-case narratives and diagrams are in [System Analysis](../03-System-Analysis/README.md).

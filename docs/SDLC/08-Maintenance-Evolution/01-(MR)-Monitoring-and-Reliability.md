@@ -13,6 +13,14 @@
 | Capacity planning | Review database/storage size, memory, CPU, PDF workload and growth using actual measurements from the chosen environment; no invented targets. |
 | Security monitoring | Review access denials, unusual protected-resume password attempts, dependency advisories and file-access behavior; triage confirmed incidents using [Support and incidents](03-%28SI%29-Support-and-Incidents.md). |
 
+## Proposed monitoring signal and escalation design
+
+Define the signals, measurements, thresholds and owner for the actual service before enabling alerts. The owner reported an existing Hetzner application, but its uptime, version, database engine, telemetry and backup configuration were not independently examined. Avoid real resume contents in log data and synthetic checks; require authorized scope for maintenance or load tests.
+
+![Proposed monitoring and incident signals](diagrams/monitoring-response-dark.svg)
+
+[Editable PlantUML monitoring view](diagrams/monitoring-response-dark.puml). For each signal retain timestamp/environment, expected versus observed value, severity, authorized responder, next action and closure check. A health endpoint only signals a bounded runtime condition; add synthetic controlled journeys and recovery checks for the capabilities the owner actually relies on. Proposed thresholds require measured workload and accountable owner decisions.
+
 ## Actual verification boundary
 
 The ordinary source checks, browser tests, isolated backup and synthetic PDF checks are evidence for their exact source and fixture. The [Production release recovery runbook](../07-Deployment-Release/03-%28PR%29-Production-Release.md#backup-and-recovery-runbook) preserves the measured isolated rehearsal. The [Testing strategy](../06-Testing/01-%28PI%29-Planning-and-Integration.md) and [performance and security evidence](../06-Testing/03-%28PS%29-Performance-and-Security.md) give the test scope. Do not equate any of these with production SLA, RPO/RTO, a production recovery drill or live telemetry.

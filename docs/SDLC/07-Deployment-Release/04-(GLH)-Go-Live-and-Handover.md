@@ -17,6 +17,19 @@
 
 Populate at actual release, not retrospectively: exact tag and SHA; target and operator; date/window; required CI and production-specific evidence links; backup/restore ID and accepted objectives; approval or rejection with reasons; user notice and support owner; monitoring and rollback status; unresolved issues and compensating controls. All production fields remain pending unless supported by evidence and approval.
 
+## Handover acceptance checklist (to be completed by authorized operator)
+
+| Record | Current status / required future evidence |
+| --- | --- |
+| Running service | Owner reports existing Hetzner service at resumefolio.de; deployed version, configuration and health not checked here. |
+| Candidate and release decision | Pin reviewed source/tag, approved scope, operator and actual maintenance window; no release was authorized by this doc revision. |
+| Configuration/security | Sanitize runtime/db/webroot/secret ownership, TLS and storage settings; do not include secret values. |
+| Backup/restore | Keep coherent DB, referenced uploads and configuration/key identifier; demonstrate appropriate target-compatible restore and agree recovery objectives. |
+| Smoke and acceptance | Test entitled owner/admin and controlled public routes, generated/uploaded delivery, recovery and intended monitoring; record actual results. |
+| Support and monitoring | Name authorized support route, escalation and alert recipients; record actual feedback only with consent. |
+
+A failed mandatory gate is a stop/rollback condition, not an invitation to overlook uncertainty. The main repository/prototype and operational production service are distinct. Source review and published demonstration do not constitute a go-live or operator handover.
+
 ## Transition to operations
 
 Continue in [Maintenance and evolution](../08-Maintenance-Evolution/README.md). [Production release](03-%28PR%29-Production-Release.md) owns the deployment and recovery steps; [Release planning](02-%28RP%29-Release-Planning.md) owns release scheduling, readiness and communications planning. [Release history](Release-History/README.md) preserves published versions separately from the unapproved maintenance candidate.

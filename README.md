@@ -2,7 +2,7 @@
 
 | Resume library | Resume editor |
 | --- | --- |
-| [![Fictional resume library with active and inactive records](docs/prototype/resume-library.webp)](docs/prototype/resume-library.webp) | [![Illustrative resume editor with basic settings and section navigation](docs/prototype/resume-editor.webp)](docs/prototype/resume-editor.webp) |
+| [![Fictional resume library with active and inactive records](docs/prototype/resume-library.webp)](https://farhad-v.github.io/Web-MultiResume-Manager/) | [![Illustrative resume editor with basic settings and section navigation](docs/prototype/resume-editor.webp)](https://farhad-v.github.io/Web-MultiResume-Manager/) |
 
 ![Technology and engineering skills: PHP 8.2+, Laravel 12, Blade, JavaScript, Tailwind CSS, Alpine.js, Eloquent / SQL, MySQL, SQLite (tests), Vite, DOMPDF, PHPUnit, GitHub Actions, Access control, SDLC / STLC](docs/prototype/technology-badges.svg)
 
@@ -33,27 +33,27 @@ MySQL is documented for development; CI uses isolated SQLite. [Technology ration
 
 ## UML architecture
 
-![UML deployment diagram — local development nodes, execution environments and artifacts](docs/SDLC/04-System-Design/Diagrams/deployment-uml-dark.svg)
+[View the UML deployment diagram (HLD)](docs/SDLC/04-System-Design/01-%28HLD%29-High-Level-Design.md#integrations-and-deployment)
 
 **Deployment:** local development topology (SQLite default or optional MySQL), not a production deployment claim. [PlantUML](docs/SDLC/04-System-Design/Diagrams/deployment-uml-dark.puml) · [Local setup](docs/SDLC/07-Deployment-Release/01-%28PP%29-Production-Preparation.md#local-development)
 
-![UML component diagram — Laravel HTTP interface and component dependencies](docs/SDLC/04-System-Design/Diagrams/component-uml-dark.svg)
+[View the UML component diagram (HLD)](docs/SDLC/04-System-Design/01-%28HLD%29-High-Level-Design.md#components-and-responsibilities)
 
 **Component:** one Laravel application with explicit dependencies. [PlantUML](docs/SDLC/04-System-Design/Diagrams/component-uml-dark.puml) · [Component design](docs/SDLC/04-System-Design/01-%28HLD%29-High-Level-Design.md#components-and-responsibilities)
 
-![UML sequence diagram — PDF authorization, mode and file validation](docs/SDLC/04-System-Design/Diagrams/sequence-uml-dark.svg)
+[View the controlled PDF UML sequence (LLD)](docs/SDLC/04-System-Design/02-%28LLD%29-Low-Level-Design.md#public-access-and-download-sequences)
 
 **Sequence:** controlled public PDF download. [PlantUML](docs/SDLC/04-System-Design/Diagrams/sequence-uml-dark.puml) · [Public access](docs/SDLC/04-System-Design/02-%28LLD%29-Low-Level-Design.md#public-access-and-download-sequences) · [ERD](docs/SDLC/04-System-Design/01-%28HLD%29-High-Level-Design.md#logical-data-model)
 
 ## Design system
 
-![Source-derived light and dark palette, typography and semantic status states](docs/prototype/design-system.svg)
+[View the source-derived design system in context](docs/SDLC/04-System-Design/04-%28UI%29-User-Interface-Design.md#colors-and-typography--style-guide)
 
 [UI and accessibility design](docs/SDLC/04-System-Design/04-%28UI%29-User-Interface-Design.md#interactive-states-and-accessibility) · [Prototype details](docs/prototype/README.md)
 
 ## Verification
 
-On [main CI, 31 December 2026](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52993769923), the Laravel tests, locked dependency audits and build passed; [browser acceptance](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52993769914), [isolated backup recovery](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52993769878) and [synthetic PDF quality](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52993769982) also passed. [Orca screen-reader evidence](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52991481274) is separately recorded on the earlier exact main source. These are isolated source-specific checks, not production deployment or complete accessibility compliance.
+On exact main `6982d23a` (31 December 2026), [Laravel Tests](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041424973) passed 148 tests / 954 assertions, locked dependency audits and asset build; [browser acceptance](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041424990), [isolated backup recovery](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041425024) and [synthetic PDF quality](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041424995) also passed. [Orca screen-reader evidence](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/52991481274) is separately recorded on the earlier exact main source. These are isolated source-specific checks, not production deployment or complete accessibility compliance.
 
 ## Engineering documentation
 

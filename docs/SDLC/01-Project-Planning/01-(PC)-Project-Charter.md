@@ -44,8 +44,21 @@ Python/CI tooling supports verification; application operating requirements incl
 
 Unauthorized access and sharing, file/database inconsistency, dependency vulnerability, PDF/usability regressions, key or backup loss, and unsupported operational claims. See [risk, quality and communication plan](04-%28RQCP%29-Risk-Quality-and-Communication-Plan.md) and [System Analysis threat register](../03-System-Analysis/01-%28FS%29-Feasibility-Study.md#technical-risk-assessment).
 
+## Deliverable ownership and completion criteria
+
+The core deliverable is the Laravel application, not the static demonstration. The owner selects release scope and acceptance priorities. A reviewer can independently inspect the source, requirement IDs, test runs and documented limitations without being asked to reproduce development chronology.
+
+| Objective | Evidence required to call it delivered | Decision owner |
+| --- | --- | --- |
+| Maintain tailored resumes without unintended overlap | Two owned synthetic resumes retain independent personal data and section edits; foreign-owner mutation fails (FR-002/003) | Product owner accepts behavior after the regression |
+| Share selected content with an employer | Active public link and current grant govern HTML and selected PDF modes; inactive or denied routes do not leak data (FR-004/005; SEC-001–004) | Product owner accepts the sharing policy |
+| Keep administrative control | Provisioned accounts, role/status rules and at least one active administrator verified (FR-001/010) | Administrator policy is approved separately |
+| Demonstrate reproducibility | Exact isolated CI, reviewed dependency locks, sanitized evidence and protected recovery procedure (NFR-002/006) | Maintainer reviews checks; owner authorizes release |
+
+A source baseline, prototype demo, published release and running service are four different evidence boundaries. On 2027-01-01 the project owner reported that an existing MultiResume Manager service runs on Hetzner at resumefolio.de. That is a user-reported deployment, not independently verified version, infrastructure, configuration, security, availability or operational acceptance. The documentation revision neither inspected nor changed the service. Establish the exact deployed version and recovery capability before any new operational decision.
+
 ## System context
 
-![Project context](../03-System-Analysis/Diagrams/project-context-diagram.svg)
+[View the project context diagram in Current System Analysis](../03-System-Analysis/02-%28CSA%29-Current-System-Analysis.md#current-processes).
 
 [Editable PlantUML](../03-System-Analysis/Diagrams/project-context-diagram.puml). GitHub and package registries are delivery dependencies, not runtime identity services. External links lead outside the system, are not synchronized integrations, and may expose information to the destination (e.g. addresses in map links).
