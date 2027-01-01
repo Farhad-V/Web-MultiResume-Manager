@@ -33,6 +33,15 @@ Record time, symptoms, affected version and scope. Protect evidence and contain 
 
 Restrict incident evidence to authorized operators, avoid passwords/private resumes in issues, and distinguish confirmed exposure from suspicion. Notification obligations and contacts must be decided by the responsible owner according to the actual deployment context. This runbook creates no external communication authorization or automatic notification integration.
 
+## Example incident classification (illustrative, not observed live)
+
+- A reported private-file exposure is critical until scope is established: capture minimal route and status metadata, avoid copying resume contents, constrain confirmed exposure through approved operator action, then verify every adjacent access path with synthetic actors.
+- A protected-resume link returning password form after the owner changed its password may be expected grant invalidation. Before classifying as defect, compare current hash/token semantics and authorized state; never request a real password in issue comments.
+- A missing uploaded PDF while mode allows it points to path/data/files versus permission; preserve related record and recovery evidence, diagnose in an isolated copy and avoid uploading unrelated private documents.
+- A failed generated PDF with valid access may be renderer/template-specific; reproduce on synthetic equivalent, compare HTML and generated response, retain sanitized evidence separately.
+
+Use a confirmed timeline, impacted version, requirement, reproduction, observed result and corrective/preventive gate. Hypotheses are not root cause until verified. Support/alert targets require owner agreement.
+
 ## Incident triage
 
 Status: Documented view

@@ -32,3 +32,14 @@ The repository rename changes remote URLs and setup paths; keep app display nami
 Review triggers include new auth/file endpoints, schema/data migrations, template/PDF changes, runtime upgrades, concurrency behavior, deployment topology and retention rules. Update requirements/decisions/traceability together with code and mark checks needing new evidence.
 
 [Back to maintenance overview](README.md).
+
+## Change and patch acceptance matrix
+
+| Change | Before edit | Verification and rollback |
+| --- | --- | --- |
+| Source bug | Pin revision, reproduce with synthetic minimal actor and requirement | Scoped regression, exact CI, verify final main; release separately authorized. |
+| Dependency advisory | Identify affected locked package/runtime path and compatibility | Inspect lock diff and audit/build/test; keep current viable baseline if upgrade regresses. |
+| Storage/schema/key change | Review migration and integrity/authorization boundaries | Isolated recovery and affected route/file tests; use approved coherent restoration if necessary. |
+| UI/PDF rendering | Identify affected Blade or PDF template and representative fixture | Browser/theme/keyboard plus generated PDF quality separately; preserve rollback source and evidence. |
+
+The reported running service is not independently inventoried in this document. Do not rotate credentials, apply patches or operate database maintenance without target-specific authorization and recovery plan. Documentation-only fixes do not imply a deployed patch.

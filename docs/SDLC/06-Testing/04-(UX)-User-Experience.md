@@ -149,3 +149,9 @@ Local corrected renders were visually inspected page by page (including the mult
 
 
 **Scope decision:** #133 was closed as not planned after owner clarification: English is primary and German secondary; Persian/RTL and CJK are outside current scope. Historical unsupported-script observations are retained without implying a current renderer-change commitment.
+
+## Exact main browser/PDF follow-up
+
+For the reviewed main commit `6982d23a8c8cf66e1b6043d4e1fd2b6834e4e103`, [browser acceptance](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041424990) completed successfully; observed axe samples report zero violations for executed rules but incomplete color-contrast observations in several cases. The separate harness assertions reported visible validation feedback, touch navigation, owner CRUD and grant/session revocation. A Chromium accessibility tree observation found zero unnamed controls for the sampled public-password screen. These do not replace manual/AT review or grant complete WCAG conformance.
+
+The exact [PDF workflow](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041424995) completed all three PDF tests (175 assertions) and PyMuPDF inspection. The safe synthetic PDF artifacts were retained for that run. Preserve the earlier Orca and field-boundary evidence as separately dated checkpoints; do not relabel them as measured on the new docs revision. Neither this run nor the fictional demo establishes live-user accessibility or hosted PDF performance.

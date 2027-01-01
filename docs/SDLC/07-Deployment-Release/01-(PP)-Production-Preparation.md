@@ -49,6 +49,12 @@ The diagram summarizes the documented view. The explanation above provides its c
 
 [Editable PlantUML source](diagrams/deployment-architecture.puml) · [Full-size diagram](diagrams/deployment-architecture.svg)
 
+## Existing service versus documented prerequisites
+
+On 2027-01-01 the owner reported an existing MultiResume Manager service on Hetzner at resumefolio.de. This documentation pass has not accessed it, checked DNS/TLS/host configuration, verified its version/commit, database engine or data, or performed a deployment. Thus the architecture above is a target configuration view and the local installation below remains reproducible source guidance, not instructions to execute on the running service.
+
+Before an authorized release or operational check, record a sanitized target inventory: approved operator, exact deployed commit/tag, PHP runtime/extensions, DB engine/version, webroot, private and public profile storage boundaries, key continuity, session/mail behavior, backup identifier/restore plan and maintenance window. Do not copy secret values into records. Verify against pinned candidate and use an isolated staging copy for migration/recovery. Do not run first-install key generation, destructive seeding or migration commands against a live database merely because they appear in the local setup.
+
 ## Local development
 
 Run application commands from `application/`; the server document root must be `application/public/`. This is a local setup procedure, not verification of a production installation.

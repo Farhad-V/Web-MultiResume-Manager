@@ -12,6 +12,18 @@
 | SYS-006 | Keep confidential files/credentials protected; apply input validation, session protection and relevant security controls. | Security regressions and reviewed environment configuration; privacy/logging/retention require operational decisions. |
 | SYS-007 | Establish measurable performance and availability expectations. | Proposed; agree targets and representative load/environment before claiming results. |
 
+## Acceptance by system boundary
+
+| Boundary | Required integration | Negative case or readiness condition |
+| --- | --- | --- |
+| Browser → Laravel web routes | Form request, session/cookie and CSRF interaction; server validation and response | Invalid role or foreign owner must not mutate record; guest public endpoint must enforce resume policy. |
+| Laravel → relational store | Owner FK, unique public link, structured section records, aggregate views | Confirm migration constraints, rollback state and behavior after invalid inputs. |
+| Laravel → private storage | Resume/certificate file references, authorized stream, new/obsolete-file compensation | Foreign certificate or missing file must fail without exposing unrelated path; new file compensated on DB failure. |
+| Laravel → PDF | Validated view data, generated renderer or original uploaded bytes | Mode disabled or stale grant denied; rendering correctness separately verified on representative fixtures. |
+| Application → operator | Locked install/build, stable application key and coordinated recovery | No operational commitment without explicit configuration, target and tested recovery evidence. |
+
+The browser boundary does not promise a separate public REST API. No employer login or external evidence synchronization is required. The source routes and actual schema in System Design remain governing. The linked synthetic prototype is an illustration of journeys, not an integration test.
+
 ## Interfaces and dependencies
 
 The system is a Laravel/Blade web application, with a browser interface and HTTP routes, a relational database, private filesystem storage and generated PDF output. The example uses SQLite; MySQL is documented for development. The documented host needs PHP 8.2+, Composer and compatible Node/npm for the build. Production web-server configuration, TLS, secret storage, backup retention and monitoring remain environment-specific. External evidence/demo links are destinations, not claimed managed integrations.

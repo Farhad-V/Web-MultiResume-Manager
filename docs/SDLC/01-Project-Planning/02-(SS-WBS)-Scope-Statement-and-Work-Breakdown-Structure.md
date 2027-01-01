@@ -24,6 +24,18 @@ A deliverable-oriented decomposition, not an invented sequence of historical spr
 | 3.1 | Recovery and release readiness | Coordinated database/files/key isolated restore, documented install/upgrade and release acceptance. | NFR-006–008, SEC-012 |
 | 4.0 | Maintenance | Defect follow-up, dependencies, monitoring/retention decisions and known limitations. | NFR-005/007/008 |
 
+## Work-package completion dictionary
+
+| Package | Inputs | Observable completion / exclusions |
+| --- | --- | --- |
+| 2.0 | Account credentials, role/status policy | Successful authorized login and management; inactive sessions and invalid roles rejected. No public registration or external identity provider. |
+| 2.1 | Owner-scoped resume, validated content and file request | The intended resume and seven collections are persisted; stale/foreign record IDs cannot change another resume; obsolete file cleanup is checked separately. |
+| 2.2 | Public link, active flag, optional hash, requested PDF mode | Visitor sees only permitted content/bytes. Generated output is checked separately from original uploaded bytes; a downloaded copy is outside revocation control. |
+| 2.3 | Source templates, known responsive/keyboard journeys | Stable form and theme behavior, visible errors, readable sample PDF and bounded browser evidence. |
+| 3.0/3.1 | Pinned commit, lockfiles, disposable fixtures | Exact PR/main checks, sanitized browser/PDF artifacts, coherent backup/restore rehearsal; environment-specific production gates remain unresolved. |
+
+Dependencies: authorized identity precedes owner data edits; stored resume policy precedes visitor access; validated database/file state precedes PDF rendering. An operation that crosses these boundaries must not be accepted just because its UI exists. For additional scope, identify WBS/requirement, affected model and test before work starts.
+
 ## Acceptance and change control
 
 Owner/role isolation and public grant behavior must pass targeted regressions. Editing/public/PDF workflows require representative successful verification, and the reviewed main commit must pass required CI. Backup and recovery evidence must name environment and scope; no production readiness follows merely from isolated checks. Detailed input rules, acceptance criteria and measurements stay in the [SRS](../02-Requirements-Engineering/04-%28SRS%29-Software-Requirements-Specification.md) and [Testing](../06-Testing/README.md).

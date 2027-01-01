@@ -89,6 +89,12 @@ This illustrates the deployment runbook. Migration rollback and database/file re
 
 [Editable PlantUML source](diagrams/upgrade-activity.puml) · [Full-size diagram](diagrams/upgrade-activity.svg)
 
+## Reproducible verification and operational stop conditions
+
+Use the repository's isolated test entry points to check a candidate without affecting the reported existing live service. The exact [recovery workflow](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041425024) on the reviewed source captured a coherent 135168-byte SQLite backup, restored 19 table snapshots and four uploaded files against original hashes, preserved key continuity, and excluded a source-only post-backup change. It then exercised restored authentication, role/owner isolation, session invalidation, public/protected routes, file integrity, PDF responses and editing. Measured backup age at restore start was 0.479 s and application validation completed at 3.396 s (fixture thresholds 300 s/120 s). These are isolated measurements, not real RPO/RTO commitments.
+
+If actual target/version, backup integrity, migration compatibility, operator approval or ability to restore is uncertain, halt before touching a running system. In approved operations, capture evidence and stop conflicting writes before recovery; do not restore only database rows while losing referenced files or replacing the key indiscriminately. If a migration makes prior code incompatible, choose the reviewed coordinated restoration strategy instead of blindly rolling code backward. Validate owner/admin and public mode gates plus sample file bytes before reopening access.
+
 ## Backup and Recovery Runbook
 
 Status: Runbook — no production restore claimed

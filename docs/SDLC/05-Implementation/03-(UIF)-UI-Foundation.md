@@ -32,6 +32,19 @@ Named Laravel routes render pages and redirect by role. Public registration disa
 
 Layout adapts dashboard/library/editor/public content and controls to available width; adjacent action links may wrap. The source-derived static demo provides mobile and dark-mode examples; actual isolated browser checks exercised desktop 1280 and representative 390/320 CSS px samples. Do not generalize to every device or claim production behavior without evidence.
 
+## Frontend dependency and layout contract
+
+The Laravel Vite asset pipeline compiles the browser CSS and JavaScript; Blade templates are rendered server-side and Alpine manages localized interactions rather than a separate client router or state server. The URL and verified account/session remain the source of authority. Validate changed component props, semantic labels, focus and response to old input using the actual Blade entry point; changing Tailwind tokens does not by itself prove DOMPDF output.
+
+| Surface | Dependency | Evidence required after change |
+| --- | --- | --- |
+| [app.js](../../../application/resources/js/app.js) | Vite entry and Alpine initialization | Locked asset build; actual page initialization and keyboard interaction |
+| [app.css](../../../application/resources/css/app.css) | CSS token/appearance/layout rules | Light/Dark/System, narrow viewport and focused-field boundary review |
+| [resources/views](../../../application/resources/views) | Laravel web routes and validated Blade data | Route response, escaped output, role-specific actions and form error states |
+| [public PDF view](../../../application/resources/views/public/resume-pdf.blade.php) | DOMPDF independent rendering | Representative generated document extraction, bounds and links |
+
+No separate React application, API client deployment or cross-device appearance synchronization is implemented. Keep prototype examples illustrative and aligned with actual source behavior rather than replacing source tests.
+
 ## Accessibility basics
 
 Native details/summary, associated labels, keyboard-reachable controls and visible focus, meaningful errors, theme contrast and reduced motion. Workspace JavaScript reveals hidden invalid fields and associates labels with dynamically added fields. Actual sampled contrast, keyboard and Orca screen-reader cases were verified; comprehensive compliance and broad production/manual AT coverage remain distinct. See [UX](../04-System-Design/03-%28UX%29-User-Experience-Design.md) and [Browser acceptance](../06-Testing/04-%28UX%29-User-Experience.md#browser-and-accessibility-evidence).

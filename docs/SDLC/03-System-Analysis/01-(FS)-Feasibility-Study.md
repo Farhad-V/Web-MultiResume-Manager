@@ -41,6 +41,18 @@ Assets include account access, private resume files, personal content, public gr
 
 Qualitative risk register; no penetration test, deployed control certification or regulatory approval is claimed. Reassess after authentication/storage changes, integrations, dependency alerts or incidents. See the [planning risk, quality and communication plan](../01-Project-Planning/04-%28RQCP%29-Risk-Quality-and-Communication-Plan.md) for escalation and review.
 
+## Feasibility gate matrix
+
+| Feasibility aspect | Current evidence | Before production or new scope |
+| --- | --- | --- |
+| Technology | Laravel/Blade and local relational persistence already implemented; exact CI verifies locked install/build/tests | Review actual PHP extensions, database engine/version, storage and webroot; check engine-specific concurrency where relevant. |
+| Operational recovery | Isolated SQLite snapshot of 19 tables and four referenced uploads recovered with original key | Choose target recovery destination, backup consistency/retention/access and approved actual recovery objectives. |
+| User adoption | Source and fictional prototype demonstrate owner/admin/visitor journeys | Verify actual authorized use and collect consented feedback; do not infer hiring or visitor counts. |
+| Economic | Single deployment reduces separate-service complexity; no spending/effort baseline | Estimate operations, backups, user support, monitoring and review costs before approving delivery. |
+| Legal/privacy | Scoped file access and documented data lifecycle | Verify actual retention, access, contact and logging arrangements with responsible decision maker. |
+
+Feasibility is conditional: current implementation supports bounded core flows, not a guarantee of production capacity or comprehensive regulation compliance. The owner-reported existing service does not establish current deployed version or controls.
+
 ## Go / no-go recommendation
 
 **GO** for continued bounded development and isolated verification: the implemented product and recorded tests establish practical feasibility. **HOLD** production release/deployment until scope, operator responsibilities, environment, privacy/retention, recovery objectives and release acceptance are explicitly approved and verified. This is a recommendation, not assumed owner sign-off. See [system proposal](04-%28SP%29-System-Proposal.md).

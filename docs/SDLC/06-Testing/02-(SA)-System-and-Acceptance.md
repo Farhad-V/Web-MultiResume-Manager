@@ -84,6 +84,19 @@ Detailed documentation is ready for factual review and adoption. Existing source
 
 
 
+## Latest integration acceptance disposition
+
+The source reviewed here, `6982d23a8c8cf66e1b6043d4e1fd2b6834e4e103`, passed the four listed workflows in [Planning and Integration](01-%28PI%29-Planning-and-Integration.md#exact-source-verification-checkpoint). In particular the Chromium harness reported owner resume CRUD, server validation announcement, a touch navigation check, separate public mode downloads, wrong-password feedback, and grant/session revocation after cleanup. The expected uploaded fixture was exactly 1167 bytes; the generated response was independently rendered, not compared to the upload. These observations refer only to synthetic test fixtures.
+
+| Closure gate | Disposition |
+| --- | --- |
+| Candidate source regression evidence | Pass for recorded CI source and fixture |
+| Representative public/owner and PDF journeys | Pass for exercised isolated cases |
+| Comprehensive accessibility/manual coverage | Not established; separate targeted AT and contrast observations retained |
+| Load, actual hosted deployment and live restore | Pending evidence and owner-approved targets |
+
+Record issue status from the actual issue/PR reference, preserve source SHA and do not infer production acceptance from this disposition.
+
 ## Closure recommendation and remaining limits
 
 The reviewed source-specific automated checks passed. Completed scoped QA issues are reflected in GitHub Issues and release evidence; the owner accepted isolated verification as the relevant stage. No production deployment or release approval follows automatically. Full human/AT/browser/device combinations, production MySQL locking/load/performance, privacy/retention and actual backup/restore objectives remain unverified or require approved scope. Future changes require fresh checks and specific defect retests; record residual items in the [product backlog](../02-Requirements-Engineering/06-%28PB%29-Product-Backlog.md) and release decision separately.

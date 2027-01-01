@@ -32,6 +32,14 @@ Source baseline: 0ca188f. This is documentation evidence, not production certifi
 
 A green pull-request run does not necessarily prove a later merge commit; a queued/cancelled runner is not a passed test. Do not retarget old tags to include later fixes. A repository/name change does not change earlier tagged source. Documentation structure alone does not authorize a new release.
 
+## Release readiness gate
+
+For a candidate release, separately record source acceptance, target operations and owner decision. Pinned dependencies, tests and audits establish the candidate's exercised source behavior. Operations readiness requires a coherent tested backup point, actual runtime and storage inventory, approved maintenance and rollback window, and authenticated/visitor smoke checks on the intended target. A pending owner decision or unresolved data/authorization regression is a hold condition regardless of green CI.
+
+![Proposed release gate and rollback decision](diagrams/release-gates-dark.svg)
+
+[Editable PlantUML decision flow](diagrams/release-gates-dark.puml). This is a proposed future decision path. The current change is documentation only, and the reported existing service has not been independently examined. No version/tag, release notice, migration or deployment is initiated.
+
 ## Versioning Strategy
 
 Status: Documented current implementation

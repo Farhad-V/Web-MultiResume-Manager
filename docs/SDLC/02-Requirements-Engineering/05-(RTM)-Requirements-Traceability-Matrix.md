@@ -51,6 +51,21 @@ Test names without a path prefix above are under tests/Feature; section tests ar
 The [threat register](../03-System-Analysis/01-%28FS%29-Feasibility-Study.md#technical-risk-assessment) maps security requirements to scenarios and observed controls. The [security matrix](../06-Testing/03-%28PS%29-Performance-and-Security.md#security-regression-matrix) and [test inventory](../06-Testing/01-%28PI%29-Planning-and-Integration.md#automated-test-inventory) map actual named cases. Future work should reference these IDs instead of creating a competing requirement list.
 
 
+## Security requirement-to-evidence map
+
+| Existing requirement | Implemented boundary / review evidence |
+| --- | --- |
+| SEC-001 | [ResumeRegressionTest](../../../application/tests/Feature/ResumeRegressionTest.php); route role gates and controller ownership |
+| SEC-002/003/007 | [PublicResumeAccessTest](../../../application/tests/Feature/PublicResumeAccessTest.php) and current grant/throttle rules; public owner-status policy pending independently |
+| SEC-004/005 | [ResumeFileController](../../../application/app/Http/Controllers/ResumeFileController.php), [ResumeValidationContractTest](../../../application/tests/Feature/User/ResumeValidationContractTest.php), [ResumeCertificateUpdateTest](../../../application/tests/Feature/User/ResumeCertificateUpdateTest.php) |
+| SEC-006 | [SkillEvidenceLinkTest](../../../application/tests/Feature/User/SkillEvidenceLinkTest.php), [ProjectDemoLinkTest](../../../application/tests/Feature/User/ProjectDemoLinkTest.php), [ProjectLinkLabelTest](../../../application/tests/Feature/User/ProjectLinkLabelTest.php) |
+| SEC-008/010 | [AdminUserManagementTest](../../../application/tests/Feature/Admin/AdminUserManagementTest.php) and session/deactivation/last-admin regressions |
+| SEC-009 | Source hygiene and scoped operating procedure; runtime log and retention configuration not independently verified |
+| SEC-011 | Exact [Laravel Tests run](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041424973), Composer/npm audit and build |
+| SEC-012 | Exact [isolated recovery run](https://github.com/Farhad-V/Web-MultiResume-Manager/actions/runs/53041425024), original key and restored application validation |
+
+The mapping is not a one-to-one exhaustive test count. New or changed requirements must link to the specific test behavior and evidence; a missing test remains a gap rather than being inferred from aggregate CI success. For each trace row distinguish source exists, a test passed on the pinned source, and environment acceptance separately.
+
 ## Traceability model
 
 ![Documentation traceability](Diagrams/documentation-traceability.svg)

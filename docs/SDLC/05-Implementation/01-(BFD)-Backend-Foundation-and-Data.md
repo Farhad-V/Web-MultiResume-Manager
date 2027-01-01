@@ -36,6 +36,14 @@ Operate from `application/` using PHP 8.2+, Composer and a configured relational
 
 See the [repository layout diagram](../04-System-Design/Diagrams/repository-layout.svg). Product branding uses `config('app.name')`.
 
+### Repository boundaries
+
+The authoritative application sits under `application/`; docs are a separate tree and browser acceptance is under `browser-qa/`. Run Laravel/Composer/npm application commands from the correct application directory. Workflow scripts pin the execution platform and build/test scope. Do not point a web server at the repository root or treat the documentation prototype as a Laravel deployment.
+
+![Repository layout](../04-System-Design/Diagrams/repository-layout.svg)
+
+[Editable repository diagram](../04-System-Design/Diagrams/repository-layout.puml).
+
 ## Database tables and relations
 
 Users own multiple resumes through `user_id`; each resume owns detail rows via `resume_id` for skills, languages, education, experience, interests, projects and certificates. Personal information lives independently on each resume. The account profile is separate; framework session/cache/job tables are infrastructure, not additional business entities. The [ERD](../03-System-Analysis/Diagrams/data-model-and-erd.svg) and [physical migration schema](../04-System-Design/02-%28LLD%29-Low-Level-Design.md#migration-and-schema-reference) document tables, keys, constraints and relationships.

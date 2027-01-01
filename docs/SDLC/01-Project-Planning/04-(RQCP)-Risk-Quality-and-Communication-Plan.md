@@ -19,6 +19,18 @@ Plan-level view of the existing RISK identifiers; domain-specific details remain
 
 Prioritize access/privacy and data-loss risks, then broken functional workflows, then evidence/presentation. Escalate unresolved high-impact risk; do not merge changes that demonstrably break their acceptance criteria or exceed agreed scope.
 
+## Risk evaluation and response evidence
+
+| Risk boundary | Trigger / leading indication | Containment / decision gate |
+| --- | --- | --- |
+| RISK-001–004 | Owner/administrator boundary changes, unauthorized file access, password changes | Deny before exposing data; reproduce with separate synthetic actors; verify old grants and every relevant route. |
+| RISK-005–008 | Replacement upload fails, foreign certificate ID, last-admin change | Reject invalid input, preserve coherent database/files, inspect compensation and administrator continuity. |
+| RISK-009 | Backup or key continuity cannot be proven | Do not execute migration/upgrade against valuable data; rehearse restore from a consistent copy. |
+| RISK-010 | New dependency advisory or incompatible lockfile | Assess exposure and compatible alternatives; record audit/build/regression outcome. |
+| RISK-011/012 | Account deactivation/public policy disagreement or unsupported service assertions | Escalate explicit policy to owner; preserve source evidence and mark unverified operational claims. |
+
+Record severity and likelihood with rationale for the specific change; controls can reduce probability or impact but are not proof of elimination. Proposed mitigation becomes verified only on a reproducible check named by commit and environment. The current eight-phase layout supersedes the historically recorded seven-phase documentation decision DEC-001; preserve historical decision text and its context rather than invent a new historic approval.
+
 ## Quality management plan
 
 - Requirements and acceptance: [SRS](../02-Requirements-Engineering/04-%28SRS%29-Software-Requirements-Specification.md), [RTM](../02-Requirements-Engineering/05-%28RTM%29-Requirements-Traceability-Matrix.md); review requirements, design and data impact before implementation.

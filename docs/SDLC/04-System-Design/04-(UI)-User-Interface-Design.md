@@ -12,11 +12,13 @@
 | Public resume | Portrait/information header, section navigation, stacked experiences/projects, wrapping repository/demo links and permitted PDF controls. |
 | Administration | Distinct management workspace with account/resume lists and permitted actions. |
 
-![Resume library sample](../../prototype/resume-library.webp)
+[Resume library sample](../../prototype/resume-library.webp) · [Resume editor sample](../../prototype/resume-editor.webp) · [Public resume sample](../../prototype/public-resume.webp). The clickable repository preview is the primary display of these same three screenshots; these links avoid repeating them.
 
-![Resume editor sample](../../prototype/resume-editor.webp)
+The administration user-management and account-profile views show distinct role and self-service visual boundaries. These fictional screenshots are separate examples from the root repository hero.
 
-![Public resume sample](../../prototype/public-resume.webp)
+![Administration user management sample](../../prototype/admin-users.webp)
+
+![Account profile sample](../../prototype/profile.webp)
 
 These screenshots show fictional source-derived prototype records. See [actual prototype boundary](../../prototype/README.md) and [UX information architecture](03-%28UX%29-User-Experience-Design.md).
 
@@ -54,6 +56,12 @@ Focus-visible outline is 3px with 3px offset in theme focus color; maintain obse
 Library/editor/public layout adapts to narrow widths, allows project/demo links to wrap, keeps theme controls reachable and uses scroll/reflow rather than clipped content. Representative isolated browser checks used 1280 desktop and 390/320 CSS px samples, plus keyboard and native screen-reader evidence as documented in [candidate evidence](../07-Deployment-Release/Release-History/maintenance-candidate-2026-12-31.md).
 
 ![Mobile and dark-mode sample](../../prototype/mobile-dark.webp)
+
+## Component-level review checklist
+
+Inspect rendered form labels and the control they name, visible focus/disabled state, validation summary and inline message, focus when section navigation opens a target, and whether state text is independent of color. Review both Light and Dark plus System preference with an explicitly chosen browser color scheme. A resume template choice affects the content presentation, while browser appearance changes the workspace shell; neither is an account-level cross-device preference.
+
+For responsive review, preserve controls and links at 320/390 CSS pixels as well as a wider reference. Inspect wide content such as certificate URLs or long project names for wrapping/reflow; a visible screenshot is insufficient to establish keyboard, screen-reader or data persistence. The synthetic user and profile images in the public prototype are illustrative fixtures and never authorization credentials or live user data. The source-defined tokens and actual app screenshots from isolated acceptance are separate evidence types.
 
 ## Report and form layouts
 

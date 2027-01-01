@@ -4,7 +4,7 @@
 
 ## Context and interfaces
 
-![Context diagram](Diagrams/project-context-diagram.svg)
+[View the context diagram in Current System Analysis](02-%28CSA%29-Current-System-Analysis.md#current-context-and-external-boundaries).
 
 [Editable PlantUML](Diagrams/project-context-diagram.puml). The system boundary includes the application, relational storage and private uploads. Owner/admin/visitor are roles; GitHub and package registries are delivery dependencies, and external evidence/map links are navigation, not provider integrations.
 
@@ -92,6 +92,18 @@ Precondition: authorized actor and administrator safeguards. Model hooks coordin
 
 Choose Light, Dark or System; reload and confirm preference. Open section by summary or navigation, add/change a row, collapse/reopen and verify values. Trigger validation in a hidden field and verify focus/reveal. This browser journey complements backend tests and must be recorded with viewport/browser details.
 
+
+## Invariants across process and data models
+
+| Invariant | Scope of enforcement | Observable failure |
+| --- | --- | --- |
+| Resume ownership | Resume user_id and protected user-controller ownership checks | Cross-owner edit/delete rejected. |
+| Child association | Detail records belong to one selected resume; certificate lookup is scoped | Foreign certificate ID cannot transfer file association. |
+| Public state and current grant | Public link and active status plus current password-derived session grant | Inactive/missing resume yields not found; stale grant prevents view and downloads. |
+| Mode | Configured generated/uploaded/both and existence of uploaded file | Disabled mode fails; missing permitted uploaded file fails not found. |
+| File/database consistency | DB transaction and created/obsolete file tracking | Rollback preserves old referenced record/files; cleanup failures reported for reconciliation. |
+
+The logical ERD above is a conceptual view, not a physical one-to-one profile guarantee. See the [migration-backed physical product ERD](../04-System-Design/02-%28LLD%29-Low-Level-Design.md#database-tables-keys-and-indexes) for the actual FK and uniqueness constraints. Public views are counts of successful views, not identified individuals or unique sessions.
 
 ## Activity and state models
 

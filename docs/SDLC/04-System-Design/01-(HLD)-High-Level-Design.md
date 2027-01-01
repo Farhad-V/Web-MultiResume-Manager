@@ -6,9 +6,9 @@
 
 Browser routes and web middleware lead to Laravel controllers; Eloquent persists structured relational data; Blade renders HTML; DOMPDF renders a separate printable template; Vite builds browser assets. There is one deployable application, not a separately deployed SPA, REST microservice or provider platform. Public sharing and private downloads have explicit authorization boundaries.
 
-![System architecture](Diagrams/system-architecture-dark.svg)
+![PlantUML system architecture](Diagrams/system-architecture-diagram.svg)
 
-![Software architecture](Diagrams/software-architecture-dark.svg)
+[Earlier system illustration](Diagrams/system-architecture-dark.svg) · [Earlier software illustration](Diagrams/software-architecture-dark.svg). These illustrations remain available for historical presentation; the editable model is the primary view.
 
 [System architecture diagram / editable PlantUML](Diagrams/system-architecture-diagram.puml) · [rendered SVG](Diagrams/system-architecture-diagram.svg).
 
@@ -39,6 +39,12 @@ The development topology uses PHP and SQLite or configured MySQL; tests use isol
 ![Local deployment UML](Diagrams/deployment-uml-dark.svg)
 
 [Editable deployment UML](Diagrams/deployment-uml-dark.puml) · [Repository layout](Diagrams/repository-layout.svg) · [editable layout](Diagrams/repository-layout.puml). Laravel commands run in `application/`; a web server must expose only `application/public/`. Consult [deployment boundaries](../07-Deployment-Release/README.md); this is not a production inventory.
+
+## Architectural responsibility and failure isolation
+
+Authenticated owner/admin requests and public visitor requests reuse the same storage and model boundaries but enter through distinct routes. Session middleware, role check and controller-specific ownership precede mutation; the visitor path rechecks public access on each independent request. Blade's public page and DOMPDF's separate template share validated stored data but not the same rendering engine. Consequently, a CSS or template improvement needs checks on its actual output, not merely a successful frontend build.
+
+The storage service coordinates a SQL transaction and filesystem compensation, not a cross-resource distributed transaction. If a cleanup operation fails after committed database changes, preserve existing record references and investigate the orphan or missing file with bounded diagnostics. File access is authenticated owner/admin or the specific public gate; never infer that a web server may expose the private storage directory directly. Keep the application key stable across compatible deployment/recovery. Scale decisions require measured workload and shared key, storage and session arrangements, with one reviewed deployment retained as the current design direction.
 
 ## Security approach
 

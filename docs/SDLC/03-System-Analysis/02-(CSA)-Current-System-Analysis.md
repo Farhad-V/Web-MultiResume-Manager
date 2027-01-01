@@ -13,6 +13,14 @@
 
 The initial problem is repetitive document editing, inconsistencies between independent resume versions, uncontrolled copies and unclear evidence links. The current application addresses these with structured persistence and controlled sharing, not with employer-facing analytics or a hiring guarantee.
 
+### Current context and external boundaries
+
+The current flow has three user-facing roles plus a separately authorized maintainer. The Laravel application owns its relational resume data and private file references. External links to skills, projects and sites navigate outward; package registries and GitHub support delivery, and configured mail is not independently verified as a running provider. The employer receives only a controlled representation, not a separate account or synchronized ATS record.
+
+![Project context](Diagrams/project-context-diagram.svg)
+
+[Editable PlantUML context](Diagrams/project-context-diagram.puml). Treat the repository, database, storage and browser as distinct boundaries; an authorized account does not imply the same authority over every public or file route. The owner-reported hosted service has not been inspected in this documentation revision.
+
 ## Existing systems and interfaces
 
 One Laravel/Blade application serves HTTP routes and browser views. The relational database stores account/resume/detail records; private filesystem access is gated for protected uploads, while profile photos follow a separate policy. DOMPDF uses a separate rendering template for generated PDFs. SQLite is the example and isolated CI database; MySQL is documented for development. GitHub handles source history and CI; Composer/npm provide locked dependencies. Configured mail is a dependency, not proof of working live delivery. External professional/evidence/demo/map URLs are user-provided destinations, not integrated providers.
